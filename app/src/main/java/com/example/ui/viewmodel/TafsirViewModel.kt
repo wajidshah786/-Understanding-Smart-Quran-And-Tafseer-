@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
 
 /** Where the text on screen came from. */
@@ -83,7 +84,8 @@ class TafsirViewModel(application: Application) : AndroidViewModel(application) 
                     return@transformLatest
                 }
                 val key = "${s.tafsirId}:${s.surah}:${s.ayah}"
-                onlineCache[key]?.let {
+                (onlineCache[key] ?: com.example.data.local.TafsirDiskCache.get("book-$key"))?.let {
+                    onlineCache[key] = it
                     emit(Content(it, TafsirSource.ONLINE))
                     return@transformLatest
                 }
@@ -97,6 +99,7 @@ class TafsirViewModel(application: Application) : AndroidViewModel(application) 
                 }
                 if (!fetched.isNullOrBlank()) {
                     onlineCache[key] = fetched
+                    com.example.data.local.TafsirDiskCache.put("book-$key", fetched) // readable offline next time
                     emit(Content(fetched, TafsirSource.ONLINE))
                 } else {
                     emit(Content("", TafsirSource.ONLINE, OFFLINE_ERROR))
@@ -117,6 +120,16 @@ class TafsirViewModel(application: Application) : AndroidViewModel(application) 
                 errorMessage = c.error
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TafsirUiState())
+
+    init {
+        // Internet came back: an online book that failed loads again by itself
+        viewModelScope.launch {
+            com.example.util.NetworkMonitor.reconnected.collect {
+                kotlinx.coroutines.delay(1500)
+                if (uiState.value.errorMessage != null) retry()
+            }
+        }
+    }
 
     fun selectTafsir(tafsirId: String) = selection.update { it.copy(tafsirId = tafsirId) }
 

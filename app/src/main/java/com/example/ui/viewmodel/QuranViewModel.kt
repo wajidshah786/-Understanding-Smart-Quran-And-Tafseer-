@@ -132,6 +132,12 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
     val searchResults: StateFlow<List<SearchResult>> = _searchResults.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            com.example.util.NetworkMonitor.reconnected.collect {
+                kotlinx.coroutines.delay(1500) // give the new connection a moment to become usable
+                reloadTafsirAfterReconnect()
+            }
+        }
         com.example.data.local.QuranOfflineDataLoader.init(application)
         audioPlayer.setOnAyahCompletedListener { surahNum, completedAyahNum ->
             val surah = quranRepository.getSurahByNumber(surahNum)
@@ -438,7 +444,25 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    // Last full-surah / comparative requests, repeated automatically when the internet comes back
+    private var lastFullSurahRequest: Triple<Int, ScholarType, String>? = null
+    private var lastComparativeRequest: Triple<Int, Int, String>? = null
+
+    /** Internet is back: replace offline text with the full online tafsir, without the user doing anything. */
+    private fun reloadTafsirAfterReconnect() {
+        val st = _readerState.value
+        if (st.selectedAyahForTafsir != null &&
+            st.tafsirSystemMode == TafsirSystemMode.ONLINE_FULL &&
+            !st.isTafsirFromApi
+        ) {
+            loadTafsirForCurrentAyah()
+        }
+        lastFullSurahRequest?.let { (surah, scholar, lang) -> loadFullSurahTafsirs(surah, scholar, lang) }
+        lastComparativeRequest?.let { (surah, ayah, lang) -> loadComparativeTafsirs(surah, ayah, lang) }
+    }
+
     fun loadFullSurahTafsirs(surahNumber: Int, scholar: ScholarType, language: String = "Urdu", forceRefresh: Boolean = false) {
+        lastFullSurahRequest = Triple(surahNumber, scholar, language)
         fullSurahJob?.cancel()
         _isFullSurahTafsirLoading.value = true
         fullSurahJob = viewModelScope.launch {
@@ -454,6 +478,7 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun loadComparativeTafsirs(surahNumber: Int, ayahNumber: Int, language: String = "Urdu", forceRefresh: Boolean = false) {
+        lastComparativeRequest = Triple(surahNumber, ayahNumber, language)
         comparativeJob?.cancel()
         _isComparativeLoading.value = true
         comparativeJob = viewModelScope.launch {

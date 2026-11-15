@@ -22,6 +22,7 @@ class QuranApp : Application() {
         com.example.data.local.TafsirJsonStore.init(this)
         com.example.audio.AudioCache.init(this)
         com.example.data.local.TafsirDiskCache.init(this)
+        com.example.util.NetworkMonitor.init(this)
         // Identity sent with every Gemini API call, so the API key can be restricted to this app only
         com.example.data.remote.IslamicAgentService.initAndroidIdentity(this)
 

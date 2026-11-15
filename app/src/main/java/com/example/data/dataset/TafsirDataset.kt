@@ -230,7 +230,18 @@ object TafsirDataset {
             ScholarType.AL_JALALAYN -> alJalalaynUrdu[key]
             ScholarType.AS_SAADI -> asSaadiUrdu[key]
             else -> null // newer scholars: text comes from API or TafsirJsonStore
-        }?.takeIf { it.isNotBlank() && !isPlaceholder(it) }
+        }?.takeIf { it.isNotBlank() && !isPlaceholder(it) }?.let { curatedNotice(scholar, isEnglish = false) + "\n\n" + it }
+    }
+
+    /**
+     * The small built-in texts above were written for the app (a short summary), not copied from the
+     * book. They are shown only offline / until the real text (online API or JSON) is available, and
+     * always with this label so they are never mistaken for the scholar's own words.
+     */
+    fun curatedNotice(scholar: ScholarType, isEnglish: Boolean): String = if (isEnglish) {
+        "📝 App's short offline summary — not the original text of ${scholar.scholarName}. The full tafsir loads online."
+    } else {
+        "📝 ایپ کا مختصر آف لائن خلاصہ — یہ ${scholar.urduName} کا اصل متن نہیں۔ مکمل تفسیر انٹرنیٹ سے آتی ہے۔"
     }
 
     fun getCuratedEnglishTafsir(surahNumber: Int, ayahNumber: Int, scholar: ScholarType): String? {
@@ -244,7 +255,7 @@ object TafsirDataset {
             ScholarType.AL_JALALAYN -> alJalalaynEnglish[key]
             ScholarType.AS_SAADI -> asSaadiEnglish[key]
             else -> null // newer scholars: text comes from API or TafsirJsonStore
-        }?.takeIf { it.isNotBlank() && !isPlaceholder(it) }
+        }?.takeIf { it.isNotBlank() && !isPlaceholder(it) }?.let { curatedNotice(scholar, isEnglish = true) + "\n\n" + it }
     }
 
     /**
