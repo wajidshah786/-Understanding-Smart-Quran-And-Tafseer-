@@ -31,11 +31,11 @@ A modern Android application built with Jetpack Compose, Kotlin, Room Database, 
      - **Build, Execution, Deployment -> Build Tools -> Gradle**
      - **Gradle JDK** میں `Embedded JDK` (Java 17 یا 21) منتخب کریں اور **Apply** کریں۔
 
-4. **AI Setup (Firebase AI Logic)**:
-   - AI ایجنٹ کسی الگ Gemini API Key سے نہیں چلتا۔ یہ Firebase AI Logic استعمال کرتا ہے، جو `app/google-services.json` اور Firebase App Check سے منسلک ہے۔
-   - اپنا Firebase پروجیکٹ استعمال کرنا ہو تو Firebase Console میں Android ایپ (package `com.aistudio.quranlearn.zkytp`) رجسٹر کریں، Firebase AI Logic فعال کریں، اور نئی `google-services.json` یہاں رکھیں۔
-   - ماڈلز: `gemini-3.8-flash` (ڈیفالٹ)، `gemini-3.5-flash-lite`، `gemini-4-argon` (اس کے لیے Blaze پلان ضروری ہے)۔
-   - ڈیبگ بلڈ میں App Check کا debug token Firebase Console میں شامل کرنا ہوگا، ورنہ AI درخواستیں رد ہو جائیں گی۔
+4. **AI Setup (Gemini API Key)**:
+   - AI ایجنٹ Firebase کے بغیر براہِ راست Gemini API سے چلتا ہے۔ ماڈل صرف ایک ہے: `gemini-3.5-flash` (مفت پلان پر چلتا ہے)۔
+   - [aistudio.google.com/apikey](https://aistudio.google.com/apikey) سے key بنائیں اور پروجیکٹ فولڈر میں `.env` فائل بنا کر لکھیں: `GEMINI_API_KEY=آپ_کی_key` (یہ فائل git میں نہیں جاتی)۔ یا ایپ میں: AI عالم → ⚙️ سیٹنگز → Gemini API Key۔
+   - Play Store سے پہلے Google Cloud Console میں key کو package `com.qurantafseer.app` اور SHA-1 تک محدود کریں (ایپ ہر درخواست کے ساتھ `X-Android-Package` اور `X-Android-Cert` بھیجتی ہے)۔
+   - ہر AI جواب کے نیچے "فتویٰ نہیں" کی وضاحت اور رپورٹ (🚩) بٹن موجود ہے۔
 
 5. **Tafseer JSON (آف لائن تفاسیر)**: جن تفاسیر کا ڈیٹا کسی API پر نہیں، ان کا طریقہ `docs/TAFSIR_JSON_FORMAT.md` میں ہے۔
 
@@ -48,7 +48,7 @@ A modern Android application built with Jetpack Compose, Kotlin, Room Database, 
 
 ## 🛠 Features (اہم خصوصیات)
 - 📖 **قرآن پاک کی تلاوت و مطالعہ**: سورہ و پارہ لسٹ، عربی متن، اردو ترجمہ اور مکمل تفسیر۔
-- 🤖 **اسلامک AI ایجنٹ**: قرآن و سنت کی روشنی میں سوالات کے مستند جوابات۔
+- 🤖 **اسلامی AI معاون**: قرآن و سنت سے متعلق سوالات کے AI جوابات (فتویٰ نہیں؛ ہر جواب پر وضاحت اور رپورٹ بٹن)۔
 - 🕌 **نماز کے اوقات اور قبلہ رخ**: لوکیشن کی بنیاد پر اوقات اور قبلہ کمپاس۔
 - 📿 **تسبیح کاؤنٹر**: روزمرہ اذکار اور دعاؤں کے ساتھ ڈیجیٹل تسبیح۔
 - 💾 **آف لائن بک مارکنگ**: اپنی آخری پڑھی گئی جگہ محفوظ کریں۔

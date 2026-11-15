@@ -457,8 +457,14 @@ class QuranViewModel(application: Application) : AndroidViewModel(application) {
         ) {
             loadTafsirForCurrentAyah()
         }
-        lastFullSurahRequest?.let { (surah, scholar, lang) -> loadFullSurahTafsirs(surah, scholar, lang) }
-        lastComparativeRequest?.let { (surah, ayah, lang) -> loadComparativeTafsirs(surah, ayah, lang) }
+        // Only repeat these when they came back empty while offline — otherwise every WiFi/mobile switch
+        // would download a whole surah's tafsir again and waste the user's data.
+        if (_fullSurahTafsirs.value.isEmpty()) {
+            lastFullSurahRequest?.let { (surah, scholar, lang) -> loadFullSurahTafsirs(surah, scholar, lang) }
+        }
+        if (_comparativeTafsirs.value.isEmpty()) {
+            lastComparativeRequest?.let { (surah, ayah, lang) -> loadComparativeTafsirs(surah, ayah, lang) }
+        }
     }
 
     fun loadFullSurahTafsirs(surahNumber: Int, scholar: ScholarType, language: String = "Urdu", forceRefresh: Boolean = false) {
