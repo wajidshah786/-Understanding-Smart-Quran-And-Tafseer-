@@ -63,76 +63,8 @@ import com.example.ui.theme.QuranAppTheme
 import com.example.ui.viewmodel.QuranViewModel
 import com.example.ui.viewmodel.StudyViewModel
 import com.example.ui.viewmodel.IslamicAgentViewModel
-import com.google.firebase.FirebaseApp
-import com.google.firebase.appcheck.FirebaseAppCheck
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
-import com.google.firebase.appcheck.recaptcha.RecaptchaAppCheckProviderFactory
 import kotlinx.coroutines.launch
 
-private const val TAG = "AppCheckInit"
-
-// App Check contract keys. These strings are defined by the Firebase SDK and
-// the runtime harness, so do not rename them.
-private const val DEBUG_TOKEN_EXTRA = "FIREBASE_APPCHECK_DEBUG_TOKEN"
-private const val DEBUG_STORE_PREFIX = "com.google.firebase.appcheck.debug.store."
-private const val DEBUG_SECRET_KEY = "com.google.firebase.appcheck.debug.DEBUG_SECRET"
-
-fun configureAppCheck(context: Context, intent: Intent?) {
-    try {
-        // 1. Ensure FirebaseApp is initialized
-        if (FirebaseApp.getApps(context).isEmpty()) {
-            FirebaseApp.initializeApp(context)
-        }
-
-        if (BuildConfig.DEBUG) {
-            // 2. Debug: Read debug token from Intent extra
-            val debugToken = intent?.getStringExtra(DEBUG_TOKEN_EXTRA)
-
-            if (!debugToken.isNullOrEmpty()) {
-                val persistenceKey = FirebaseApp.getInstance().persistenceKey
-                val prefs = context.getSharedPreferences(
-                    "$DEBUG_STORE_PREFIX$persistenceKey",
-                    Context.MODE_PRIVATE
-                )
-                // CRITICAL: MUST use commit() instead of apply() so the secret is written
-                // synchronously before DebugAppCheckProviderFactory reads it.
-                prefs.edit()
-                    .putString(DEBUG_SECRET_KEY, debugToken)
-                    .commit()
-                Log.d(TAG, "App Check debug secret configured successfully.")
-            } else {
-                Log.w(TAG, "No debug token found in Intent extra.")
-            }
-
-            FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
-                DebugAppCheckProviderFactory.getInstance()
-            )
-            Log.d(TAG, "DebugAppCheckProviderFactory installed.")
-        } else {
-            // 3. Release: reference the key through R directly. A getIdentifier() lookup by name is
-            //    invisible to the R8 resource shrinker (isShrinkResources = true), which then deleted
-            //    recaptcha_site_key from the release APK — App Check was never installed and every
-            //    Gemini request failed with "App Check token is invalid".
-            val resId = R.string.recaptcha_site_key
-            if (resId != 0) {
-                val siteKey = context.getString(resId)
-                if (siteKey.isNotBlank()) {
-                    FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
-                        RecaptchaAppCheckProviderFactory.getInstance(siteKey)
-                    )
-                    Log.d(TAG, "RecaptchaAppCheckProviderFactory installed.")
-                } else {
-                    Log.e(TAG, "recaptcha_site_key resource string is blank.")
-                }
-            } else {
-                Log.e(TAG, "recaptcha_site_key string resource not found in package.")
-            }
-        }
-    } catch (e: Exception) {
-        // Log explicitly to keep App Check attestation failures visible
-        Log.e(TAG, "Failed to initialize Firebase App Check", e)
-    }
-}
 
 data class BottomNavItem(
     val screen: Screen,
@@ -149,9 +81,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // STEP 1: Configure App Check with launch intent before any UI or Firebase operations
-        configureAppCheck(this, intent)
 
         com.example.data.local.QuranOfflineDataLoader.init(this)
         enableEdgeToEdge()

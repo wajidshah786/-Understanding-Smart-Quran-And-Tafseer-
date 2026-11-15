@@ -803,7 +803,7 @@ fun AppDrawer(
                                         }
                                         Column(modifier = Modifier.weight(1f)) {
                                             Text(
-                                                text = "لفظ بہ لفظ مفتی آڈیو",
+                                                text = "لفظ بہ لفظ آڈیو",
                                                 style = MaterialTheme.typography.labelMedium.copy(
                                                     fontFamily = JameelNooriNastaleeqFontFamily,
                                                     fontSize = 14.sp,
@@ -814,7 +814,7 @@ fun AppDrawer(
                                                 overflow = TextOverflow.Ellipsis
                                             )
                                             Text(
-                                                text = "16 مفتیان و قراء • فل اسکرین",
+                                                text = "قراء کی آوازیں • فل اسکرین",
                                                 style = MaterialTheme.typography.labelSmall.copy(
                                                     fontFamily = JameelNooriNastaleeqFontFamily,
                                                     fontSize = 11.sp
@@ -1090,7 +1090,7 @@ fun AppDrawer(
                                     SidebarMenuItem(
                                         icon = Icons.Filled.Verified,
                                         title = "اسلام کے چھے کلمے اور ایمان • 6 Kalmas of Islam",
-                                        subtitle = "1st to 6th Kalma + Iman-e-Mujmal & Mufassal (16 Muftis & Qaris)",
+                                        subtitle = "1st to 6th Kalma + Iman-e-Mujmal & Mufassal (Qari audio)",
                                         iconColor = Color(0xFF047857),
                                         iconBgColor = Color(0xFFD1FAE5),
                                         badgeText = "6 Kalmas",
@@ -1100,7 +1100,7 @@ fun AppDrawer(
                                     SidebarMenuItem(
                                         icon = Icons.Filled.RecordVoiceOver,
                                         title = "لفظ بہ لفظ قرآنی آڈیو و پہچان • WBW Audio & Mic",
-                                        subtitle = "ہر آیت کی لفظ بہ لفظ آڈیو، مفتی تفہیم اور وائس ریکگنیشن",
+                                        subtitle = "ہر آیت کی لفظ بہ لفظ آڈیو، تفہیم اور وائس ریکگنیشن",
                                         iconColor = Color(0xFF0369A1),
                                         iconBgColor = Color(0xFFE0F2FE),
                                         badgeText = "Full Screen",

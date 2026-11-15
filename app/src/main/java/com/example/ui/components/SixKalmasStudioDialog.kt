@@ -946,7 +946,7 @@ fun SixKalmasStudioDialog(
                                 horizontalAlignment = Alignment.End
                             ) {
                                 Text(
-                                    text = "چھے کلمے و ایمان • ایپ قاری و مفتی آڈیو",
+                                    text = "چھے کلمے و ایمان • ایپ قاری آڈیو",
                                     style = kalmaUrduCompactStyle(12.5f, FontWeight.Bold),
                                     color = Color.White,
                                     maxLines = 1,
@@ -1268,7 +1268,7 @@ fun SixKalmasStudioDialog(
                                             verticalArrangement = Arrangement.spacedBy(3.5.dp)
                                         ) {
                                             Text(
-                                                text = "🔤 حصہ اول: لفظ بہ لفظ تلاوت و تفہیم کرنے والے قراء و مفتی (${JuzDataset.toArabicNumerals(WBW_WORD_BY_WORD_VOICES.size)})",
+                                                text = "🔤 حصہ اول: لفظ بہ لفظ تلاوت و تفہیم کرنے والے قراء (${JuzDataset.toArabicNumerals(WBW_WORD_BY_WORD_VOICES.size)})",
                                                 style = kalmaUrduCompactStyle(10f, FontWeight.Bold),
                                                 color = Color(0xFF6EE7B7),
                                                 maxLines = 1
@@ -1531,7 +1531,7 @@ fun SixKalmasStudioDialog(
                             val modeLabel = when (mode) {
                                 WbwAudioTeachMode.PURE_ARABIC_WBW -> "صرف عربی تلاوت (لفظ بہ لفظ)"
                                 WbwAudioTeachMode.ARABIC_AND_URDU -> "عربی لفظ + اردو معنی"
-                                WbwAudioTeachMode.MUFTI_WORD_TAFHEEM -> "مفتی لفظی تفہیم (عربی + تشریح)"
+                                WbwAudioTeachMode.MUFTI_WORD_TAFHEEM -> "لفظی تفہیم (عربی + تشریح)"
                                 WbwAudioTeachMode.QARI_SYNCED_VOICE -> "مکمل کلمہ تلاوت"
                                 WbwAudioTeachMode.KIDS_REPEAT_PAUSE -> "بچوں کی دہرائی (استاد موڈ)"
                             }
@@ -1612,7 +1612,7 @@ fun SixKalmasStudioDialog(
                             }
                         )
                         KalmaToggleMiniChip(
-                            labelUrdu = if (showEnglishAndFazilat) "✓ مفتی تشریح و فضیلت" else "مفتی تشریح و فضیلت",
+                            labelUrdu = if (showEnglishAndFazilat) "✓ تشریح و فضیلت" else "تشریح و فضیلت",
                             active = showEnglishAndFazilat,
                             onClick = {
                                 showEnglishAndFazilat = !showEnglishAndFazilat
@@ -1849,7 +1849,7 @@ fun LazyListScope.sixKalmasLazyItems(
     listeningKalmaNumber: Int? = null,
     matchedWordsByKalma: Map<Int, Set<Int>> = emptyMap(),
     recognizedTextByKalma: Map<Int, String> = emptyMap(),
-    selectedMuftiBadge: String = "مفتی لفظی تفہیم",
+    selectedMuftiBadge: String = "لفظی تفہیم",
     onSpeakArabic: (IslamicKalma) -> Unit,
     onSpeakQariQuranicAudio: (IslamicKalma) -> Unit = { onSpeakArabic(it) },
     onSpeakUrdu: (IslamicKalma) -> Unit,
@@ -1931,7 +1931,7 @@ fun SixKalmaInteractiveCard(
     isListeningMic: Boolean = false,
     matchedWordIndices: Set<Int> = emptySet(),
     recognizedTranscript: String = "",
-    selectedMuftiBadge: String = "مفتی لفظی تفہیم",
+    selectedMuftiBadge: String = "لفظی تفہیم",
     activeSpeakingKey: String? = null,
     onSpeakArabic: () -> Unit,
     onSpeakQariQuranicAudio: () -> Unit = onSpeakArabic,
@@ -2546,7 +2546,7 @@ fun SixKalmaInteractiveCard(
                                             )
                                             if (spotlightPhrase.muftiNoteUrdu.isNotBlank()) {
                                                 Text(
-                                                    text = "🎙️ مفتی نقطہ: ${spotlightPhrase.muftiNoteUrdu}",
+                                                    text = "🎙️ نکتہ: ${spotlightPhrase.muftiNoteUrdu}",
                                                     style = kalmaUrduCompactStyle(10.5f, FontWeight.Normal),
                                                     color = Color(0xFF92400E),
                                                     textAlign = TextAlign.Right
@@ -2844,7 +2844,7 @@ fun SixKalmaInteractiveCard(
 
                                     if (missedIndices.isNotEmpty()) {
                                         Text(
-                                            text = "توجہ طلب الفاظ (ٹیپ کر کے مفتی تلفظ اور معنی سنیں):",
+                                            text = "توجہ طلب الفاظ (ٹیپ کر کے تلفظ اور معنی سنیں):",
                                             style = kalmaUrduCompactStyle(9.5f, FontWeight.Bold),
                                             color = Color(0xFF9F1239),
                                             modifier = Modifier.fillMaxWidth(),
@@ -2944,7 +2944,7 @@ fun SixKalmaInteractiveCard(
                                     modifier = Modifier.size(11.dp)
                                 )
                                 Text(
-                                    text = if (isSpeakingUrdu) "روکیں" else "ترجمہ و مفتی تشریح سنیں",
+                                    text = if (isSpeakingUrdu) "روکیں" else "ترجمہ تشریح سنیں",
                                     style = kalmaUrduCompactStyle(9f, FontWeight.Bold),
                                     color = Color.White
                                 )
@@ -2952,7 +2952,7 @@ fun SixKalmaInteractiveCard(
                         }
 
                         Text(
-                            text = "بامحاورہ اردو ترجمہ و مفتی تشریح:",
+                            text = "بامحاورہ اردو ترجمہ تشریح:",
                             style = kalmaUrduCompactStyle(11f, FontWeight.Bold),
                             color = KalmaEmeraldMid
                         )

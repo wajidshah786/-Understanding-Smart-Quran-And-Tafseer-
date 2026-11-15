@@ -8,8 +8,6 @@ import com.example.data.remote.AgentQuickAction
 import com.example.data.remote.AgentResponse
 import com.example.data.remote.IslamicAgentService
 import com.example.data.remote.LiveQuranSearchResult
-import com.google.firebase.Firebase
-import com.google.firebase.ai.ai
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -56,16 +54,16 @@ enum class AgentMode(
     val promptPrefix: String
 ) {
     MUFTI_ALIM(
-        "Mufti & Alim",
-        "مفتی و عالمِ دین",
-        "Dar-ul-Ifta, Shariah rulings, Quran & Sunnah guidance",
-        "[Focus: Authentic Mufti & Islamic Scholar (Alim-e-Deen) — Comprehensive Shariah, Quran, Hadith & Fiqh Guidance] "
+        "Islamic AI",
+        "اسلامی علمی رہنمائی",
+        "Fiqh, Shariah rulings, Quran & Sunnah guidance",
+        "[Focus: General Islamic Guidance — Quran, Hadith & Fiqh Guidance] "
     ),
     FIQH(
-        "Dar-ul-Ifta & Fatwa",
-        "دارالافتاء و فتاویٰ",
-        "Fatwa, Salah, Fasting, Nikah, Talaq & Halal/Haram rulings",
-        "[Focus: Dar-ul-Ifta Fatwa, Classical Fiqh, Ibadat & Practical Shariah Rulings] "
+        "Fiqh Masail",
+        "فقہی مسائل",
+        "Ruling, Salah, Fasting, Nikah, Talaq & Halal/Haram rulings",
+        "[Focus: Fiqh Ruling, Classical Fiqh, Ibadat & Practical Shariah Rulings] "
     ),
     TAFSIR(
         "Tafsir-ul-Quran",
@@ -126,7 +124,7 @@ enum class AgentModelTier(
 ) {
     FLASH(
         title = "Gemini 3.5 Flash",
-        titleUrdu = "جیمنائی 3.5 فلیش (تیز ترین مفتی و عالم)",
+        titleUrdu = "جیمنائی 3.5 فلیش (تیز رفتار AI)",
         modelName = "gemini-3.5-flash",
         badge = "⚡ Gemini 3.5 Flash",
         description = "Google Gemini 3.5 Flash — the only model the agent uses (works on the free plan)"
@@ -152,7 +150,7 @@ data class ChatMessage(
     val languageMode: AgentLanguageMode = AgentLanguageMode.BILINGUAL,
     val followUpQuestions: List<String> = emptyList(),
     val quickActions: List<AgentQuickAction> = emptyList(),
-    val sourceBadge: String = "Firebase AI Logic • Gemini 3.5 Flash",
+    val sourceBadge: String = "Gemini API • Gemini 3.5 Flash",
     val isSaved: Boolean = false
 )
 
@@ -186,24 +184,17 @@ class IslamicAgentViewModel : ViewModel() {
     private var appContext: Context? = null
     private var searchJob: Job? = null
 
-    // The single model used by the agent (lazy: never created at construction time)
-    private val model by lazy {
-        Firebase.ai.generativeModel(IslamicAgentService.AGENT_MODEL)
-    }
-
-    private fun aiSourceLabel() = if (_uiState.value.customApiKey.isNotBlank()) "Gemini API" else "Firebase AI Logic"
+    private fun aiSourceLabel() = "Gemini API"
 
     /**
-     * Streams the answer. With a Gemini API key the app calls the Gemini API directly (no Firebase /
-     * App Check needed); without a key it uses Firebase AI Logic.
+     * Streams the answer from the Gemini API (key typed in settings, else the build-time key).
      */
     private fun answerStream(prompt: String): kotlinx.coroutines.flow.Flow<String> {
-        val key = _uiState.value.customApiKey
-        return if (key.isNotBlank()) {
-            agentService.streamGeminiDirect(key, prompt)
-        } else {
-            model.generateContentStream(prompt).map { it.text.orEmpty() }
+        val key = _uiState.value.customApiKey.ifBlank { IslamicAgentService.directApiKey }
+        if (key.isBlank()) {
+            return kotlinx.coroutines.flow.flow { throw IslamicAgentService.GeminiApiException(0, "No Gemini API key") }
         }
+        return agentService.streamGeminiDirect(key, prompt)
     }
 
     private val defaultDailyChecklist = listOf(
@@ -242,13 +233,15 @@ class IslamicAgentViewModel : ViewModel() {
             text = """
             بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ
             
-            👳‍♂️ دارالافتاء و اسلامی اے آئی مفتی و عالمِ دین میں خوش آمدید
+            ✨ اسلامی AI معاون میں خوش آمدید
             
-            السلام علیکم ورحمۃ اللہ وبرکاتہ! آپ مجھ سے قرآن و سنت کی روشنی میں کوئی بھی شرعی مسئلہ، فتویٰ، تفسیر یا علمی سوال پوچھ سکتے ہیں:
-            • ⚖️ دارالافتاء و فقہی مسائل: طہارت، نماز، روزہ، زکوٰۃ، نکاح و طلاق، حلال و حرام اور جدید مالیاتی احکام دلائل کے ساتھ معلوم کریں۔
+            السلام علیکم ورحمۃ اللہ وبرکاتہ! آپ قرآن و سنت سے متعلق کوئی بھی سوال پوچھ سکتے ہیں:
+            • ⚖️ فقہی مسائل: طہارت، نماز، روزہ، زکوٰۃ، نکاح و طلاق، حلال و حرام اور جدید مالیاتی احکام دلائل کے ساتھ معلوم کریں۔
             • ✨ تفسیر القرآن و الحدیث: مستند تفاسیر (ابنِ کثیر، معارف القرآن)، شانِ نزول اور صحاح ستہ کی صحیح احادیث بمعہ حوالہ۔
             • 🪙 زکوٰۃ، وراثت (میراث) اور روحانی علاج: سونے چاندی کی زکوٰۃ کا نصاب، شرعی حصصِ میراث، مسنون استخارہ اور نبوی وظائف۔
-            • اوپر دیے گئے ⚖️ دارالافتاء ٹولز یا موڈز منتخب کریں یا نیچے اپنا سوال لکھیں۔
+            • اوپر دیے گئے موڈز منتخب کریں یا نیچے اپنا سوال لکھیں۔
+
+            ⚠️ جوابات AI کے تیار کردہ ہیں، فتویٰ نہیں — اپنے ذاتی مسئلے کے لیے مستند مفتی یا عالم سے رجوع کریں۔
             """.trimIndent(),
             isFromUser = false,
             mode = AgentMode.MUFTI_ALIM,
@@ -286,7 +279,7 @@ class IslamicAgentViewModel : ViewModel() {
                     mushafPage = 440
                 )
             ),
-            sourceBadge = "Firebase AI Logic • Mufti & Alim Engine"
+            sourceBadge = "Islamic AI • خوش آمدید"
         )
     }
 
@@ -310,7 +303,7 @@ class IslamicAgentViewModel : ViewModel() {
     val suggestedQuestions = listOf(
         SuggestedInquiry(
             titleUrdu = "سجدۂ سہو کے شرعی احکام",
-            titleEnglish = "Sajdah Sahw Fatwa",
+            titleEnglish = "Sajdah Sahw Ruling",
             query = "نماز میں سجدۂ سہو کب واجب ہوتا ہے اور اس کا مسنون طریقہ کیا ہے؟",
             mode = AgentMode.FIQH
         ),
@@ -614,7 +607,7 @@ class IslamicAgentViewModel : ViewModel() {
                     )
                 }
             } catch (e: TimeoutCancellationException) {
-                Log.e(TAG, "Firebase AI generation timed out after 60 seconds", e)
+                Log.e(TAG, "Gemini generation timed out after 60 seconds", e)
                 val partial = accumulatedText.toString().trim()
                 if (partial.length >= 200) {
                     // Gemini already wrote a real answer; keep it instead of throwing it away for a canned one
@@ -635,7 +628,7 @@ class IslamicAgentViewModel : ViewModel() {
                 // ALWAYS re-throw CancellationException to preserve cooperative coroutine cancellation
                 throw e
             } catch (e: Exception) {
-                Log.e(TAG, "Primary Firebase AI stream failed (${e.message}), attempting multi-model & scholarly fallback", e)
+                Log.e(TAG, "Gemini stream failed (${e.message}), trying once more / offline fallbackel & scholarly fallback", e)
                 deliverFallbackScholarlyAnswer(
                     streamingMessageId = streamingMessageId,
                     fullPrompt = fullPrompt,
@@ -701,24 +694,19 @@ class IslamicAgentViewModel : ViewModel() {
             } else {
                 try {
                     // Same single model, one more try (for temporary errors such as 503 / overload)
-                    val key = _uiState.value.customApiKey
-                    if (key.isNotBlank()) {
-                        withTimeout(30_000L) { agentService.generateGeminiDirect(key, fullPrompt) }
-                    } else {
-                        agentService.callFirebaseAiWithFallback(
-                            prompt = fullPrompt,
-                            preferredModel = IslamicAgentService.AGENT_MODEL,
-                            maxModels = 1,
-                            timeoutMs = 30_000L
-                        )
-                    }
+                    agentService.callGemini(
+                        prompt = fullPrompt,
+                        preferredModel = IslamicAgentService.AGENT_MODEL,
+                        maxModels = 1,
+                        timeoutMs = 30_000L
+                    )
                 } catch (ce: TimeoutCancellationException) {
                     lastError = ce
                     null
                 } catch (ce: CancellationException) {
                     throw ce
                 } catch (ex: Exception) {
-                    Log.e(TAG, "Alternate Firebase AI model tier also failed: ${ex.message}", ex)
+                    Log.e(TAG, "Gemini retry also failed: ${ex.message}", ex)
                     lastError = ex
                     null
                 }
@@ -729,7 +717,7 @@ class IslamicAgentViewModel : ViewModel() {
                 val actions = agentService.extractSmartActions(fullQuery, parsed.text)
                 parsed.copy(
                     quickActions = actions,
-                    sourceBadge = "Gemini 3.5 Flash • دوبارہ کوشش"
+                    sourceBadge = "Gemini API • دوبارہ کوشش"
                 )
             } else {
                 // 2. No AI answer: show the app's stored offline content, clearly labelled so the user
@@ -834,7 +822,7 @@ class IslamicAgentViewModel : ViewModel() {
                 val result = agentService.testApiKeyConnection(keyToTest, IslamicAgentService.AGENT_MODEL)
                 _uiState.update { it.copy(isTestingApi = false) }
                 if (result.isSuccess) {
-                    val msg = result.getOrNull() ?: "Firebase AI Logic Connected"
+                    val msg = result.getOrNull() ?: "Gemini API Connected"
                     _uiState.update { it.copy(apiTestStatus = msg, isApiConnected = true, errorMessage = null) }
                     onResult(true, msg)
                 } else {
@@ -965,7 +953,7 @@ class IslamicAgentViewModel : ViewModel() {
                             }
                         }
                         val actions = if (!isUser) agentService.extractSmartActions(rawText, rawText) else emptyList()
-                        val rawBadge = o.optString("sourceBadge", "Firebase AI Logic • Gemini 3.5 Flash")
+                        val rawBadge = o.optString("sourceBadge", "Gemini API • Gemini 3.5 Flash")
                             .replace(" • قرآنی سرچ و عالم", "")
                             .replace(" • قرآنی معاون", "")
                         loadedMessages.add(

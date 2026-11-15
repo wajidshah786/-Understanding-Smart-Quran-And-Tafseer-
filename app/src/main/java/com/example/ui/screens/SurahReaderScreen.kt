@@ -230,7 +230,7 @@ fun SurahReaderScreen(
                     ) {
                         Column {
                             Text(
-                                text = "قاری و مفتی منتخب کریں (${allReciters.size} آوازیں)",
+                                text = "قاری منتخب کریں (${allReciters.size} آوازیں)",
                                 style = TextStyle(
                                     fontFamily = JameelNooriNastaleeqFontFamily,
                                     fontSize = 18.sp,
@@ -1381,7 +1381,7 @@ fun SurahReaderScreen(
                                             )
                                             Spacer(modifier = Modifier.width(4.dp))
                                             Text(
-                                                text = "لفظی مفتی اسٹوڈیو",
+                                                text = "لفظی اسٹوڈیو",
                                                 style = TextStyle(
                                                     fontFamily = JameelNooriNastaleeqFontFamily,
                                                     fontSize = 12.5.sp,

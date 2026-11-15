@@ -160,8 +160,8 @@ val WBW_MUFTI_AND_QARI_VOICES = listOf(
     ),
     WbwMuftiQariProfile(
         id = "mufti_wbw_tafheem",
-        nameUrdu = "مفتی لفظ بہ لفظ تفہیم استاد (آسان قرآنی مطلب و تشریح)",
-        shortBadgeUrdu = "مفتی لفظی تفہیم",
+        nameUrdu = "لفظ بہ لفظ تفہیم استاد (آسان قرآنی مطلب و تشریح)",
+        shortBadgeUrdu = "لفظی تفہیم",
         roleDescriptionUrdu = "ہر عربی لفظ کا صاف تلفظ، اردو معنی اور آسان بناوٹ کی وضاحت",
         everyAyahFolder = "Husary_Muallim_128kbps",
         defaultWordSpeed = 0.88f,
@@ -211,8 +211,8 @@ val WBW_MUFTI_AND_QARI_VOICES = listOf(
     ),
     WbwMuftiQariProfile(
         id = "mufti_asan_quran",
-        nameUrdu = "مفتی آسان فہمِ قرآن (لفظی معنی + مکمل خلاصہ)",
-        shortBadgeUrdu = "مفتی آسان فہم",
+        nameUrdu = "آسان فہمِ قرآن (لفظی معنی + مکمل خلاصہ)",
+        shortBadgeUrdu = "آسان فہم",
         roleDescriptionUrdu = "لفظ بہ لفظ اردو ترجمہ اور آخر میں مکمل آسان مفہوم",
         everyAyahFolder = "Minshawy_Teacher_128kbps",
         defaultWordSpeed = 0.90f,
@@ -228,8 +228,8 @@ val WBW_MUFTI_AND_QARI_VOICES = listOf(
     ),
     WbwMuftiQariProfile(
         id = "mufti_kanzul_iman",
-        nameUrdu = "مفتی کنزالایمان و خزائن العرفان (مستند لفظی ترجمہ)",
-        shortBadgeUrdu = "مفتی کنزالایمان",
+        nameUrdu = "کنزالایمان و خزائن العرفان (مستند لفظی ترجمہ)",
+        shortBadgeUrdu = "کنزالایمان",
         roleDescriptionUrdu = "اعلیٰ حضرت امام احمد رضا خانؒ کے مستند ترجمہ کے مطابق لفظ بہ لفظ تعلیم",
         everyAyahFolder = "urdu_shamshad_ali_khan_46kbps",
         defaultWordSpeed = 0.90f,
@@ -262,8 +262,8 @@ val WBW_MUFTI_AND_QARI_VOICES = listOf(
     ),
     WbwMuftiQariProfile(
         id = "mufti_kids_ustad",
-        nameUrdu = "مفتی و معلم اطفال (بچوں اور ابتدائی طلبہ کے استاد)",
-        shortBadgeUrdu = "مفتی اطفال استاد",
+        nameUrdu = "معلم اطفال (بچوں اور ابتدائی طلبہ کے استاد)",
+        shortBadgeUrdu = "اطفال استاد",
         roleDescriptionUrdu = "بچوں اور سیکھنے والوں کے لیے ٹھہر ٹھہر کر آسان لفظ بہ لفظ تعلیم",
         everyAyahFolder = "Minshawy_Teacher_128kbps",
         defaultWordSpeed = 0.82f,
@@ -465,7 +465,7 @@ val WBW_MUFTI_AND_QARI_VOICES = listOf(
     ),
     WbwMuftiQariProfile(
         id = "shamshad_ali_khan_urdu",
-        nameUrdu = "مولانا و مفتی شمشاد علی خان (اردو ترجمہ آڈیو)",
+        nameUrdu = "شمشاد علی خان (اردو ترجمہ آڈیو)",
         shortBadgeUrdu = "مولانا شمشاد (اردو)",
         roleDescriptionUrdu = "مستند مردانہ آواز میں پوری آیت کا مسلسل اردو ترجمہ آڈیو",
         everyAyahFolder = "urdu_shamshad_ali_khan_46kbps",
@@ -557,7 +557,7 @@ fun mapWbwProfileToAppReciterId(profileId: String): String? = when (profileId) {
 enum class WbwAudioTeachMode(val labelUrdu: String) {
     PURE_ARABIC_WBW("صرف عربی تلاوت (لفظ بہ لفظ)"),
     ARABIC_AND_URDU("عربی لفظ + اردو معنی"),
-    MUFTI_WORD_TAFHEEM("مفتی لفظی تفہیم (عربی + تشریح)"),
+    MUFTI_WORD_TAFHEEM("لفظی تفہیم (عربی + تشریح)"),
     QARI_SYNCED_VOICE("مکمل آیت تلاوت (قاری آڈیو)"),
     KIDS_REPEAT_PAUSE("بچوں کی دہرائی (استاد موڈ)")
 }
@@ -2502,7 +2502,7 @@ fun WordByWordAudioStudioDialog(
                                 softWrap = false
                             )
                             Text(
-                                text = "مفتی تفہیم اسٹوڈیو",
+                                text = "تفہیم اسٹوڈیو",
                                 style = wbwUrduCompactStyle(9f, FontWeight.Normal),
                                 color = Color(0xFFA7F3D0),
                                 maxLines = 1,
@@ -2722,7 +2722,7 @@ fun WordByWordAudioStudioDialog(
                                                     )
                                                 }
                                                 Text(
-                                                    text = "🔤 حصہ اول: لفظ بہ لفظ تلاوت و تفہیم کرنے والے قراء و مفتی (${JuzDataset.toArabicNumerals(WBW_WORD_BY_WORD_VOICES.size)})",
+                                                    text = "🔤 حصہ اول: لفظ بہ لفظ تلاوت و تفہیم کرنے والے قراء (${JuzDataset.toArabicNumerals(WBW_WORD_BY_WORD_VOICES.size)})",
                                                     style = wbwUrduCompactStyle(10f, FontWeight.Bold),
                                                     color = Color(0xFF6EE7B7),
                                                     maxLines = 1,
@@ -4421,7 +4421,7 @@ private fun ActiveWordSpotlightCard(
                 }
             }
 
-            // Row 2B: Mufti Easy Word Understanding Strip (مفتی آسان فہم تشریح)
+            // Row 2B: Mufti Easy Word Understanding Strip (آسان فہم تشریح)
             Surface(
                 onClick = onSpeakMuftiNote,
                 shape = RoundedCornerShape(8.dp),
@@ -4453,7 +4453,7 @@ private fun ActiveWordSpotlightCard(
                                 modifier = Modifier.size(10.5.dp)
                             )
                             Text(
-                                text = "مفتی تشریح سنیں",
+                                text = "تشریح سنیں",
                                 style = wbwUrduCompactStyle(9f, FontWeight.Bold),
                                 color = Color.White,
                                 maxLines = 1,
@@ -4465,7 +4465,7 @@ private fun ActiveWordSpotlightCard(
                     Spacer(modifier = Modifier.width(5.dp))
 
                     Text(
-                        text = "مفتی فہم: ’’${wordItem.arabic}‘‘ کا مطلب ’’${wordItem.urdu}‘‘ ہے • بناوٹ: $grammarTag",
+                        text = "فہم: ’’${wordItem.arabic}‘‘ کا مطلب ’’${wordItem.urdu}‘‘ ہے • بناوٹ: $grammarTag",
                         style = wbwUrduCompactStyle(10f, FontWeight.Bold),
                         color = Color(0xFF78350F),
                         maxLines = 1,
@@ -4647,7 +4647,7 @@ private fun ActiveWordSpotlightCard(
 }
 
 /**
- * Advanced Recitation Evaluation & Mufti Correction Card (`📊 تلاوت و حفظ کا مکمل رزلٹ اور مفتی اصلاح کارڈ`)
+ * Advanced Recitation Evaluation & Mufti Correction Card (`📊 تلاوت و حفظ کا مکمل رزلٹ اور اصلاح کارڈ`)
  * Displays live recognition status, accuracy percentage, grade badge, Surah-wide cumulative progress,
  * spoken Arabic transcript, clickable missed/correct word chips, and 1-tap Mufti audio correction!
  */
@@ -4738,7 +4738,7 @@ private fun RecitationDetailedResultCard(
             Color(0xFF92400E)
         )
         else -> Quadruple(
-            "📖 دوبارہ مشق کریں • مفتی آڈیو سن کر دہرائیں ($accuracyPercent%)",
+            "📖 دوبارہ مشق کریں • آڈیو سن کر دہرائیں ($accuracyPercent%)",
             Color(0xFFFFF1F2),
             Color(0xFFE11D48),
             Color(0xFF9F1239)
@@ -5057,7 +5057,7 @@ private fun RecitationDetailedResultCard(
                                             modifier = Modifier.size(11.dp)
                                         )
                                         Text(
-                                            text = if (isPlayingMissedCorrection) "اصلاح روکیں" else "🔊 باقی الفاظ کی مفتی اصلاح سنیں",
+                                            text = if (isPlayingMissedCorrection) "اصلاح روکیں" else "🔊 باقی الفاظ کی اصلاح سنیں",
                                             style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
                                             color = Color.White
                                         )
@@ -5176,7 +5176,7 @@ private fun RecitationDetailedResultCard(
                 }
             } else {
                 Text(
-                    text = "اوپر ’’یہ لفظ سنائیں‘‘، ’’پوری آیت سنائیں‘‘ یا ’’سورۃ سنائیں‘‘ پر ٹیپ کر کے تلاوت کریں — ایپ ہر لفظ چیک کر کے مکمل رزلٹ اور مفتی اصلاح دکھائے گی۔",
+                    text = "اوپر ’’یہ لفظ سنائیں‘‘، ’’پوری آیت سنائیں‘‘ یا ’’سورۃ سنائیں‘‘ پر ٹیپ کر کے تلاوت کریں — ایپ ہر لفظ چیک کر کے مکمل رزلٹ اور اصلاح دکھائے گی۔",
                     style = wbwUrduCompactStyle(10f, FontWeight.Normal),
                     color = Color(0xFF047857),
                     textAlign = TextAlign.Right,

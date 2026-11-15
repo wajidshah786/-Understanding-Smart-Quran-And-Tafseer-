@@ -262,7 +262,7 @@ fun IslamicAgentScreen(
                 }
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE, langCode)
-                putExtra(RecognizerIntent.EXTRA_PROMPT, "اپنا شرعی مسئلہ، فتویٰ یا قرآنی سوال بولیں • Speak your question...")
+                putExtra(RecognizerIntent.EXTRA_PROMPT, "اپنا شرعی مسئلہ، شرعی رہنمائی یا قرآنی سوال بولیں • Speak your question...")
             }
             voiceRecognitionLauncher.launch(intent)
         } catch (_: Exception) {
@@ -347,7 +347,7 @@ fun IslamicAgentScreen(
             .background(screenBg)
             .imePadding()
     ) {
-        // 1. Clean, Focused 2-Row Mufti & Alim Header
+        // 1. Clean, Focused 2-Row Islamic AI Header
         SmartAgentCompactHeader(
             selectedMode = uiState.selectedMode,
             selectedLanguage = uiState.selectedLanguage,
@@ -382,7 +382,7 @@ fun IslamicAgentScreen(
             }
         )
 
-        // 2A. Interactive Mufti & Dar-ul-Ifta Consultation Hub (Fatwa, Zakat, Mirath, Tafsir & Duas)
+        // 2A. Interactive Mufti & Fiqh Consultation Hub (Ruling, Zakat, Mirath, Tafsir & Duas)
         AnimatedVisibility(
             visible = uiState.isDarulIftaPanelOpen,
             enter = expandVertically() + fadeIn(),
@@ -397,7 +397,7 @@ fun IslamicAgentScreen(
                     agentViewModel.closeDarulIftaPanel()
                     agentViewModel.askQuestion(topic.promptQuery)
                 },
-                onSubmitCustomFatwa = { customQuestion, mode ->
+                onSubmitCustomRuling = { customQuestion, mode ->
                     if (customQuestion.isNotBlank()) {
                         focusManager.clearFocus()
                         agentViewModel.selectMode(mode)
@@ -508,7 +508,7 @@ fun IslamicAgentScreen(
                             type = "text/plain"
                             putExtra(
                                 Intent.EXTRA_TEXT,
-                                "$textToShare\n\n— Al-Quran Al-Kareem (Mufti & Alim AI Scholar)"
+                                "$textToShare\n\n— Al-Quran Al-Kareem (Islamic AI AI Scholar)"
                             )
                         }
                         context.startActivity(Intent.createChooser(shareIntent, "شیئر کریں • Share"))
@@ -633,7 +633,7 @@ private fun SmartAgentCompactHeader(
                     .statusBarsPadding()
                     .padding(top = 6.dp, bottom = 7.dp)
             ) {
-                // Row 1: Mufti & Alim Title + Fast Model Switcher + Dar-ul-Ifta Hub + Search + Settings
+                // Row 1: Islamic AI Title + Fast Model Switcher + Fiqh Hub + Search + Settings
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -693,7 +693,7 @@ private fun SmartAgentCompactHeader(
                                 horizontalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
                                 Text(
-                                    text = "مفتی و عالمِ دین AI",
+                                    text = "اسلامی علمی رہنمائی AI",
                                     fontFamily = JameelNooriNastaleeqFontFamily,
                                     color = Color.White,
                                     fontSize = 17.5.sp,
@@ -720,7 +720,7 @@ private fun SmartAgentCompactHeader(
                                 }
                             }
                             Text(
-                                text = "دارالافتاء • تفسیر القرآن • حدیث و فقہی مسائل",
+                                text = "فقہی رہنمائی • تفسیر القرآن • حدیث و فقہی مسائل",
                                 fontFamily = JameelNooriNastaleeqFontFamily,
                                 color = Color.White.copy(alpha = 0.85f),
                                 fontSize = 11.sp,
@@ -730,12 +730,12 @@ private fun SmartAgentCompactHeader(
                         }
                     }
 
-                    // Right Action Group: Dar-ul-Ifta Hub, Search, Language, Settings, New Chat
+                    // Right Action Group: Fiqh Hub, Search, Language, Settings, New Chat
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        // 1. Dar-ul-Ifta & Scholar Quick Hub Button
+                        // 1. Fiqh & Scholar Quick Hub Button
                         Surface(
                             onClick = onToggleDarulIfta,
                             shape = RoundedCornerShape(9.dp),
@@ -755,7 +755,7 @@ private fun SmartAgentCompactHeader(
                             ) {
                                 Text(text = "⚖️", fontSize = 11.sp)
                                 Text(
-                                    text = "دارالافتاء",
+                                    text = "فقہی رہنمائی",
                                     fontFamily = JameelNooriNastaleeqFontFamily,
                                     color = if (isDarulIftaOpen) AgentEmeraldDark else AgentGoldBright,
                                     fontSize = 12.5.sp,
@@ -852,7 +852,7 @@ private fun SmartAgentCompactHeader(
 
                 Spacer(modifier = Modifier.height(6.dp))
 
-                // Row 2: Rich Mufti & Alim-e-Deen Specializations (Equal 32.dp Height, Clean Urdu Labels)
+                // Row 2: Rich Islamic AI assistant Specializations (Equal 32.dp Height, Clean Urdu Labels)
                 LazyRow(
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(horizontal = 10.dp),
@@ -861,8 +861,8 @@ private fun SmartAgentCompactHeader(
                     items(ESSENTIAL_AGENT_MODES) { mode ->
                         val isSelected = mode == selectedMode
                         val (emoji, shortUrdu) = when (mode) {
-                            AgentMode.MUFTI_ALIM -> "👳‍♂️" to "مفتی و عالمِ دین"
-                            AgentMode.FIQH -> "⚖️" to "دارالافتاء و فتاویٰ"
+                            AgentMode.MUFTI_ALIM -> "👳‍♂️" to "اسلامی علمی رہنمائی"
+                            AgentMode.FIQH -> "⚖️" to "فقہی مسائل"
                             AgentMode.TAFSIR -> "✨" to "تفسیر القرآن"
                             AgentMode.HADITH -> "🕌" to "حدیث و سنت"
                             AgentMode.ZAKAT_MIRATH -> "🪙" to "زکوٰۃ، وراثت و تجارت"
@@ -934,7 +934,7 @@ private fun MuftiDarulIftaConsultationPanel(
     isDark: Boolean,
     onClosePanel: () -> Unit,
     onSelectTopic: (DarulIftaQuickTopic) -> Unit,
-    onSubmitCustomFatwa: (String, AgentMode) -> Unit
+    onSubmitCustomRuling: (String, AgentMode) -> Unit
 ) {
     var istiftaQuery by remember { mutableStateOf("") }
 
@@ -953,7 +953,7 @@ private fun MuftiDarulIftaConsultationPanel(
                 .padding(10.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // Header Row: Dar-ul-Ifta & Scholarly Hub Title + Close Button
+            // Header Row: Fiqh & Scholarly Hub Title + Close Button
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -976,7 +976,7 @@ private fun MuftiDarulIftaConsultationPanel(
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "دارالافتاء و علمی مشاورت حب • Mufti & Alim Hub",
+                            text = "فقہی رہنمائی و علمی مشاورت حب • Islamic AI Hub",
                             fontFamily = JameelNooriNastaleeqFontFamily,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
@@ -984,7 +984,7 @@ private fun MuftiDarulIftaConsultationPanel(
                             color = if (isDark) AgentGoldBright else AgentEmeraldDark
                         )
                         Text(
-                            text = "فتویٰ، زکوٰۃ نصاب، تقسیمِ وراثت، تفسیر اور شرعی رہنمائی",
+                            text = "شرعی رہنمائی، زکوٰۃ نصاب، تقسیمِ وراثت، تفسیر اور شرعی رہنمائی",
                             fontFamily = JameelNooriNastaleeqFontFamily,
                             fontSize = 11.5.sp,
                             maxLines = 1,
@@ -1003,7 +1003,7 @@ private fun MuftiDarulIftaConsultationPanel(
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Close Dar-ul-Ifta Hub",
+                            contentDescription = "Close Fiqh Hub",
                             tint = if (isDark) AgentGoldBright else AgentEmeraldMid,
                             modifier = Modifier.size(15.dp)
                         )
@@ -1011,7 +1011,7 @@ private fun MuftiDarulIftaConsultationPanel(
                 }
             }
 
-            // 2-Row Grid of 8 Specialized Mufti & Alim Departments
+            // 2-Row Grid of 8 Specialized Islamic AI Departments
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(7.dp),
                 modifier = Modifier.fillMaxWidth()
@@ -1089,7 +1089,7 @@ private fun MuftiDarulIftaConsultationPanel(
                     keyboardActions = KeyboardActions(
                         onSend = {
                             if (istiftaQuery.isNotBlank()) {
-                                onSubmitCustomFatwa(istiftaQuery, AgentMode.FIQH)
+                                onSubmitCustomRuling(istiftaQuery, AgentMode.FIQH)
                                 istiftaQuery = ""
                             }
                         }
@@ -1099,7 +1099,7 @@ private fun MuftiDarulIftaConsultationPanel(
                 Surface(
                     onClick = {
                         if (istiftaQuery.isNotBlank()) {
-                            onSubmitCustomFatwa(istiftaQuery, AgentMode.FIQH)
+                            onSubmitCustomRuling(istiftaQuery, AgentMode.FIQH)
                             istiftaQuery = ""
                         }
                     },
@@ -1115,7 +1115,7 @@ private fun MuftiDarulIftaConsultationPanel(
                     ) {
                         Text(text = "⚖️", fontSize = 12.sp)
                         Text(
-                            text = "فتویٰ پوچھیں",
+                            text = "شرعی رہنمائی پوچھیں",
                             fontFamily = JameelNooriNastaleeqFontFamily,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
@@ -1845,6 +1845,22 @@ private fun RoyalAgentMessageBubble(
                             isDark = isDark
                         )
 
+                        // Shown under every AI answer (not the welcome card): AI text is not a fatwa
+                        if (message.sourceBadge.startsWith("Gemini API")) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "⚠️ یہ AI کا تیار کردہ جواب ہے، فتویٰ نہیں — غلطی ممکن ہے۔ اپنے مسئلے کے لیے مستند عالم سے تصدیق کریں۔ • AI-generated, may contain mistakes; not a fatwa.",
+                                fontSize = (11f * fontSizeScale).sp,
+                                lineHeight = (16f * fontSizeScale).sp,
+                                color = if (isDark) Color(0xFFE8D9A8) else Color(0xFF7A5A12),
+                                textAlign = TextAlign.Right,
+                                style = TextStyle(textDirection = TextDirection.Rtl),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("ai_disclaimer")
+                            )
+                        }
+
                         // Equal-Sized 3-Column Smart Interactive Actions Grid
                         if (message.quickActions.isNotEmpty()) {
                             Spacer(modifier = Modifier.height(10.dp))
@@ -2143,7 +2159,7 @@ private fun RoyalScholarThinkingIndicator(
             )
             Column {
                 Text(
-                    text = "مفتی و عالمِ دین شرعی و علمی جواب تیار کر رہے ہیں...",
+                    text = "اسلامی علمی رہنمائی شرعی و علمی جواب تیار کر رہے ہیں...",
                     fontFamily = JameelNooriNastaleeqFontFamily,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
@@ -2151,7 +2167,7 @@ private fun RoyalScholarThinkingIndicator(
                     style = TextStyle(textDirection = TextDirection.Rtl)
                 )
                 Text(
-                    text = "${modelTier.badge} • ${mode.title} • Dar-ul-Ifta & Scholar Engine",
+                    text = "${modelTier.badge} • ${mode.title} • Fiqh & Scholar Engine",
                     fontSize = 10.sp,
                     color = AgentGoldBright,
                     fontWeight = FontWeight.SemiBold,
@@ -2295,7 +2311,7 @@ private fun RoyalAgentBottomInputDock(
                         .testTag("agent_input_field"),
                     placeholder = {
                         Text(
-                            text = "مفتی صاحب سے شرعی مسئلہ، فتویٰ، تفسیر، حدیث یا آیت (2:255) پوچھیں...",
+                            text = "اسلامی AI سے شرعی مسئلہ، شرعی رہنمائی، تفسیر، حدیث یا آیت (2:255) پوچھیں...",
                             fontFamily = JameelNooriNastaleeqFontFamily,
                             fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
@@ -2545,12 +2561,12 @@ private fun AgentApiSettingsBottomSheet(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Verified,
-                                        contentDescription = "Firebase AI Logic Active",
+                                        contentDescription = "Gemini API",
                                         tint = AgentGoldBright,
                                         modifier = Modifier.size(14.dp)
                                     )
                                     Text(
-                                        text = if (currentApiKey.isNotBlank()) "Gemini API Key • Direct" else "Firebase AI Logic • App Check",
+                                        text = if (currentApiKey.isNotBlank()) "Gemini API Key • Direct" else "Gemini API • No key",
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.Bold,
                                         maxLines = 1,
@@ -2568,7 +2584,7 @@ private fun AgentApiSettingsBottomSheet(
                                     border = BorderStroke(0.7.dp, AgentGoldBright.copy(alpha = 0.65f))
                                 ) {
                                     Text(
-                                        text = if (currentApiKey.isNotBlank()) "✓ کلید • KEY SET" else "Firebase",
+                                        text = if (currentApiKey.isNotBlank()) "✓ کلید • KEY SET" else "⚠ NO KEY",
                                         fontSize = 9.5.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = Color.White,
@@ -2580,7 +2596,7 @@ private fun AgentApiSettingsBottomSheet(
                             }
 
                             Text(
-                                text = if (currentApiKey.isNotBlank()) "Gemini API کلید سے براہِ راست کنکشن — ایک ماڈل: Gemini 3.5 Flash۔" else "Firebase کے لیے App Check ضروری ہے — یا نیچے Gemini API Key درج کریں۔",
+                                text = if (currentApiKey.isNotBlank()) "Gemini API کلید سے براہِ راست کنکشن — ایک ماڈل: Gemini 3.5 Flash۔" else "AI کے لیے نیچے Gemini API Key درج کریں۔",
                                 fontFamily = JameelNooriNastaleeqFontFamily,
                                 fontSize = 12.5.sp,
                                 maxLines = 1,
@@ -2643,8 +2659,8 @@ private fun AgentApiSettingsBottomSheet(
                         AgentModelTier.FLASH -> Quadruple(
                             "⚡",
                             "ULTRA-FAST",
-                            "جیمنائی 3.5 فلیش — تیز ترین مفتی و عالمِ دین",
-                            listOf("دارالافتاء و فتاویٰ", "تفسیر و حدیث", "لائیو اسٹریمنگ")
+                            "جیمنائی 3.5 فلیش — تیز ترین اسلامی علمی رہنمائی",
+                            listOf("فقہی مسائل", "تفسیر و حدیث", "لائیو اسٹریمنگ")
                         )
                     }
 
@@ -3000,7 +3016,7 @@ private fun AgentApiSettingsBottomSheet(
             }
 
             // 4b. Gemini API key (from aistudio.google.com/apikey). With a key the agent talks to the
-            //     Gemini API directly and does not need Firebase App Check.
+            //     Gemini API directly.
             OutlinedTextField(
                 value = keyInput,
                 onValueChange = { keyInput = it.trim() },
@@ -3008,7 +3024,7 @@ private fun AgentApiSettingsBottomSheet(
                 label = { Text("Gemini API Key (AIza…)") },
                 supportingText = {
                     Text(
-                        if (keyInput.isBlank()) "خالی: Firebase استعمال ہوگا • Empty uses Firebase"
+                        if (keyInput.isBlank()) "خالی: ایپ کی اپنی key استعمال ہوگی • Empty uses built-in key"
                         else "کلید سے براہِ راست Gemini • Direct Gemini API",
                         fontSize = 11.sp
                     )

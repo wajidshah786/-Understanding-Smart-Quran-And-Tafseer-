@@ -453,7 +453,7 @@ fun HomeScreen(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = "١٧ عالمی قرآنی خطوط • ۱۱ قراء و مفتیان • ۷ تفاسیر",
+                                    text = "١٧ عالمی قرآنی خطوط • قراء کی آوازیں • ۷ تفاسیر",
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontFamily = JameelNooriNastaleeqFontFamily,
                                         fontSize = 12.sp,
@@ -1449,7 +1449,7 @@ fun HomeScreen(
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
-                                        text = "۱۱ قراء و مفتیان • ہر لفظ کی آڈیو، اردو معنی اور گوگل وائس تلاوت چیک",
+                                        text = "قراء کی آوازیں • ہر لفظ کی آڈیو، اردو معنی اور گوگل وائس تلاوت چیک",
                                         style = MaterialTheme.typography.bodySmall.copy(
                                             fontFamily = JameelNooriNastaleeqFontFamily,
                                             fontSize = 13.sp,

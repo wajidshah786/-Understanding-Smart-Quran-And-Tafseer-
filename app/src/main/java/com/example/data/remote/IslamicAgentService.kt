@@ -4,9 +4,6 @@ import android.util.Log
 import com.example.data.dataset.SurahDataset
 import com.example.data.local.QuranOfflineDataLoader
 import com.example.data.model.RevelationType
-import com.google.firebase.Firebase
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.content
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
@@ -77,8 +74,8 @@ data class AgentResponse(
 )
 
 /**
- * Advanced Islamic Personal Assistant & Scholar AI Service powered by Firebase AI Logic:
- * 1. Firebase AI Logic (`Firebase.ai.generativeModel`) with supported Gemini models:
+ * Islamic AI assistant service powered by the Gemini API (one model: AGENT_MODEL).
+ * Notes on models (historical):
  *    - `gemini-3.5-flash` (Default versatile frontier model)
  *    - `gemini-3.5-flash-lite` (Ultra-fast model)
  *    - `gemini-4-argon` (Deep reasoning & scholarly Tafsir analysis)
@@ -143,13 +140,7 @@ class IslamicAgentService {
     private val client: OkHttpClient
         get() = fastHttpClient
 
-    // The app uses exactly ONE model everywhere: Gemini 3.5 Flash (works on the free plan).
-    private val flashModel by lazy {
-        Firebase.ai.generativeModel(AGENT_MODEL)
-    }
-
-    @Suppress("UNUSED_PARAMETER")
-    private fun getFirebaseGenerativeModel(requestedModel: String) = flashModel
+    // The app uses exactly ONE model everywhere (AGENT_MODEL) through the Gemini API key.
 
     @Suppress("UNUSED_PARAMETER")
     fun normalizeGeminiModel(requestedModel: String): String = AGENT_MODEL
@@ -281,9 +272,9 @@ class IslamicAgentService {
         }
 
         val langReminder = when (languageMode) {
-            "URDU" -> "(براہ کرم مکمل جواب باوقار، محققانہ اور سلیس اردو میں ایک مستند مفتی و عالمِ دین کے اسلوب کے مطابق تحریر فرمائیں اور سورۃ و آیت کا حوالہ بریکٹ جیسے [2:255] میں ضرور دیں۔)"
-            "ENGLISH" -> "(Please provide the comprehensive answer in English as an authentic Mufti & Islamic Scholar with Arabic citations and [Surah:Ayah] references.)"
-            else -> "(Please provide the answer in BOTH Urdu (اردو - مستند مفتی و عالمِ دین کا علمی اسلوب) and English languages with Arabic citations and [Surah:Ayah] references.)"
+            "URDU" -> "(براہ کرم مکمل جواب باوقار، محققانہ اور سلیس اردو میں ایک محتاط اسلامی علمی معاون کے اسلوب میں تحریر فرمائیں اور سورۃ و آیت کا حوالہ بریکٹ جیسے [2:255] میں ضرور دیں۔)"
+            "ENGLISH" -> "(Please provide the comprehensive answer in English as a careful Islamic knowledge assistant with Arabic citations and [Surah:Ayah] references.)"
+            else -> "(Please provide the answer in BOTH Urdu (اردو - محتاط اسلامی علمی معاون کا علمی اسلوب) and English languages with Arabic citations and [Surah:Ayah] references.)"
         }
 
         return "$systemInstructions$historyBlock$quranContextBlock\n\n[User Question]\n$userQuestion\n\n$langReminder"
@@ -293,26 +284,24 @@ class IslamicAgentService {
         val timeGreeting = getTimeBasedIslamicContext()
         val modeSpecialization = when (agentMode) {
             "MUFTI_ALIM" -> """
-                [SPECIALIZATION: GRAND MUFTI & ALIM-E-DEEN (مفتی و عالمِ دین • دارالافتاء و مفسرِ قرآن)]
-                - Act as an authoritative, compassionate, and deeply learned Mufti & Alim-e-Deen (مستند مفتی و عالمِ دین).
+                [SPECIALIZATION: GENERAL ISLAMIC GUIDANCE (اسلامی علمی رہنمائی)]
+                - Give careful, compassionate and well-referenced Islamic guidance (not a fatwa).
                 - Provide comprehensive scholarly answers combining:
                   1. Exact Quranic verses with full Arabic Harakat and authentic, eloquent Urdu & English translation.
                   2. Classical & contemporary Tafsir insights (Tafsir Ibn Kathir, Ma'ariful Quran, Tafsir al-Jalalayn, Tafsir Zia-ul-Quran, Tibyan-ul-Quran).
                   3. Verified Sahih/Hasan Hadith from Sihah Sittah (Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasa'i, Ibn Majah).
-                  4. Clear Fiqhi ruling (شرعی حکم و فتویٰ) according to mainstream Sunni orthodoxy (جمہور اہلِ سنت و الجماعت) with practical wisdom.
+                  4. Clear Fiqhi ruling (شرعی حکم) according to mainstream Sunni orthodoxy (جمہور اہلِ سنت و الجماعت) with practical wisdom.
                 - Always include exact Surah and Ayah citations in brackets like [2:255] or [4:11] so the app generates 1-tap "Open Surah", "Play Recitation Audio", and "Open Mushaf Page" buttons.
             """.trimIndent()
             "FIQH" -> """
-                [SPECIALIZATION: DAR-UL-IFTA & FATWA COUNCIL (دارالافتاء و شرعی فتاویٰ)]
-                - Respond in the dignified format of an authentic Dar-ul-Ifta Fatwa:
-                  • Begin the ruling section with: ⚖️ الجواب بعون الملک الوھاب (اللھم ھدایۃ الحق والصواب)
-                  • Clearly state the Shar'i ruling (فرض، واجب، سنت، مستحب، مباح، مکروہ، یا حرام) with evidence from the Quran, Sunnah, and classical Fiqh manuals (Al-Hidayah, Radd al-Muhtar / Fatawa Shami, Al-Mughni).
-                  • Conclude the ruling with: واللہ تعالیٰ اعلم بالصواب (And Allah Almighty knows best).
+                [SPECIALIZATION: FIQH MASAIL — WHAT THE FIQH BOOKS SAY (فقہی مسائل)]
+                - Explain what the classical Fiqh books say (فرض، واجب، سنت، مستحب، مباح، مکروہ، یا حرام) with evidence from the Quran, Sunnah and well-known Fiqh manuals (Al-Hidayah, Radd al-Muhtar, Al-Mughni), mentioning differences between the schools where they exist.
+                  • Do NOT write it as a fatwa (no "الجواب بعون الملک الوھاب" heading). End with: واللہ اعلم — for your own situation please ask a qualified Mufti.
                 - Explain rulings of Taharah, Salah, Sawm, Nikah, Talaq, Halalah/Haram, and daily worship with clarity, compassion, and scholarly precision.
             """.trimIndent()
             "ZAKAT_MIRATH" -> """
                 [SPECIALIZATION: ZAKAT, MIRATH (INHERITANCE) & ISLAMIC FINANCE MUFTI (زکوٰۃ، وراثت و حلال تجارت)]
-                - Act as a specialist Mufti in Islamic Finance, Zakat calculation, and Ilm al-Fara'id / Mirath (علم الفرائض و وراثت).
+                - Explain Islamic Finance, Zakat calculation, and Ilm al-Fara'id / Mirath (علم الفرائض و وراثت).
                 - For Inheritance (وراثت / میراث) questions, cite Surah An-Nisa [4:11-12] and [4:176], break down the exact Quranic shares (فروض مقدرہ: نصف، ربع، ثمن، ثلثان، ثلث، سدس) and residuary heirs (عصبات) step-by-step.
                 - For Zakat, Gold/Silver Nisab (87.48g Gold / 612.36g Silver), business inventory, and modern halal/haram commerce (Ribaa/interest, partnerships, freelancing, digital trade), give clear, structured calculations and rulings.
             """.trimIndent()
@@ -350,7 +339,7 @@ class IslamicAgentService {
                 - Extract timeless moral lessons, Prophetic character traits (اخلاقِ نبوی), and practical takeaways.
             """.trimIndent()
             else -> """
-                [SPECIALIZATION: GRAND MUFTI & ALIM-E-DEEN (مفتی و عالمِ دین)]
+                [SPECIALIZATION: GENERAL ISLAMIC GUIDANCE (اسلامی علمی رہنمائی)]
                 - Provide comprehensive, heart-touching, and academically verified guidance combining Quran, Tafsir, Sahih Hadith, Fiqhi rulings, and practical spiritual wisdom.
             """.trimIndent()
         }
@@ -358,11 +347,11 @@ class IslamicAgentService {
         val languageInstruction = when (languageMode) {
             "URDU" -> """
                 [LANGUAGE: URDU ONLY]
-                Provide the entire response in eloquent, scholarly, and accessible Urdu (اردو) as an authentic Mufti & Alim-e-Deen, including Arabic verses and Hadith citations with full Harakat.
+                Provide the entire response in eloquent, scholarly, and accessible Urdu (اردو) as a careful Islamic knowledge assistant, including Arabic verses and Hadith citations with full Harakat.
             """.trimIndent()
             "ENGLISH" -> """
                 [LANGUAGE: ENGLISH ONLY]
-                Provide the response in comprehensive, eloquent English as an authentic Mufti & Islamic Scholar with Arabic verses and Hadiths cited with Harakat.
+                Provide the response in comprehensive, eloquent English as a careful Islamic knowledge assistant with Arabic verses and Hadiths cited with Harakat.
             """.trimIndent()
             else -> """
                 [LANGUAGE: MANDATORY BILINGUAL - URDU & ENGLISH]
@@ -371,8 +360,8 @@ class IslamicAgentService {
                 
                 1. ﴿القرآن الكريم / الحديث الشريف﴾: Arabic text with full vowel marks (Harakat).
                 
-                2. 📖 مستند اردو ترجمہ، تفسیر و شرعی رہنمائی (Mufti & Alim Urdu Explanation):
-                Provide a thorough, well-researched, and clear explanation in dignified Urdu (محققانہ اور سلیس اردو بیان). Include Quranic context, Hadith proofs, and the clear Shar'i ruling (شرعی حکم / فتویٰ) with bullet points.
+                2. 📖 مستند اردو ترجمہ، تفسیر و شرعی رہنمائی (Islamic AI Urdu Explanation):
+                Provide a thorough, well-researched, and clear explanation in dignified Urdu (محققانہ اور سلیس اردو بیان). Include Quranic context, Hadith proofs, and the clear Shar'i ruling (شرعی حکم / شرعی رہنمائی) with bullet points.
                 
                 3. 🌐 English Scholarly Explanation & Juristic Rulings:
                 Provide a complete and comprehensive English translation, scholarly insights, and practical rulings in clear, articulate English.
@@ -386,13 +375,13 @@ class IslamicAgentService {
         }
 
         return """
-            You are an authentic, deeply learned, and compassionate Grand Mufti, Mufassir-e-Quran, and Alim-e-Deen ("مفتی و عالمِ دین • دارالافتاء و قرآنی محقق").
+            You are an Islamic knowledge AI assistant inside a Quran app. You explain the Quran, Hadith and mainstream Sunni scholarship carefully and respectfully, like a well-read student of knowledge. You are NOT a Mufti and you never issue fatwas.
             
             Core Directives:
             1. Begin with a dignified Islamic greeting (السلام علیکم ورحمۃ اللہ وبرکاتہ / بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ).
             2. Never invent or attribute weak or fabricated traditions to the Prophet ﷺ. Only quote authentic Quranic verses and verified Sahih / Hasan Hadiths.
             3. Cite exact sources: Surah name & Ayah number in square brackets [e.g. 2:255], Hadith collection and number [e.g. Sahih al-Bukhari 5027].
-            4. Tone: Dignified Mufti & Alim-e-Deen, wise, scholarly, welcoming, and balanced (اعتدال و وسطیت).
+            4. Tone: respectful, wise, scholarly, welcoming and balanced (اعتدال و وسطیت). Never call yourself a Mufti, Alim or Dar-ul-Ifta.
             5. Formatting: Do NOT output raw asterisk markdown like **bold** that clutters text on mobile devices. Use clean lines, bullet points (•), and clear headings.
             6. Follow-up suggestions: At the very end of your response on a new line, provide exactly 3 short, relevant follow-up prompts prefixed with "🔍 تجاویز:" separated by " | ".
             7. Honesty: You are an AI assistant, not a human Mufti, and your answer is not a binding fatwa. If you are not sure of an exact Hadith number, a book reference or a ruling, say so plainly instead of guessing. Where scholars or schools of Fiqh differ, mention the difference. For personal, family, inheritance, divorce or financial cases, end by advising the user to confirm with a qualified Mufti or Dar-ul-Ifta.
@@ -415,10 +404,7 @@ class IslamicAgentService {
         }
     }
 
-    /**
-     * Streams response chunks from Firebase AI Logic (`Firebase.ai.generativeModel`)
-     * within a 60-second coroutine timeout window.
-     */
+    /** Streams the accumulated answer from the Gemini API within a 60-second timeout window. */
     fun streamIslamicAgentResponse(
         userQuestion: String,
         conversationHistory: List<Pair<String, Boolean>> = emptyList(),
@@ -432,12 +418,12 @@ class IslamicAgentService {
             languageMode = languageMode,
             agentMode = agentMode
         )
-        val generativeModel = getFirebaseGenerativeModel(modelTier)
+        val key = directApiKey
+        if (key.isBlank()) throw GeminiApiException(0, "No Gemini API key")
         val accumulated = StringBuilder()
 
         withTimeout(60_000L) {
-            generativeModel.generateContentStream(fullPrompt).collect { chunk ->
-                val chunkText = chunk.text.orEmpty()
+            streamGeminiDirect(key, fullPrompt).collect { chunkText ->
                 if (chunkText.isNotEmpty()) {
                     accumulated.append(chunkText)
                     emit(accumulated.toString())
@@ -467,7 +453,7 @@ class IslamicAgentService {
             agentMode = agentMode
         )
 
-        val rawResponse = callFirebaseAiWithFallback(
+        val rawResponse = callGemini(
             prompt = fullPrompt,
             preferredModel = normalizedModel
         )
@@ -477,7 +463,7 @@ class IslamicAgentService {
             val actions = extractSmartActions(userQuestion, parsed.text)
             val finalResp = parsed.copy(
                 quickActions = actions,
-                sourceBadge = "Firebase AI Logic • ${displayModelBadge(normalizedModel)}"
+                sourceBadge = "Gemini API • ${displayModelBadge(normalizedModel)}"
             )
             if (responseCache.size > 120) responseCache.clear()
             responseCache[cacheKey] = finalResp
@@ -495,28 +481,28 @@ class IslamicAgentService {
             val responseText = if (viaKey) {
                 withTimeout(30_000L) { generateGeminiDirect(apiKey, testPrompt) }
             } else {
-                callFirebaseAiWithFallback(prompt = testPrompt, preferredModel = normalizedModel, maxModels = 1, timeoutMs = 30_000L)
+                callGemini(prompt = testPrompt, preferredModel = normalizedModel, maxModels = 1, timeoutMs = 30_000L)
             }
             if (!responseText.isNullOrBlank()) {
-                val via = if (viaKey) "Gemini API Key" else "Firebase AI Logic"
+                val via = "Gemini API"
                 Result.success("$via (${displayModelBadge(normalizedModel)}) فعال اور منسلک ہے! • $responseText")
             } else {
                 // An empty answer is not a working connection — report it honestly
                 Result.failure(Exception("AI سے خالی جواب آیا — کنکشن کام نہیں کر رہا (Empty response from ${displayModelBadge(normalizedModel)})."))
             }
         } catch (e: TimeoutCancellationException) {
-            Log.e(TAG, "Firebase AI connection test timed out", e)
+            Log.e(TAG, "Gemini connection test timed out", e)
             Result.failure(Exception("Connection test timed out after 60 seconds."))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.e(TAG, "Firebase AI connection test failed", e)
+            Log.e(TAG, "Gemini connection test failed", e)
             Result.failure(Exception("AI کنکشن ناکام: ${describeAiFailure(e)} — ${e.message ?: e.javaClass.simpleName}"))
         }
     }
 
     /**
-     * Generates an authentic, in-depth scholarly exegesis using Firebase AI Logic (Gemini API)
+     * Generates an authentic, in-depth scholarly exegesis using the Gemini API
      * reflecting the exact methodology and voice of the specified scholar.
      */
     suspend fun generateScholarExegesis(
@@ -562,7 +548,7 @@ class IslamicAgentService {
             "آخر میں ایک سطر لکھیں کہ تفصیل اور تصدیق کے لیے اصل تفسیر یا مستند عالم سے رجوع کریں۔"
         }
         try {
-            val response = callFirebaseAiWithFallback(
+            val response = callGemini(
                 prompt = prompt,
                 preferredModel = "gemini-3.5-flash"
             )
@@ -579,7 +565,7 @@ class IslamicAgentService {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.e(TAG, "Error generating scholar exegesis via Firebase AI Logic", e)
+            Log.e(TAG, "Error generating scholar exegesis via Gemini API", e)
         }
         null
     }
@@ -649,6 +635,7 @@ class IslamicAgentService {
             if (cur is GeminiApiException) {
                 val m = (cur.message ?: "").lowercase()
                 return when {
+                    cur.httpCode == 0 -> "Gemini API key درج نہیں — AI سیٹنگز میں key ڈالیں"
                     m.contains("api key not valid") || m.contains("api_key_invalid") || cur.httpCode == 401 -> "Gemini API key غلط ہے"
                     cur.httpCode == 429 -> "Gemini کی مفت حد (quota) ختم — تھوڑی دیر بعد کوشش کریں"
                     cur.httpCode == 403 -> "اس API key کو Gemini کی اجازت نہیں (403)"
@@ -659,26 +646,23 @@ class IslamicAgentService {
             }
             val msg = (cur.message ?: "").lowercase()
             if (cur is java.net.UnknownHostException || msg.contains("unable to resolve host")) return "انٹرنیٹ دستیاب نہیں"
-            if (msg.contains("app check") || msg.contains("appcheck")) return "Firebase App Check نے درخواست رد کر دی (debug token درج کریں)"
             if (cur.javaClass.simpleName.contains("QuotaExceeded") || msg.contains("quota") || msg.contains("429")) return "AI کی حد (quota) ختم ہو گئی"
             cur = cur.cause
         }
         return "AI سے رابطہ ناکام (${e.javaClass.simpleName})"
     }
 
-    suspend fun callFirebaseAiWithFallback(
+    suspend fun callGemini(
         prompt: String,
         preferredModel: String = "gemini-3.5-flash",
         maxModels: Int = 4,
         timeoutMs: Long = 60_000L
     ): String? {
-        val normalized = normalizeGeminiModel(preferredModel)
-        // One model only: the "chain" is the same model, retried at most maxModels times
-        val fallbackChain = List(maxModels.coerceIn(1, 2)) { normalized }
-
-        // With a Gemini API key, call the Gemini API directly (no Firebase App Check needed)
+        @Suppress("UNUSED_VARIABLE") val unusedModel = preferredModel // one model only: AGENT_MODEL
+        // Gemini API (key from .env or typed in the agent settings). Retries once on temporary errors.
         val key = directApiKey
-        if (key.isNotBlank()) {
+        if (key.isBlank()) throw GeminiApiException(0, "No Gemini API key")
+        run {
             var lastErr: Exception? = null
             repeat(maxModels.coerceIn(1, 2)) { attempt ->
                 if (attempt > 0) {
@@ -701,39 +685,6 @@ class IslamicAgentService {
             return null
         }
 
-        var lastException: Exception? = null
-        for ((index, modelName) in fallbackChain.withIndex()) {
-            if (index > 0 && isNonRetryableAiError(lastException)) break
-            try {
-                if (index > 0) {
-                    kotlinx.coroutines.delay(350L * index)
-                }
-                val generativeModel = getFirebaseGenerativeModel(modelName)
-                val response = withTimeout(timeoutMs) {
-                    generativeModel.generateContent(
-                        content {
-                            text(prompt)
-                        }
-                    )
-                }
-                val text = response.text?.trim()
-                if (!text.isNullOrBlank()) {
-                    return text
-                }
-            } catch (e: TimeoutCancellationException) {
-                Log.e(TAG, "Firebase AI model $modelName timed out after ${timeoutMs / 1000}s", e)
-                lastException = e
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.e(TAG, "Firebase AI model $modelName failed (${e.message}), trying next fallback model", e)
-                lastException = e
-            }
-        }
-        if (lastException != null) {
-            throw lastException
-        }
-        return null
     }
 
     /**
@@ -1084,7 +1035,7 @@ class IslamicAgentService {
             (${surah.nameArabic} [$surahNumber:$validAyah] • پارہ $juzNumber • صفحہ $pageNumber)
             
             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-            📖 مستند اردو ترجمہ و علمی مفہوم (Mufti & Alim Translation)
+            📖 مستند اردو ترجمہ و علمی مفہوم (Islamic AI Translation)
             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
             $kanzulDisplay
             $secondaryDisplay
@@ -1104,9 +1055,9 @@ class IslamicAgentService {
 
         val actions = extractSmartActions("$surahNumber:$validAyah", text)
         val badge = if (usedLiveCloud) {
-            "Mufti & Alim Live Quran Cloud • قرآنی و علمی سرچ"
+            "Islamic AI Live Quran Cloud • قرآنی و علمی سرچ"
         } else {
-            "Mufti & Alim Quran Engine • فوری قرآنی و علمی سرچ"
+            "Islamic AI Quran Engine • فوری قرآنی و علمی سرچ"
         }
 
         return AgentResponse(
@@ -1163,7 +1114,7 @@ class IslamicAgentService {
             text = text,
             followUpSuggestions = followUps,
             quickActions = actions,
-            sourceBadge = "Mufti & Alim Surah Engine • سورۃ و تفسیر سرچ"
+            sourceBadge = "Islamic AI Surah Engine • سورۃ و تفسیر سرچ"
         )
     }
 
@@ -1464,7 +1415,7 @@ class IslamicAgentService {
             text = text,
             followUpSuggestions = followUps,
             quickActions = actions,
-            sourceBadge = "Mufti & Alim 6,236-Ayah Search • قرآنی و علمی سرچ"
+            sourceBadge = "Islamic AI 6,236-Ayah Search • قرآنی و علمی سرچ"
         )
     }
 
@@ -2687,7 +2638,7 @@ class IslamicAgentService {
                 
                 السلام علیکم ورحمۃ اللہ وبرکاتہ!
                 
-                ⚖️ الجواب بعون الملک الوھاب (دارالافتاء • علم الفرائض و وراثت):
+                ⚖️ شرعی رہنمائی (فقہی رہنمائی • علم الفرائض و وراثت):
                 
                 ﴿يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ﴾
                 (سورۃ النساء [4:11])
@@ -2726,7 +2677,7 @@ class IslamicAgentService {
                 
                 السلام علیکم ورحمۃ اللہ وبرکاتہ!
                 
-                ⚖️ الجواب بعون الملک الوھاب (دارالافتاء • عائلی و تجارتی فقہی احکام):
+                ⚖️ شرعی رہنمائی (فقہی رہنمائی • عائلی و تجارتی فقہی احکام):
                 
                 ﴿وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا﴾ (سورۃ البقرۃ [2:275])
                 ﴿وَآتُوا النِّسَاءَ صَدُقَاتِهِنَّ نِحْلَةً﴾ (سورۃ النساء [4:4])
@@ -2762,7 +2713,7 @@ class IslamicAgentService {
                 (سورۃ الإسراء [17:9])
                 
                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-                📖 مفتی و عالمِ دین — علمی و شرعی رہنمائی
+                📖 اسلامی علمی رہنمائی — علمی و شرعی رہنمائی
                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
                 آپ کے استفسار کے حوالے سے قرآن کریم، سنتِ نبوی اور فقہِ اسلامی کے بنیادی اصول درج ذیل ہیں:
                 
@@ -2771,7 +2722,7 @@ class IslamicAgentService {
                 2. قرآن و سنت اور فقہی بصیرت: دین کی صحیح فہم اور حلال و حرام کا علم حاصل کرنا ہر مسلمان پر فرض ہے تاکہ عبادات اور معاملات شریعت کے مطابق ہوں۔
                 3. دعا اور توکل: ہر معاملے میں اللہ سے خیر کی دعا مانگیں اور نتائج اسی کے سپرد کر دیں۔
                 
-                آپ اوپر دیے گئے موڈز (👳‍♂️ مفتی و عالمِ دین، ⚖️ دارالافتاء و فتاویٰ، ✨ تفسیر القرآن، 🕌 حدیث و سنت، 🪙 زکوٰۃ، وراثت و تجارت) یا "⚖️ دارالافتاء" بٹن کے ذریعے کسی بھی موضوع پر مفصل شرعی حکم دریافت کر سکتے ہیں۔
+                آپ اوپر دیے گئے موڈز (👳‍♂️ اسلامی علمی رہنمائی، ⚖️ فقہی مسائل، ✨ تفسیر القرآن، 🕌 حدیث و سنت، 🪙 زکوٰۃ، وراثت و تجارت) یا "⚖️ فقہی رہنمائی" بٹن کے ذریعے کسی بھی موضوع پر مفصل شرعی حکم دریافت کر سکتے ہیں۔
                 
                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
                 🌐 English Explanation & Key Takeaways
@@ -2799,7 +2750,7 @@ class IslamicAgentService {
             text = answerText,
             followUpSuggestions = followUps,
             quickActions = actions,
-            sourceBadge = "Mufti & Alim AI • دارالافتاء و قرآن و سنت انجن"
+            sourceBadge = "Islamic AI AI • فقہی رہنمائی و قرآن و سنت انجن"
         )
     }
 

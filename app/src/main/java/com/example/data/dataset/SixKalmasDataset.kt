@@ -41,7 +41,7 @@ object SixKalmasDataset {
             englishTranslation = "There is none worthy of worship except Allah; Muhammad (peace be upon him) is the Messenger of Allah.",
             transliteration = "Laa ilaaha illallaahu Muhammadur Rasoolullaah.",
             fadilahUrdu = "حدیثِ نبوی ﷺ: سب سے افضل ذکر ’’لَآ اِلٰهَ اِلَّا اللّٰهُ‘‘ ہے، اور جس کا آخری کلام یہ کلمہ ہو وہ جنت میں داخل ہوگا (جامع ترمذی، سنن ابی داؤد)۔",
-            muftiTafheemUrdu = "مفتی آسان فہم تشریح: کلمہ طیب اسلام کی سب سے پہلی بنیاد ہے۔ اس کے دو حصے ہیں: پہلے حصے میں تمام باطل معبودوں کی نفی کر کے صرف ایک اللہ کی عبادت کا اقرار ہے، اور دوسرے حصے میں حضرت محمد مصطفیٰ ﷺ کو اللہ کا سچا رسول ماننے کا اعلان ہے۔",
+            muftiTafheemUrdu = "آسان فہم تشریح: کلمہ طیب اسلام کی سب سے پہلی بنیاد ہے۔ اس کے دو حصے ہیں: پہلے حصے میں تمام باطل معبودوں کی نفی کر کے صرف ایک اللہ کی عبادت کا اقرار ہے، اور دوسرے حصے میں حضرت محمد مصطفیٰ ﷺ کو اللہ کا سچا رسول ماننے کا اعلان ہے۔",
             recommendedCount = 100,
             phrases = listOf(
                 KalmaPhrase("لَآ اِلٰهَ", "نہیں ہے کوئی معبود", "There is no deity", "کسی غیر کی عبادت کی نفی"),
@@ -73,7 +73,7 @@ object SixKalmasDataset {
             englishTranslation = "I bear witness that there is none worthy of worship except Allah, the One alone, without partner, and I bear witness that Muhammad (peace be upon him) is His servant and Messenger.",
             transliteration = "Ash-hadu al-laa ilaaha illallaahu wahdahoo laa shareeka lahoo wa ash-hadu anna Muhammadan 'abduhoo wa rasooluh.",
             fadilahUrdu = "حدیثِ مبارکہ: جو شخص وضو کے بعد یہ کلمہِ شہادت پڑھے اس کے لیے جنت کے آٹھوں دروازے کھول دیے جاتے ہیں (صحیح مسلم)۔",
-            muftiTafheemUrdu = "مفتی آسان فہم تشریح: کلمہ شہادت میں مومن دل کے یقین اور زبان کی گواہی کے ساتھ اعلان کرتا ہے کہ اللہ اپنی ذات اور صفات میں یکتا ہے، اس کا کوئی ساجھی نہیں، اور حضور اکرم ﷺ اللہ کے کامل بندے اور آخری رسول ہیں۔",
+            muftiTafheemUrdu = "آسان فہم تشریح: کلمہ شہادت میں مومن دل کے یقین اور زبان کی گواہی کے ساتھ اعلان کرتا ہے کہ اللہ اپنی ذات اور صفات میں یکتا ہے، اس کا کوئی ساجھی نہیں، اور حضور اکرم ﷺ اللہ کے کامل بندے اور آخری رسول ہیں۔",
             recommendedCount = 3,
             phrases = listOf(
                 KalmaPhrase("اَشْهَدُ", "میں گواہی دیتا ہوں", "I bear witness", "دل و زبان سے سچی گواہی"),
@@ -114,7 +114,7 @@ object SixKalmasDataset {
             englishTranslation = "Glory be to Allah, and all praise be to Allah, and there is none worthy of worship except Allah, and Allah is the Greatest. And there is no might nor power except from Allah, the Most High, the Most Great.",
             transliteration = "Subhaanallaahi walhamdu lillaahi wa laa ilaaha illallaahu wallaahu akbar. Wa laa hawla wa laa quwwata illaa billaahil 'Aliyyil 'Azeem.",
             fadilahUrdu = "حدیثِ نبوی ﷺ: یہ کلمات اللہ تعالیٰ کو تمام کلاموں میں سب سے زیادہ محبوب ہیں اور جنت کے خزانوں میں سے ایک خزانہ ہیں (صحیح مسلم، صحیح بخاری)۔",
-            muftiTafheemUrdu = "مفتی آسان فہم تشریح: کلمہ تمجید میں اللہ تعالیٰ کی پاکی، تعریف، وحدانیت اور بڑائی بیان کی گئی ہے، اور ساتھ ہی بندہ اپنی عاجزی کا اقرار کرتا ہے کہ گناہ سے بچنے اور نیکی کرنے کی توفیق صرف اللہ ہی سے ملتی ہے۔",
+            muftiTafheemUrdu = "آسان فہم تشریح: کلمہ تمجید میں اللہ تعالیٰ کی پاکی، تعریف، وحدانیت اور بڑائی بیان کی گئی ہے، اور ساتھ ہی بندہ اپنی عاجزی کا اقرار کرتا ہے کہ گناہ سے بچنے اور نیکی کرنے کی توفیق صرف اللہ ہی سے ملتی ہے۔",
             recommendedCount = 33,
             phrases = listOf(
                 KalmaPhrase("سُبْحَانَ اللّٰهِ", "اللہ پاک ہے", "Glory be to Allah", "اللہ ہر عیب اور کمی سے پاک ہے"),
@@ -159,7 +159,7 @@ object SixKalmasDataset {
             englishTranslation = "There is none worthy of worship except Allah. He is alone and has no partner. To Him belongs the Kingdom and for Him is all praise. He gives life and causes death, and He is Ever-Living and will never die. Possessor of Majesty and Honor; in His hand is all good, and He has power over all things.",
             transliteration = "Laa ilaaha illallaahu wahdahoo laa shareeka lahoo lahul mulku wa lahul hamdu yuhyee wa yumeetu wa huwa hayyul-laa yamootu abadan abadaa. Zul-jalaali wal-ikraam, biyadihil khayr, wa huwa 'alaa kulli shay'in qadeer.",
             fadilahUrdu = "حدیثِ مبارکہ: جو شخص دن میں دس یا سو مرتبہ یہ کلماتِ توحید پڑھے اسے غلام آزاد کرنے کا ثواب ملتا ہے اور شیطان سے حفاظت رہتی ہے (صحیح بخاری و مسلم)۔",
-            muftiTafheemUrdu = "مفتی آسان فہم تشریح: کلمہ توحید میں اللہ کی کامل بادشاہی، حیات و موت پر اس کے اختیار، اس کی ہمیشگی اور ہر چیز پر اس کی قدرتِ کاملہ کا جامع بیان ہے۔",
+            muftiTafheemUrdu = "آسان فہم تشریح: کلمہ توحید میں اللہ کی کامل بادشاہی، حیات و موت پر اس کے اختیار، اس کی ہمیشگی اور ہر چیز پر اس کی قدرتِ کاملہ کا جامع بیان ہے۔",
             recommendedCount = 10,
             phrases = listOf(
                 KalmaPhrase("لَآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ", "اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے اس کا کوئی شریک نہیں", "None is worthy of worship but Allah alone, without partner"),
@@ -216,7 +216,7 @@ object SixKalmasDataset {
             englishTranslation = "I seek forgiveness from Allah, my Lord, from every sin I committed knowingly or unknowingly, secretly or openly, and I turn to Him in repentance from the sin that I know and from the sin that I do not know. Surely You are the Knower of the unseen, the Concealer of faults, and the Forgiver of sins. And there is no power nor strength except from Allah, the Most High, the Most Great.",
             transliteration = "Astaghfirullaaha Rabbee min kulli zambin aznabtuhoo 'amadan aw khata'an sirran aw 'alaaniyatan wa atoobu ilayhi minaz-zambil-lazee a'lamu wa minaz-zambil-lazee laa a'lamu. Innaka Anta 'Allaamul-ghuyoobi wa Sattaarul-'uyoobi wa Ghaffaaruz-zunoobi wa laa hawla wa laa quwwata illaa billaahil 'Aliyyil 'Azeem.",
             fadilahUrdu = "حدیثِ مبارکہ: جو شخص پابندی کے ساتھ استغفار کرتا رہے، اللہ تعالیٰ ہر تنگی سے اس کے لیے نکلنے کا راستہ بنا دیتا ہے اور ہر غم سے نجات عطا فرماتا ہے (سنن ابی داؤد)۔",
-            muftiTafheemUrdu = "مفتی آسان فہم تشریح: کلمہ استغفار بندے کو اپنے رب کے حضور سچی توبہ کا طریقہ سکھاتا ہے کہ انسان اپنے جانے انجانے، چھپے اور کھلے تمام گناہوں کی معافی مانگے کیونکہ اللہ عیب ڈھانپنے والا اور بخشنے والا ہے۔",
+            muftiTafheemUrdu = "آسان فہم تشریح: کلمہ استغفار بندے کو اپنے رب کے حضور سچی توبہ کا طریقہ سکھاتا ہے کہ انسان اپنے جانے انجانے، چھپے اور کھلے تمام گناہوں کی معافی مانگے کیونکہ اللہ عیب ڈھانپنے والا اور بخشنے والا ہے۔",
             recommendedCount = 7,
             phrases = listOf(
                 KalmaPhrase("اَسْتَغْفِرُ اللّٰهَ رَبِّيْ مِنْ كُلِّ ذَنْۢبٍ", "میں اپنے رب اللہ سے ہر گناہ کی بخشش مانگتا ہوں", "I seek forgiveness from Allah my Lord for every sin"),
@@ -281,7 +281,7 @@ object SixKalmasDataset {
             englishTranslation = "O Allah! Indeed I seek refuge in You from associating anything with You knowingly, and I seek Your forgiveness for what I do not know. I have repented from it and I have freed myself from disbelief, polytheism, falsehood, backbiting, innovation, tale-bearing, indecencies, slander, and all sins. I submit to Your will and I declare: There is none worthy of worship except Allah, Muhammad (peace be upon him) is the Messenger of Allah.",
             transliteration = "Allaahumma innee a'oozu bika min an ushrika bika shay'aw-wa ana a'lamu bihee wa astaghfiruka limaa laa a'lamu bihee tubtu 'anhu wa tabarra'tu minal-kufri wash-shirki wal-kazibi wal-gheebati wal-bid'ati wan-nameemati wal-fawaahishi wal-buhtaani wal-ma'aasee kullihaa wa aslamtu wa aqoolu Laa ilaaha illallaahu Muhammadur Rasoolullaah.",
             fadilahUrdu = "حدیثِ مبارکہ (مسند احمد، الادب المفرد): رسول اللہ ﷺ نے حضرت ابوبکر صدیق رضی اللہ عنہ کو شرکِ خفی و جلی سے حفاظت اور تجدیدِ ایمان کے لیے یہ جامع دعا تعلیم فرمائی۔",
-            muftiTafheemUrdu = "مفتی آسان فہم تشریح: چھٹا کلمہ ردِّ کفر ایمان کی تجدید اور حفاظت کی عظیم دعا ہے جس میں مومن شرک، کفر، جھوٹ، غیبت، چغلی، بدعت، بے حیائی اور ہر گناہ سے بیزاری کا اعلان کر کے کلمہ طیب کا اقرار کرتا ہے۔",
+            muftiTafheemUrdu = "آسان فہم تشریح: چھٹا کلمہ ردِّ کفر ایمان کی تجدید اور حفاظت کی عظیم دعا ہے جس میں مومن شرک، کفر، جھوٹ، غیبت، چغلی، بدعت، بے حیائی اور ہر گناہ سے بیزاری کا اعلان کر کے کلمہ طیب کا اقرار کرتا ہے۔",
             recommendedCount = 3,
             phrases = listOf(
                 KalmaPhrase("اَللّٰهُمَّ اِنِّيْٓ اَعُوْذُ بِكَ مِنْ اَنْ اُشْرِكَ بِكَ شَيْئًا", "اے اللہ! میں تیری پناہ مانگتا ہوں کہ تیرے ساتھ کسی چیز کو شریک ٹھہراؤں", "O Allah! I seek refuge in You from associating anything with You"),
@@ -348,7 +348,7 @@ object SixKalmasDataset {
             englishTranslation = "I believe in Allah as He is with all His names and attributes, and I accept all His commands, confessing with the tongue and affirming with the heart.",
             transliteration = "Aamantu billaahi kamaa huwa bi-asmaa'ihee wa sifaatihee wa qabiltu jamee'a ahkaamihee; iqraarum-bil-lisaani wa tasdeequm-bil-qalb.",
             fadilahUrdu = "ایمانِ مجمل میں بندہ رب العالمین کے تمام اسماء و صفات اور احکام کو زبان کے اقرار اور دل کے یقین کے ساتھ تسلیم کرتا ہے۔",
-            muftiTafheemUrdu = "مفتی آسان فہم تشریح: ایمانِ مجمل کا مطلب ہے اللہ تعالیٰ کی ذات، اس کے تمام پیارے ناموں (اسماء الحسنیٰ)، اس کی صفات اور شریعت کے تمام احکام کو دل کی گہرائی اور زبان کے اقرار کے ساتھ سچا ماننا۔",
+            muftiTafheemUrdu = "آسان فہم تشریح: ایمانِ مجمل کا مطلب ہے اللہ تعالیٰ کی ذات، اس کے تمام پیارے ناموں (اسماء الحسنیٰ)، اس کی صفات اور شریعت کے تمام احکام کو دل کی گہرائی اور زبان کے اقرار کے ساتھ سچا ماننا۔",
             recommendedCount = 3,
             phrases = listOf(
                 KalmaPhrase("اٰمَنْتُ بِاللّٰهِ كَمَا هُوَ بِاَسْمَآئِهٖ وَصِفَاتِهٖ", "میں ایمان لایا اللہ پر جیسا وہ اپنے ناموں اور صفات کے ساتھ ہے", "I believe in Allah as He is with His names and attributes"),
@@ -385,7 +385,7 @@ object SixKalmasDataset {
             englishTranslation = "I believe in Allah, in His angels, in His scriptures, in His messengers, in the Last Day, and in destiny—that good and bad are from Allah the Exalted—and in resurrection after death.",
             transliteration = "Aamantu billaahi wa malaa'ikatihee wa kutubihee wa rusulihee wal-yawmil-aakhiri wal-qadri khayrihee wa sharrihee minallaahi Ta'aalaa wal-ba'si ba'dal-mawt.",
             fadilahUrdu = "حدیثِ جبریل (صحیح مسلم) میں نبی کریم ﷺ نے ایمان کی یہی بنیادی شاخیں بیان فرمائیں جن پر ہر مسلمان کے عقیدے کی بنیاد ہے۔",
-            muftiTafheemUrdu = "مفتی آسان فہم تشریح: ایمانِ مفصل میں اسلام کے سات بنیادی عقائد بیان ہوئے ہیں: (١) اللہ پر ایمان، (٢) فرشتوں پر، (٣) آسمانی کتابوں پر، (٤) تمام انبیاء و رسل پر، (٥) یومِ آخرت پر، (٦) تقدیر کے خیر و شر پر، اور (٧) مرنے کے بعد دوبارہ زندہ اٹھائے جانے پر۔",
+            muftiTafheemUrdu = "آسان فہم تشریح: ایمانِ مفصل میں اسلام کے سات بنیادی عقائد بیان ہوئے ہیں: (١) اللہ پر ایمان، (٢) فرشتوں پر، (٣) آسمانی کتابوں پر، (٤) تمام انبیاء و رسل پر، (٥) یومِ آخرت پر، (٦) تقدیر کے خیر و شر پر، اور (٧) مرنے کے بعد دوبارہ زندہ اٹھائے جانے پر۔",
             recommendedCount = 3,
             phrases = listOf(
                 KalmaPhrase("اٰمَنْتُ بِاللّٰهِ وَمَلٰٓئِكَتِهٖ", "میں ایمان لایا اللہ پر اور اس کے فرشتوں پر", "I believe in Allah and His angels"),

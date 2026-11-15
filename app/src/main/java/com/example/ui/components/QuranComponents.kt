@@ -1544,7 +1544,7 @@ fun WordByWordDisplay(
                         )
                     ) {
                         Text(
-                            text = if (includeMuftiUrduInInline) "✓ مفتی اردو معنی" else "صرف عربی",
+                            text = if (includeMuftiUrduInInline) "✓ اردو معنی" else "صرف عربی",
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontFamily = JameelNooriNastaleeqFontFamily,
                                 fontSize = 12.sp,
@@ -1593,7 +1593,7 @@ fun WordByWordDisplay(
                         border = androidx.compose.foundation.BorderStroke(0.8.dp, Color(0xFF7DD3FC))
                     ) {
                         Text(
-                            text = "🎤 مفتی اسٹوڈیو و مائیک",
+                            text = "🎤 اسٹوڈیو و مائیک",
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontFamily = JameelNooriNastaleeqFontFamily,
                                 fontSize = 12.sp,
@@ -1909,7 +1909,7 @@ fun WordByWordDisplay(
                                         clipboard.setPrimaryClip(
                                             ClipData.newPlainText("Quran Word", copyStr)
                                         )
-                                        Toast.makeText(context, "لفظ اور مفتی تشریح کاپی ہو گئی", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, "لفظ اور تشریح کاپی ہو گئی", Toast.LENGTH_SHORT).show()
                                     },
                                     shape = RoundedCornerShape(6.dp),
                                     color = Color.White.copy(alpha = 0.14f)
@@ -1937,7 +1937,7 @@ fun WordByWordDisplay(
                                     color = Gold400
                                 ) {
                                     Text(
-                                        text = "🔊 مفتی تشریح سنیں",
+                                        text = "🔊 تشریح سنیں",
                                         fontFamily = JameelNooriNastaleeqFontFamily,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
@@ -1979,7 +1979,7 @@ fun WordByWordDisplay(
                         }
 
                         Text(
-                            text = "مفتی فہمِ لفظ: $muftiNote",
+                            text = "فہمِ لفظ: $muftiNote",
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontFamily = JameelNooriNastaleeqFontFamily,
                                 fontSize = 12.5.sp,
