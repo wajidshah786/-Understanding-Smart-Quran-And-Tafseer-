@@ -1,0 +1,747 @@
+{
+  "1": [
+    {
+      "arabic": "وَالْفَجْرِ",
+      "urdu": "قسم فجر کی",
+      "english": "By the dawn"
+    }
+  ],
+  "2": [
+    {
+      "arabic": "وَلَيَالٍ",
+      "urdu": "اور رات",
+      "english": "and nights"
+    },
+    {
+      "arabic": "عَشْرٍ",
+      "urdu": "دس",
+      "english": "(is) ten (times)"
+    }
+  ],
+  "3": [
+    {
+      "arabic": "وَّالشَّفْعِ",
+      "urdu": "اور جفت کی",
+      "english": "And the even"
+    },
+    {
+      "arabic": "وَالْوَتْرِ",
+      "urdu": "اور طاق کی",
+      "english": "and the odd"
+    }
+  ],
+  "4": [
+    {
+      "arabic": "وَالَّيْلِ",
+      "urdu": "اور رات کی",
+      "english": "And the night"
+    },
+    {
+      "arabic": "اِذَا",
+      "urdu": "جب",
+      "english": "when"
+    },
+    {
+      "arabic": "يَسْرِ",
+      "urdu": "جب چلے",
+      "english": "when it passes"
+    }
+  ],
+  "5": [
+    {
+      "arabic": "هَلْ",
+      "urdu": "کیا کیا",
+      "english": "Is"
+    },
+    {
+      "arabic": "فِيْ",
+      "urdu": "میں",
+      "english": "in"
+    },
+    {
+      "arabic": "ذٰلِكَ",
+      "urdu": "اس",
+      "english": "that"
+    },
+    {
+      "arabic": "قَسَمٌ",
+      "urdu": "قسم",
+      "english": "(not) an oath"
+    },
+    {
+      "arabic": "لِّذِيْ",
+      "urdu": "ہر عقل مند کے نزدیک",
+      "english": "for those who understand"
+    },
+    {
+      "arabic": "حِجْرٍ",
+      "urdu": "ممنوع",
+      "english": "for those who understand"
+    }
+  ],
+  "6": [
+    {
+      "arabic": "اَلَمْ",
+      "urdu": "کیا نہیں",
+      "english": "Did not"
+    },
+    {
+      "arabic": "تَرَ",
+      "urdu": "تم نے دیکھا",
+      "english": "you see"
+    },
+    {
+      "arabic": "كَيْفَ",
+      "urdu": "کیسا",
+      "english": "how"
+    },
+    {
+      "arabic": "فَعَلَ",
+      "urdu": "معاملہ کیا",
+      "english": "dealt"
+    },
+    {
+      "arabic": "رَبُّكَ",
+      "urdu": "تمہارا رب",
+      "english": "your Lord"
+    },
+    {
+      "arabic": "بِعَادٍ",
+      "urdu": "عاد کے ساتھ",
+      "english": "with Aad"
+    }
+  ],
+  "7": [
+    {
+      "arabic": "اِرَمَ",
+      "urdu": "ارم",
+      "english": "Iram"
+    },
+    {
+      "arabic": "ذَاتِ",
+      "urdu": "اپنے تئیں",
+      "english": "possessors (of)"
+    },
+    {
+      "arabic": "الْعِمَادِ",
+      "urdu": "ستونوں والے",
+      "english": "possessors (of) lofty pillars"
+    }
+  ],
+  "8": [
+    {
+      "arabic": "الَّتِيْ",
+      "urdu": "وہ جو",
+      "english": "Which"
+    },
+    {
+      "arabic": "لَمْ",
+      "urdu": "نہیں",
+      "english": "not"
+    },
+    {
+      "arabic": "يُخْلَقْ",
+      "urdu": "پیدا کرتا ہے",
+      "english": "had been created"
+    },
+    {
+      "arabic": "مِثْلُهَا",
+      "urdu": "اس جیسا",
+      "english": "like them"
+    },
+    {
+      "arabic": "فِى",
+      "urdu": "میں",
+      "english": "in"
+    },
+    {
+      "arabic": "الْبِلَادِ",
+      "urdu": "شہروں میں",
+      "english": "in the cities"
+    }
+  ],
+  "9": [
+    {
+      "arabic": "وَثَمُوْدَ",
+      "urdu": "اور ثمود",
+      "english": "And Thamud"
+    },
+    {
+      "arabic": "الَّذِيْنَ",
+      "urdu": "جنہوں نے",
+      "english": "who"
+    },
+    {
+      "arabic": "جَابُوا",
+      "urdu": "کاٹے (تراشے)",
+      "english": "carved out"
+    },
+    {
+      "arabic": "الصَّخْرَ",
+      "urdu": "سخت پتھر",
+      "english": "the rocks"
+    },
+    {
+      "arabic": "بِالْوَادِ",
+      "urdu": "وادی میں",
+      "english": "in the valley"
+    }
+  ],
+  "10": [
+    {
+      "arabic": "وَفِرْعَوْنَ",
+      "urdu": "اور فرعون",
+      "english": "And Firaun"
+    },
+    {
+      "arabic": "ذِى",
+      "urdu": "والا",
+      "english": "owner of stakes"
+    },
+    {
+      "arabic": "الْاَوْتَادِ",
+      "urdu": "میخوں والا",
+      "english": "owner of stakes"
+    }
+  ],
+  "11": [
+    {
+      "arabic": "الَّذِيْنَ",
+      "urdu": "وہ جو",
+      "english": "Who"
+    },
+    {
+      "arabic": "طَغَوْا",
+      "urdu": "سرکشی کی",
+      "english": "transgressed"
+    },
+    {
+      "arabic": "فِى",
+      "urdu": "میں",
+      "english": "in"
+    },
+    {
+      "arabic": "الْبِلَادِ",
+      "urdu": "شہروں میں",
+      "english": "in the lands"
+    }
+  ],
+  "12": [
+    {
+      "arabic": "فَاَكْثَرُوْا",
+      "urdu": "بہت کیا",
+      "english": "And (made) much"
+    },
+    {
+      "arabic": "فِيْهَا",
+      "urdu": "اس میں",
+      "english": "therein"
+    },
+    {
+      "arabic": "الْفَسَادَ",
+      "urdu": "فساد",
+      "english": "corruption"
+    }
+  ],
+  "13": [
+    {
+      "arabic": "فَصَبَّ",
+      "urdu": "پس ڈالا",
+      "english": "So poured"
+    },
+    {
+      "arabic": "عَلَيْهِمْ",
+      "urdu": "ان پر",
+      "english": "on them"
+    },
+    {
+      "arabic": "رَبُّكَ",
+      "urdu": "تمہارا رب",
+      "english": "your Lord"
+    },
+    {
+      "arabic": "سَوْطَ",
+      "urdu": "کوڑا",
+      "english": "scourge"
+    },
+    {
+      "arabic": "عَذَابٍ",
+      "urdu": "عذاب",
+      "english": "(of) punishment"
+    }
+  ],
+  "14": [
+    {
+      "arabic": "اِنَّ",
+      "urdu": "بیشک",
+      "english": "Indeed"
+    },
+    {
+      "arabic": "رَبَّكَ",
+      "urdu": "اپنا رب",
+      "english": "your Lord"
+    },
+    {
+      "arabic": "لَبِالْمِرْصَادِ",
+      "urdu": "گھات میں",
+      "english": "(is) surely Ever Watchful"
+    }
+  ],
+  "15": [
+    {
+      "arabic": "فَاَمَّا",
+      "urdu": "پس جو",
+      "english": "Then as for"
+    },
+    {
+      "arabic": "الْاِنْسَانُ",
+      "urdu": "انسان",
+      "english": "the man"
+    },
+    {
+      "arabic": "اِذَا",
+      "urdu": "جب",
+      "english": "when"
+    },
+    {
+      "arabic": "مَا",
+      "urdu": "نہیں",
+      "english": "does"
+    },
+    {
+      "arabic": "ابْتَلٰيهُ",
+      "urdu": "جب اس کو آزمائے",
+      "english": "when does try him"
+    },
+    {
+      "arabic": "رَبُّهٗ",
+      "urdu": "اس کا رب",
+      "english": "his Lord"
+    },
+    {
+      "arabic": "فَاَكْرَمَهٗ",
+      "urdu": "اس کو عزت دے",
+      "english": "and is generous to him"
+    },
+    {
+      "arabic": "وَنَعَّمَهٗۙ",
+      "urdu": "اور اسے نعمت دے",
+      "english": "and favors him"
+    },
+    {
+      "arabic": "فَيَقُوْلُ",
+      "urdu": "تو وہ کہے",
+      "english": "he says"
+    },
+    {
+      "arabic": "رَبِّيْٓ",
+      "urdu": "میرا رب",
+      "english": "My Lord"
+    },
+    {
+      "arabic": "اَكْرَمَنِ",
+      "urdu": "مجھے عزت دی",
+      "english": "has honored me"
+    }
+  ],
+  "16": [
+    {
+      "arabic": "وَاَمَّآ",
+      "urdu": "اور لیکن",
+      "english": "But"
+    },
+    {
+      "arabic": "اِذَا",
+      "urdu": "جب",
+      "english": "when"
+    },
+    {
+      "arabic": "مَا",
+      "urdu": "نہیں",
+      "english": "does"
+    },
+    {
+      "arabic": "ابْتَلٰيهُ",
+      "urdu": "اسے آزمائے",
+      "english": "does He try him"
+    },
+    {
+      "arabic": "فَقَدَرَ",
+      "urdu": "اندازہ سے دیتا ہے",
+      "english": "and restricts"
+    },
+    {
+      "arabic": "عَلَيْهِ",
+      "urdu": "اس پر",
+      "english": "for him"
+    },
+    {
+      "arabic": "رِزْقَهٗۙ",
+      "urdu": "اس کا رزق",
+      "english": "his provision"
+    },
+    {
+      "arabic": "فَيَقُوْلُ",
+      "urdu": "تو وہ کہے",
+      "english": "then he says"
+    },
+    {
+      "arabic": "رَبِّيْٓ",
+      "urdu": "میرا رب",
+      "english": "My Lord"
+    },
+    {
+      "arabic": "اَهَانَنِ",
+      "urdu": "مجھے ذلیل کیا",
+      "english": "(has) humiliated me"
+    }
+  ],
+  "17": [
+    {
+      "arabic": "كَلَّا",
+      "urdu": "ہرگز نہیں",
+      "english": "Nay"
+    },
+    {
+      "arabic": "بَلْ",
+      "urdu": "بلکہ",
+      "english": "But"
+    },
+    {
+      "arabic": "لَّا",
+      "urdu": "نہیں",
+      "english": "not"
+    },
+    {
+      "arabic": "تُكْرِمُوْنَ",
+      "urdu": "عزت نہیں کرتے",
+      "english": "not you honor"
+    },
+    {
+      "arabic": "الْيَتِيْمَ",
+      "urdu": "یتیم",
+      "english": "the orphan"
+    }
+  ],
+  "18": [
+    {
+      "arabic": "وَلَا",
+      "urdu": "اور نہیں",
+      "english": "And not"
+    },
+    {
+      "arabic": "تَحٰٓضُّوْنَ",
+      "urdu": "رغبت دیتے",
+      "english": "you feel the urge"
+    },
+    {
+      "arabic": "عَلٰى",
+      "urdu": "پر",
+      "english": "to"
+    },
+    {
+      "arabic": "طَعَامِ",
+      "urdu": "کھانا",
+      "english": "feed"
+    },
+    {
+      "arabic": "الْمِسْكِيْنِ",
+      "urdu": "مسکین",
+      "english": "the poor"
+    }
+  ],
+  "19": [
+    {
+      "arabic": "وَتَاْكُلُوْنَ",
+      "urdu": "اور تم کھاتے ہو",
+      "english": "And you consume"
+    },
+    {
+      "arabic": "التُّرَاثَ",
+      "urdu": "مال میراث",
+      "english": "the inheritance"
+    },
+    {
+      "arabic": "اَكْلًا",
+      "urdu": "کھانا سمیٹ کر",
+      "english": "devouring altogether"
+    },
+    {
+      "arabic": "لَّـمًّا",
+      "urdu": "اس کی جو",
+      "english": "altogether"
+    }
+  ],
+  "20": [
+    {
+      "arabic": "وَّتُحِبُّوْنَ",
+      "urdu": "اور محبت کرتے ہو",
+      "english": "And you love"
+    },
+    {
+      "arabic": "الْمَالَ",
+      "urdu": "مال",
+      "english": "wealth"
+    },
+    {
+      "arabic": "حُبًّا",
+      "urdu": "محبت",
+      "english": "(with) love"
+    },
+    {
+      "arabic": "جَمًّا",
+      "urdu": "بہت",
+      "english": "immense"
+    }
+  ],
+  "21": [
+    {
+      "arabic": "كَلَّآ",
+      "urdu": "ہرگز نہیں",
+      "english": "Nay"
+    },
+    {
+      "arabic": "اِذَا",
+      "urdu": "جب",
+      "english": "when"
+    },
+    {
+      "arabic": "دُكَّتِ",
+      "urdu": "پست کردی جائیگی",
+      "english": "is leveled"
+    },
+    {
+      "arabic": "الْاَرْضُ",
+      "urdu": "زمین",
+      "english": "the earth"
+    },
+    {
+      "arabic": "دَكًّا",
+      "urdu": "ریزہ ریزہ",
+      "english": "pounded"
+    },
+    {
+      "arabic": "دَكًّا",
+      "urdu": "ریزہ ریزہ",
+      "english": "(and) crushed"
+    }
+  ],
+  "22": [
+    {
+      "arabic": "وَّجَآءَ",
+      "urdu": "اور آئے گا",
+      "english": "And comes"
+    },
+    {
+      "arabic": "رَبُّكَ",
+      "urdu": "تمہارا رب",
+      "english": "your Lord"
+    },
+    {
+      "arabic": "وَالْمَلَكُ",
+      "urdu": "اور (آئیں) فرشتے",
+      "english": "and the Angels"
+    },
+    {
+      "arabic": "صَفًّا",
+      "urdu": "صف بستہ",
+      "english": "rank"
+    },
+    {
+      "arabic": "صَفًّا",
+      "urdu": "صف بستہ",
+      "english": "(upon) rank"
+    }
+  ],
+  "23": [
+    {
+      "arabic": "وَجِايْٓءَ",
+      "urdu": "اور لائی جائے",
+      "english": "And is brought"
+    },
+    {
+      "arabic": "يَوْمَئِذٍۢ",
+      "urdu": "اس دن",
+      "english": "that Day"
+    },
+    {
+      "arabic": "بِجَهَنَّمَۙ",
+      "urdu": "جہنم میں",
+      "english": "Hell"
+    },
+    {
+      "arabic": "يَوْمَئِذٍ",
+      "urdu": "اس دن",
+      "english": "That Day"
+    },
+    {
+      "arabic": "يَّتَذَكَّرُ",
+      "urdu": "سوچے گا",
+      "english": "will remember"
+    },
+    {
+      "arabic": "الْاِنْسَانُ",
+      "urdu": "انسان",
+      "english": "man"
+    },
+    {
+      "arabic": "وَاَنّٰى",
+      "urdu": "اور کہاں",
+      "english": "but how"
+    },
+    {
+      "arabic": "لَـهُ",
+      "urdu": "اس کے لیے",
+      "english": "for him"
+    },
+    {
+      "arabic": "الذِّكْرٰى",
+      "urdu": "سوچنا",
+      "english": "the remembrance"
+    }
+  ],
+  "24": [
+    {
+      "arabic": "يَقُوْلُ",
+      "urdu": "کہے گا",
+      "english": "He will say"
+    },
+    {
+      "arabic": "يٰلَيْتَنِيْ",
+      "urdu": "اے کاش",
+      "english": "O I wish"
+    },
+    {
+      "arabic": "قَدَّمْتُ",
+      "urdu": "میں نے پہلے بھیجا ہوتا",
+      "english": "I had sent forth"
+    },
+    {
+      "arabic": "لِحَـيَاتِى",
+      "urdu": "اپنی زندگی کیلئے",
+      "english": "for my life"
+    }
+  ],
+  "25": [
+    {
+      "arabic": "فَيَوْمَئِذٍ",
+      "urdu": "پس اس دن",
+      "english": "So that Day"
+    },
+    {
+      "arabic": "لَّا",
+      "urdu": "نہیں",
+      "english": "not"
+    },
+    {
+      "arabic": "يُعَذِّبُ",
+      "urdu": "عذاب دے",
+      "english": "will punish"
+    },
+    {
+      "arabic": "عَذَابَهٗٓ",
+      "urdu": "اس کا عذاب",
+      "english": "(as) His punishment"
+    },
+    {
+      "arabic": "اَحَدٌ",
+      "urdu": "کوئی",
+      "english": "anyone"
+    }
+  ],
+  "26": [
+    {
+      "arabic": "وَّلَا",
+      "urdu": "اور نہ",
+      "english": "And (do) not"
+    },
+    {
+      "arabic": "يُوْثِقُ",
+      "urdu": "اور نہ باندھ کر رکھے",
+      "english": "And not will bind"
+    },
+    {
+      "arabic": "وَثَاقَهٗٓ",
+      "urdu": "اس کا باندھنا",
+      "english": "(as) His binding"
+    },
+    {
+      "arabic": "اَحَدٌ",
+      "urdu": "کوئی",
+      "english": "anyone"
+    }
+  ],
+  "27": [
+    {
+      "arabic": "يٰٓاَيَّتُهَا",
+      "urdu": "اے",
+      "english": "O"
+    },
+    {
+      "arabic": "النَّفْسُ",
+      "urdu": "روح",
+      "english": "soul"
+    },
+    {
+      "arabic": "الْمُطْمَئِنَّةُ",
+      "urdu": "اطمینان والی",
+      "english": "who is satisfied"
+    }
+  ],
+  "28": [
+    {
+      "arabic": "ارْجِعِيْٓ",
+      "urdu": "لوٹ چل",
+      "english": "Return"
+    },
+    {
+      "arabic": "اِلٰى",
+      "urdu": "طرف",
+      "english": "to"
+    },
+    {
+      "arabic": "رَبِّكِ",
+      "urdu": "اپنا رب",
+      "english": "(of) your Lord"
+    },
+    {
+      "arabic": "رَاضِيَةً",
+      "urdu": "راضی",
+      "english": "well pleased"
+    },
+    {
+      "arabic": "مَّرْضِيَّةً",
+      "urdu": "وہ تجھ سے راضی",
+      "english": "and pleasing"
+    }
+  ],
+  "29": [
+    {
+      "arabic": "فَادْخُلِيْ",
+      "urdu": "پس داخل ہو",
+      "english": "So enter"
+    },
+    {
+      "arabic": "فِيْ",
+      "urdu": "میں",
+      "english": "among"
+    },
+    {
+      "arabic": "عِبٰدِى",
+      "urdu": "میرے بندے",
+      "english": "My slaves"
+    }
+  ],
+  "30": [
+    {
+      "arabic": "وَادْخُلِيْ",
+      "urdu": "اور داخل ہو",
+      "english": "And enter"
+    },
+    {
+      "arabic": "جَنَّتِى",
+      "urdu": "میری جنت",
+      "english": "My Paradise"
+    }
+  ]
+}

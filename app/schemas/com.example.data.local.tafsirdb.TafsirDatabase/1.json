@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "fcfda4809fc6cfa3d2ab43d7766b6d61",
+    "entities": [
+      {
+        "tableName": "tafsir_books",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`tafsirId` TEXT NOT NULL, `nameUrdu` TEXT NOT NULL, `language` TEXT NOT NULL, `sortOrder` INTEGER NOT NULL, PRIMARY KEY(`tafsirId`))",
+        "fields": [
+          {
+            "fieldPath": "tafsirId",
+            "columnName": "tafsirId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameUrdu",
+            "columnName": "nameUrdu",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "language",
+            "columnName": "language",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sortOrder",
+            "columnName": "sortOrder",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "tafsirId"
+          ]
+        }
+      },
+      {
+        "tableName": "tafsir_entries",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`tafsirId` TEXT NOT NULL, `surahNumber` INTEGER NOT NULL, `ayahNumber` INTEGER NOT NULL, `tafsirText` TEXT NOT NULL, PRIMARY KEY(`tafsirId`, `surahNumber`, `ayahNumber`))",
+        "fields": [
+          {
+            "fieldPath": "tafsirId",
+            "columnName": "tafsirId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "surahNumber",
+            "columnName": "surahNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ayahNumber",
+            "columnName": "ayahNumber",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tafsirText",
+            "columnName": "tafsirText",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "tafsirId",
+            "surahNumber",
+            "ayahNumber"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'fcfda4809fc6cfa3d2ab43d7766b6d61')"
+    ]
+  }
+}

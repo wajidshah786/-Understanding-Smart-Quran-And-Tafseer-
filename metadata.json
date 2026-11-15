@@ -1,0 +1,6 @@
+{
+  "name": "Quran & Tafsir",
+  "description": "Comprehensive Quran learning app with Tajweed color rules, Hifz mode, Qibla compass, Prayer times, Digital Tasbeeh, 40 Rabbana Duas, multiple Qaris, and scholarly Tafsirs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

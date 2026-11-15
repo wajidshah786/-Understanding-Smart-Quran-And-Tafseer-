@@ -1,0 +1,72 @@
+package com.example
+
+import android.app.Application
+import com.example.data.local.QuranOfflineDataLoader
+import com.example.ui.screens.MushafPdfEdition
+import com.example.ui.screens.openBundledMadinahPdf
+import com.example.util.QuranWordByWordEngine
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import java.io.File
+
+class QuranApp : Application() {
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    override fun onCreate() {
+        super.onCreate()
+        // Pre-initialize offline Quran dataset for instant access across the entire app
+        QuranOfflineDataLoader.init(this)
+        QuranWordByWordEngine.init(this)
+        com.example.data.local.TafsirJsonStore.init(this)
+        com.example.audio.AudioCache.init(this)
+        // Identity sent with every Gemini API call, so the API key can be restricted to this app only
+        com.example.data.remote.IslamicAgentService.initAndroidIdentity(this)
+
+        // Pre-warm frequently read Surahs and the 620-page Mushaf PDF in background for 0ms startup & navigation
+        appScope.launch {
+            try {
+                File(filesDir, "quran_mushaf_classic_v1.pdf").delete()
+                File(filesDir, "quran_mushaf_classic_v1.pdf.tmp").delete()
+            } catch (_: Exception) {
+            }
+            val prioritySurahs = intArrayOf(1, 2, 18, 36, 55, 56, 67, 78, 112, 113, 114)
+            for (surahNum in prioritySurahs) {
+                try {
+                    QuranOfflineDataLoader.getAyahsForSurah(surahNum)
+                    QuranWordByWordEngine.preloadSurahWbw(surahNum)
+                } catch (_: Exception) {
+                }
+            }
+            // Pre-warm default Surah 1 Ayah 1 Tafseer in memory cache so opening the Tafseer tab is 0ms instant
+            try {
+                val fatihaFirst = QuranOfflineDataLoader.peekCachedAyah(1, 1)
+                com.example.data.dataset.TafsirDataset.buildCompleteDirectScholarTafsir(
+                    surahNumber = 1,
+                    ayahNumber = 1,
+                    scholar = com.example.data.model.ScholarType.IBN_KATHIR,
+                    language = "Urdu",
+                    apiOrCuratedText = com.example.data.dataset.TafsirDataset.getCuratedUrduTafsir(
+                        1,
+                        1,
+                        com.example.data.model.ScholarType.IBN_KATHIR
+                    ),
+                    arabicText = fatihaFirst?.textArabic.orEmpty(),
+                    translationUrdu = fatihaFirst?.translationUrdu.orEmpty(),
+                    translationEn = fatihaFirst?.translation.orEmpty()
+                )
+            } catch (_: Exception) {
+            }
+            openBundledMadinahPdf(this@QuranApp, MushafPdfEdition.MOBILE_INDEX_620)
+            // Pre-warm only the first Mushaf pages. The other Surahs load on demand when opened —
+            // parsing all 114 at every launch cost memory and battery for data most users never open.
+            for (p in 1..5) {
+                try {
+                    QuranOfflineDataLoader.getAyahsForPage(p)
+                } catch (_: Exception) {
+                }
+            }
+        }
+    }
+}

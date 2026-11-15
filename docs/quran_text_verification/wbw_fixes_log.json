@@ -1,0 +1,267 @@
+{
+ "ayahs": [
+  {
+   "key": "2:30",
+   "score_noshift": 0.666,
+   "score_shift": 0.946,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 28,
+   "ref_words": 28
+  },
+  {
+   "key": "2:33",
+   "score_noshift": -1,
+   "score_shift": -1,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 24,
+   "ref_words": 22
+  },
+  {
+   "key": "2:165",
+   "score_noshift": 0.803,
+   "score_shift": 1.0,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 31,
+   "ref_words": 31
+  },
+  {
+   "key": "2:176",
+   "score_noshift": 1.0,
+   "score_shift": 1.0,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 14,
+   "ref_words": 14
+  },
+  {
+   "key": "2:229",
+   "score_noshift": -1,
+   "score_shift": -1,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 45,
+   "ref_words": 46
+  },
+  {
+   "key": "5:70",
+   "score_noshift": 0.754,
+   "score_shift": 0.891,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 19,
+   "ref_words": 19
+  },
+  {
+   "key": "6:109",
+   "score_noshift": 0.777,
+   "score_shift": 0.896,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 21,
+   "ref_words": 21
+  },
+  {
+   "key": "7:137",
+   "score_noshift": 0.709,
+   "score_shift": 0.898,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 29,
+   "ref_words": 29
+  },
+  {
+   "key": "7:185",
+   "score_noshift": 0.348,
+   "score_shift": 0.351,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 22,
+   "ref_words": 22
+  },
+  {
+   "key": "7:196",
+   "score_noshift": 0.366,
+   "score_shift": 1.0,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 9,
+   "ref_words": 9
+  },
+  {
+   "key": "9:112",
+   "score_noshift": 0.924,
+   "score_shift": 0.973,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 16,
+   "ref_words": 16
+  },
+  {
+   "key": "13:13",
+   "score_noshift": 0.863,
+   "score_shift": 0.934,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 19,
+   "ref_words": 19
+  },
+  {
+   "key": "16:5",
+   "score_noshift": 0.848,
+   "score_shift": 1.0,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 8,
+   "ref_words": 8
+  },
+  {
+   "key": "17:14",
+   "score_noshift": 0.503,
+   "score_shift": 1.0,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 7,
+   "ref_words": 7
+  },
+  {
+   "key": "25:49",
+   "score_noshift": 0.307,
+   "score_shift": 0.76,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 10,
+   "ref_words": 10
+  },
+  {
+   "key": "27:36",
+   "score_noshift": 0.635,
+   "score_shift": 0.919,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 16,
+   "ref_words": 16
+  },
+  {
+   "key": "34:3",
+   "score_noshift": 0.588,
+   "score_shift": 0.588,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 32,
+   "ref_words": 32
+  },
+  {
+   "key": "38:64",
+   "score_noshift": 0.866,
+   "score_shift": 0.978,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 6,
+   "ref_words": 6
+  },
+  {
+   "key": "39:69",
+   "score_noshift": 0.682,
+   "score_shift": 0.905,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 15,
+   "ref_words": 15
+  },
+  {
+   "key": "40:78",
+   "score_noshift": 0.727,
+   "score_shift": 0.727,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 32,
+   "ref_words": 32
+  },
+  {
+   "key": "46:33",
+   "score_noshift": -1,
+   "score_shift": -1,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 23,
+   "ref_words": 22
+  },
+  {
+   "key": "75:40",
+   "score_noshift": 0.785,
+   "score_shift": 0.819,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 7,
+   "ref_words": 7
+  }
+ ],
+ "flagged": [
+  {
+   "key": "2:33",
+   "score_noshift": -1,
+   "score_shift": -1,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 24,
+   "ref_words": 22
+  },
+  {
+   "key": "2:229",
+   "score_noshift": -1,
+   "score_shift": -1,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 45,
+   "ref_words": 46
+  },
+  {
+   "key": "7:185",
+   "score_noshift": 0.348,
+   "score_shift": 0.351,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 22,
+   "ref_words": 22
+  },
+  {
+   "key": "25:49",
+   "score_noshift": 0.307,
+   "score_shift": 0.76,
+   "chosen": "shift",
+   "letters_match_ayah": true,
+   "words": 10,
+   "ref_words": 10
+  },
+  {
+   "key": "34:3",
+   "score_noshift": 0.588,
+   "score_shift": 0.588,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 32,
+   "ref_words": 32
+  },
+  {
+   "key": "40:78",
+   "score_noshift": 0.727,
+   "score_shift": 0.727,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 32,
+   "ref_words": 32
+  },
+  {
+   "key": "46:33",
+   "score_noshift": -1,
+   "score_shift": -1,
+   "chosen": "no-shift",
+   "letters_match_ayah": true,
+   "words": 23,
+   "ref_words": 22
+  }
+ ]
+}

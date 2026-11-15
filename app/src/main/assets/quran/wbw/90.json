@@ -1,0 +1,452 @@
+{
+  "1": [
+    {
+      "arabic": "لَآ",
+      "urdu": "نہیں",
+      "english": "Nay"
+    },
+    {
+      "arabic": "اُقْسِمُ",
+      "urdu": "میں قسم کھاتا ہوں",
+      "english": "I swear"
+    },
+    {
+      "arabic": "بِهٰذَا",
+      "urdu": "اس سے",
+      "english": "by this"
+    },
+    {
+      "arabic": "الْبَلَدِ",
+      "urdu": "شہر",
+      "english": "city"
+    }
+  ],
+  "2": [
+    {
+      "arabic": "وَاَنْتَ",
+      "urdu": "اور آپ",
+      "english": "And you"
+    },
+    {
+      "arabic": "حِلٌّۢ",
+      "urdu": "اترے ہوئے",
+      "english": "(are) free (to dwell)"
+    },
+    {
+      "arabic": "بِهٰذَا",
+      "urdu": "اس سے",
+      "english": "in this"
+    },
+    {
+      "arabic": "الْبَلَدِ",
+      "urdu": "شہر",
+      "english": "city"
+    }
+  ],
+  "3": [
+    {
+      "arabic": "وَوَالِدٍ",
+      "urdu": "اور والد کی",
+      "english": "And the begetter"
+    },
+    {
+      "arabic": "وَّمَا",
+      "urdu": "اور جو",
+      "english": "and what"
+    },
+    {
+      "arabic": "وَلَدَ",
+      "urdu": "بیٹا",
+      "english": "he begot"
+    }
+  ],
+  "4": [
+    {
+      "arabic": "لَقَدْ",
+      "urdu": "البتہ بیشک",
+      "english": "Certainly"
+    },
+    {
+      "arabic": "خَلَقْنَا",
+      "urdu": "پیدا کیا ہم نے",
+      "english": "We created"
+    },
+    {
+      "arabic": "الْاِنْسَانَ",
+      "urdu": "انسان",
+      "english": "man"
+    },
+    {
+      "arabic": "فِيْ",
+      "urdu": "میں",
+      "english": "(to be) in hardship"
+    },
+    {
+      "arabic": "كَبَدٍ",
+      "urdu": "مشقت میں",
+      "english": "(to be) in hardship"
+    }
+  ],
+  "5": [
+    {
+      "arabic": "اَيَحْسَبُ",
+      "urdu": "کیا وہ گمان کرتا ہے",
+      "english": "Does he think"
+    },
+    {
+      "arabic": "اَنْ",
+      "urdu": "یہ کہ",
+      "english": "that"
+    },
+    {
+      "arabic": "لَّنْ",
+      "urdu": "ہرگز",
+      "english": "not"
+    },
+    {
+      "arabic": "يَّقْدِرَ",
+      "urdu": "اندازہ فرماتا ہے",
+      "english": "has power"
+    },
+    {
+      "arabic": "عَلَيْهِ",
+      "urdu": "اس پر",
+      "english": "over him"
+    },
+    {
+      "arabic": "اَحَدٌ",
+      "urdu": "کسی",
+      "english": "anyone"
+    }
+  ],
+  "6": [
+    {
+      "arabic": "يَقُوْلُ",
+      "urdu": "کہتا ہے",
+      "english": "He will say"
+    },
+    {
+      "arabic": "اَهْلَكْتُ",
+      "urdu": "خرچ کرڈالا",
+      "english": "I have squandered"
+    },
+    {
+      "arabic": "مَالًا",
+      "urdu": "مال",
+      "english": "wealth"
+    },
+    {
+      "arabic": "لُّبَدًا",
+      "urdu": "ڈھیروں",
+      "english": "abundant"
+    }
+  ],
+  "7": [
+    {
+      "arabic": "اَيَحْسَبُ",
+      "urdu": "کیا وہ گمان کرتا ہے",
+      "english": "Does he think"
+    },
+    {
+      "arabic": "اَنْ",
+      "urdu": "یہ کہ",
+      "english": "that"
+    },
+    {
+      "arabic": "لَّمْ",
+      "urdu": "نہیں",
+      "english": "not"
+    },
+    {
+      "arabic": "يَرَهٗٓ",
+      "urdu": "اس کو دیکھا",
+      "english": "sees him"
+    },
+    {
+      "arabic": "اَحَدٌ",
+      "urdu": "کسی",
+      "english": "anyone"
+    }
+  ],
+  "8": [
+    {
+      "arabic": "اَلَمْ",
+      "urdu": "کیا نہیں",
+      "english": "Have not"
+    },
+    {
+      "arabic": "نَجْعَلْ",
+      "urdu": "ہم کردیں",
+      "english": "We made"
+    },
+    {
+      "arabic": "لَّهٗ",
+      "urdu": "اس کے لئے",
+      "english": "for him"
+    },
+    {
+      "arabic": "عَيْنَيْنِ",
+      "urdu": "دو آنکھیں",
+      "english": "two eyes"
+    }
+  ],
+  "9": [
+    {
+      "arabic": "وَلِسَانًا",
+      "urdu": "اور زبان",
+      "english": "And a tongue"
+    },
+    {
+      "arabic": "وَّشَفَتَيْنِ",
+      "urdu": "اور دو ہونٹ",
+      "english": "and two lips"
+    }
+  ],
+  "10": [
+    {
+      "arabic": "وَهَدَيْنٰهُ",
+      "urdu": "اور ہم نے اسے دکھائے",
+      "english": "And shown him the two ways"
+    },
+    {
+      "arabic": "النَّجْدَيْنِ",
+      "urdu": "دو راستے",
+      "english": "the two ways"
+    }
+  ],
+  "11": [
+    {
+      "arabic": "فَلَا",
+      "urdu": "تو نہ",
+      "english": "But not"
+    },
+    {
+      "arabic": "اقْتَحَمَ",
+      "urdu": "پس نہ داخل ہوا",
+      "english": "But not he has attempted"
+    },
+    {
+      "arabic": "الْعَقَبَةَ",
+      "urdu": "گھاٹی",
+      "english": "the steep path"
+    }
+  ],
+  "12": [
+    {
+      "arabic": "وَمَآ",
+      "urdu": "اور جو کہ",
+      "english": "And what"
+    },
+    {
+      "arabic": "اَدْرٰيكَ",
+      "urdu": "تجھے خبر",
+      "english": "can make you know"
+    },
+    {
+      "arabic": "مَا",
+      "urdu": "نہیں",
+      "english": "what"
+    },
+    {
+      "arabic": "الْعَقَبَةُ",
+      "urdu": "اچھا انجام",
+      "english": "the steep path (is)"
+    }
+  ],
+  "13": [
+    {
+      "arabic": "فَكُّ",
+      "urdu": "گردن چھڑانا",
+      "english": "(It is) freeing a neck"
+    },
+    {
+      "arabic": "رَقَبَةٍ",
+      "urdu": "ایک گردن (غلام)",
+      "english": "a neck"
+    }
+  ],
+  "14": [
+    {
+      "arabic": "اَوْ",
+      "urdu": "یا",
+      "english": "or"
+    },
+    {
+      "arabic": "اِطْعٰمٌ",
+      "urdu": "یا کھانا کھلانا",
+      "english": "Or feeding"
+    },
+    {
+      "arabic": "فِيْ",
+      "urdu": "میں",
+      "english": "in"
+    },
+    {
+      "arabic": "يَوْمٍ",
+      "urdu": "دن",
+      "english": "day"
+    },
+    {
+      "arabic": "ذِيْ",
+      "urdu": "والا",
+      "english": "of"
+    },
+    {
+      "arabic": "مَسْغَبَةٍ",
+      "urdu": "بھوک والے",
+      "english": "of severe hunger"
+    }
+  ],
+  "15": [
+    {
+      "arabic": "يَّتِيْمًا",
+      "urdu": "یتیم",
+      "english": "An orphan"
+    },
+    {
+      "arabic": "ذَا",
+      "urdu": "وہ",
+      "english": "of"
+    },
+    {
+      "arabic": "مَقْرَبَةٍ",
+      "urdu": "قرابت دار",
+      "english": "of near relationship"
+    }
+  ],
+  "16": [
+    {
+      "arabic": "اَوْ",
+      "urdu": "یا",
+      "english": "or"
+    },
+    {
+      "arabic": "مِسْكِيْنًا",
+      "urdu": "محتاج، مسکین",
+      "english": "a needy person"
+    },
+    {
+      "arabic": "ذَا",
+      "urdu": "وہ",
+      "english": "in"
+    },
+    {
+      "arabic": "مَتْرَبَةٍ",
+      "urdu": "خاک نشین",
+      "english": "in misery"
+    }
+  ],
+  "17": [
+    {
+      "arabic": "ثُمَّ",
+      "urdu": "پھر",
+      "english": "then"
+    },
+    {
+      "arabic": "كَانَ",
+      "urdu": "تھے",
+      "english": "he is"
+    },
+    {
+      "arabic": "مِنَ",
+      "urdu": "سے",
+      "english": "of"
+    },
+    {
+      "arabic": "الَّذِيْنَ",
+      "urdu": "جو",
+      "english": "those who"
+    },
+    {
+      "arabic": "اٰمَنُوْا",
+      "urdu": "ایمان لائے",
+      "english": "believe"
+    },
+    {
+      "arabic": "وَتَوَاصَوْا",
+      "urdu": "اور باہم نصیحت کی",
+      "english": "and enjoin (each other)"
+    },
+    {
+      "arabic": "بِالصَّبْرِ",
+      "urdu": "صبر کی",
+      "english": "to patience"
+    },
+    {
+      "arabic": "وَتَوَاصَوْا",
+      "urdu": "اور باہم نصیحت کی",
+      "english": "and enjoin (each other)"
+    },
+    {
+      "arabic": "بِالْمَرْحَمَةِ",
+      "urdu": "رحم کھانے کی",
+      "english": "to compassion"
+    }
+  ],
+  "18": [
+    {
+      "arabic": "اُولٰٓئِكَ",
+      "urdu": "وہ (یہی) لوگ",
+      "english": "Those"
+    },
+    {
+      "arabic": "اَصْحٰبُ",
+      "urdu": "ساتھی (والے)",
+      "english": "(are the) companions"
+    },
+    {
+      "arabic": "الْمَيْمَنَةِ",
+      "urdu": "برکت والے (خوش نصیب)",
+      "english": "(are the) companions (of) the right (hand)"
+    }
+  ],
+  "19": [
+    {
+      "arabic": "وَالَّذِيْنَ",
+      "urdu": "اور جن لوگوں نے",
+      "english": "But those who"
+    },
+    {
+      "arabic": "كَفَرُوْا",
+      "urdu": "انکار کیا",
+      "english": "disbelieve"
+    },
+    {
+      "arabic": "بِاٰيٰتِنَا",
+      "urdu": "ہماری آیات کا",
+      "english": "in Our Verses"
+    },
+    {
+      "arabic": "هُمْ",
+      "urdu": "وہ",
+      "english": "they"
+    },
+    {
+      "arabic": "اَصْحٰبُ",
+      "urdu": "ساتھی (والے)",
+      "english": "(are the) companions"
+    },
+    {
+      "arabic": "الْمَشْـَٔـمَةِ",
+      "urdu": "نحوست والے (بدبخت)",
+      "english": "(are the) companions (of) the left (hand)"
+    }
+  ],
+  "20": [
+    {
+      "arabic": "عَلَيْهِمْ",
+      "urdu": "ان پر",
+      "english": "on them"
+    },
+    {
+      "arabic": "نَارٌ",
+      "urdu": "آگ",
+      "english": "(is) fire"
+    },
+    {
+      "arabic": "مُّؤْصَدَةٌ",
+      "urdu": "موندی ہوئی",
+      "english": "closed in"
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "1": [
+    {
+      "arabic": "اِذَا",
+      "urdu": "جب",
+      "english": "when"
+    },
+    {
+      "arabic": "الشَّمْسُ",
+      "urdu": "سورج",
+      "english": "the sun"
+    },
+    {
+      "arabic": "كُوِّرَتْ",
+      "urdu": "لپیٹ دیا جائے",
+      "english": "is wrapped up"
+    }
+  ],
+  "2": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "But when"
+    },
+    {
+      "arabic": "النُّجُوْمُ",
+      "urdu": "ستارے",
+      "english": "the stars"
+    },
+    {
+      "arabic": "انْكَدَرَتْ",
+      "urdu": "ماند پڑجائیں",
+      "english": "fall, losing their luster"
+    }
+  ],
+  "3": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "But when"
+    },
+    {
+      "arabic": "الْجِبَالُ",
+      "urdu": "پہاڑ",
+      "english": "the mountains"
+    },
+    {
+      "arabic": "سُيِّرَتْ",
+      "urdu": "چلائے جائیں",
+      "english": "are moved away"
+    }
+  ],
+  "4": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "And when"
+    },
+    {
+      "arabic": "الْعِشَارُ",
+      "urdu": "دس ماہ کی گابھن اونٹنیاں",
+      "english": "the full-term she-camels"
+    },
+    {
+      "arabic": "عُطِّلَتْ",
+      "urdu": "چھٹی پھریں",
+      "english": "(are) left untended"
+    }
+  ],
+  "5": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "But when"
+    },
+    {
+      "arabic": "الْوُحُوْشُ",
+      "urdu": "اور جب وحشی جانور",
+      "english": "And when the wild beasts"
+    },
+    {
+      "arabic": "حُشِرَتْ",
+      "urdu": "اکھٹے کئے جائیں",
+      "english": "are gathered"
+    }
+  ],
+  "6": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "But when"
+    },
+    {
+      "arabic": "الْبِحَارُ",
+      "urdu": "ار جب دریا",
+      "english": "And when the seas"
+    },
+    {
+      "arabic": "سُجِّرَتْ",
+      "urdu": "بھڑکائے جائیں",
+      "english": "are made to overflow"
+    }
+  ],
+  "7": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "But when"
+    },
+    {
+      "arabic": "النُّفُوْسُ",
+      "urdu": "اور جب جانیں",
+      "english": "And when the souls"
+    },
+    {
+      "arabic": "زُوِّجَتْ",
+      "urdu": "جوڑے باندھے جائیں",
+      "english": "are paired"
+    }
+  ],
+  "8": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "And when"
+    },
+    {
+      "arabic": "الْمَوْءٗدَةُ",
+      "urdu": "زندہ گاڑی ہوئی لڑکی",
+      "english": "the female infant buried alive"
+    },
+    {
+      "arabic": "سُئِلَتْ",
+      "urdu": "پوچھا جائے",
+      "english": "is asked"
+    }
+  ],
+  "9": [
+    {
+      "arabic": "بِاَيِّ",
+      "urdu": "کس",
+      "english": "For what"
+    },
+    {
+      "arabic": "ذَنْۢ",
+      "urdu": "گناہ",
+      "english": "sin"
+    },
+    {
+      "arabic": "بٍ",
+      "urdu": "ماری گئی",
+      "english": "sin"
+    },
+    {
+      "arabic": "قُتِلَتْ",
+      "urdu": "ماری گئی",
+      "english": "she was killed"
+    }
+  ],
+  "10": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "But when"
+    },
+    {
+      "arabic": "الصُّحُفُ",
+      "urdu": "صحیفے",
+      "english": "the Scriptures"
+    },
+    {
+      "arabic": "نُشِرَتْ",
+      "urdu": "کھولے جائیں",
+      "english": "are laid open"
+    }
+  ],
+  "11": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "But when"
+    },
+    {
+      "arabic": "السَّمَآءُ",
+      "urdu": "آسمان",
+      "english": "the heavens"
+    },
+    {
+      "arabic": "كُشِطَتْ",
+      "urdu": "کھال کھینچ لی جائے",
+      "english": "is stripped away"
+    }
+  ],
+  "12": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "But when"
+    },
+    {
+      "arabic": "الْجَحِيْمُ",
+      "urdu": "دوزخ",
+      "english": "the Hellfire"
+    },
+    {
+      "arabic": "سُعِّرَتْ",
+      "urdu": "بھڑکائی جائے",
+      "english": "is set ablaze"
+    }
+  ],
+  "13": [
+    {
+      "arabic": "وَاِذَا",
+      "urdu": "اور جب",
+      "english": "But when"
+    },
+    {
+      "arabic": "الْجَـنَّةُ",
+      "urdu": "جنت",
+      "english": "Paradise"
+    },
+    {
+      "arabic": "اُزْلِفَتْ",
+      "urdu": "قریب لائی جائے",
+      "english": "is brought near"
+    }
+  ],
+  "14": [
+    {
+      "arabic": "عَلِمَتْ",
+      "urdu": "جان لے گا",
+      "english": "Will know"
+    },
+    {
+      "arabic": "نَفْسٌ",
+      "urdu": "ہر شخص",
+      "english": "a soul"
+    },
+    {
+      "arabic": "مَّآ",
+      "urdu": "جو کچھ",
+      "english": "what"
+    },
+    {
+      "arabic": "اَحْضَرَتْ",
+      "urdu": "وہ لایا",
+      "english": "it has brought"
+    }
+  ],
+  "15": [
+    {
+      "arabic": "فَلَآ",
+      "urdu": "تو نہیں",
+      "english": "But nay"
+    },
+    {
+      "arabic": "اُقْسِمُ",
+      "urdu": "میں قسم کھاتا ہوں",
+      "english": "I swear"
+    },
+    {
+      "arabic": "بِالْخُنَّسِ",
+      "urdu": "پیچھے ہٹ جانیوالے",
+      "english": "by the retreating planets"
+    }
+  ],
+  "16": [
+    {
+      "arabic": "الْجَوَارِ",
+      "urdu": "سیدھے چلنے والے",
+      "english": "Those that run"
+    },
+    {
+      "arabic": "الْكُنَّسِ",
+      "urdu": "چھپ جانے والے",
+      "english": "(and) disappear"
+    }
+  ],
+  "17": [
+    {
+      "arabic": "وَالَّيْلِ",
+      "urdu": "اور رات",
+      "english": "And the night"
+    },
+    {
+      "arabic": "اِذَا",
+      "urdu": "جب",
+      "english": "when"
+    },
+    {
+      "arabic": "عَسْعَسَ",
+      "urdu": "جب پھیل جائے",
+      "english": "when it departs"
+    }
+  ],
+  "18": [
+    {
+      "arabic": "وَالصُّبْحِ",
+      "urdu": "اور صبح",
+      "english": "And the dawn"
+    },
+    {
+      "arabic": "اِذَا",
+      "urdu": "جب",
+      "english": "when"
+    },
+    {
+      "arabic": "تَنَفَّسَ",
+      "urdu": "جب دم بھرے",
+      "english": "when it breathes"
+    }
+  ],
+  "19": [
+    {
+      "arabic": "اِنَّهٗ",
+      "urdu": "بیشک وہ",
+      "english": "Indeed He"
+    },
+    {
+      "arabic": "لَقَوْلُ",
+      "urdu": "البتہ ایک بات ہے",
+      "english": "surely (the) Word"
+    },
+    {
+      "arabic": "رَسُوْلٍ",
+      "urdu": "قاصد",
+      "english": "(of) a Messenger"
+    },
+    {
+      "arabic": "كَرِيْمٍ",
+      "urdu": "عزت والا",
+      "english": "noble"
+    }
+  ],
+  "20": [
+    {
+      "arabic": "ذِيْ",
+      "urdu": "والا",
+      "english": "Possessor of"
+    },
+    {
+      "arabic": "قُوَّةٍ",
+      "urdu": "قوت",
+      "english": "power"
+    },
+    {
+      "arabic": "عِنْدَ",
+      "urdu": "نزدیک",
+      "english": "with"
+    },
+    {
+      "arabic": "ذِى",
+      "urdu": "والا",
+      "english": "(the) Owner of"
+    },
+    {
+      "arabic": "الْعَرْشِ",
+      "urdu": "عرش",
+      "english": "the Throne"
+    },
+    {
+      "arabic": "مَكِيْنٍ",
+      "urdu": "بلند مرتبہ",
+      "english": "secure"
+    }
+  ],
+  "21": [
+    {
+      "arabic": "مُّطَاعٍ",
+      "urdu": "سب کا مانا ہوا",
+      "english": "One to be obeyed"
+    },
+    {
+      "arabic": "ثَمَّ",
+      "urdu": "اس جگہ",
+      "english": "and"
+    },
+    {
+      "arabic": "اَمِيْنٍ",
+      "urdu": "امن والی",
+      "english": "trustworthy"
+    }
+  ],
+  "22": [
+    {
+      "arabic": "وَمَا",
+      "urdu": "اور نہیں",
+      "english": "And not"
+    },
+    {
+      "arabic": "صَاحِبُكُمْ",
+      "urdu": "تمہارا رفیق",
+      "english": "(is) your companion"
+    },
+    {
+      "arabic": "بِمَجْنُوْنٍ",
+      "urdu": "دیوانہ",
+      "english": "mad"
+    }
+  ],
+  "23": [
+    {
+      "arabic": "وَلَقَدْ",
+      "urdu": "اور البتہ",
+      "english": "And indeed"
+    },
+    {
+      "arabic": "رَاٰهُ",
+      "urdu": "اور اس نے اس کو دیکھا ہے",
+      "english": "And certainly he saw him"
+    },
+    {
+      "arabic": "بِالْاُفُقِ",
+      "urdu": "کنارہ پر",
+      "english": "in the horizon"
+    },
+    {
+      "arabic": "الْمُبِيْنِ",
+      "urdu": "کھلا",
+      "english": "the clear"
+    }
+  ],
+  "24": [
+    {
+      "arabic": "وَمَا",
+      "urdu": "اور نہیں",
+      "english": "And not"
+    },
+    {
+      "arabic": "هُوَ",
+      "urdu": "وہ",
+      "english": "he (is)"
+    },
+    {
+      "arabic": "عَلَى",
+      "urdu": "اوپر",
+      "english": "(are) on"
+    },
+    {
+      "arabic": "الْغَيْبِ",
+      "urdu": "غیب",
+      "english": "(of) the unseen"
+    },
+    {
+      "arabic": "بِضَنِيْنٍ",
+      "urdu": "بخل کرنے والا",
+      "english": "a withholder"
+    }
+  ],
+  "25": [
+    {
+      "arabic": "وَمَا",
+      "urdu": "اور جو",
+      "english": "and what"
+    },
+    {
+      "arabic": "هُوَ",
+      "urdu": "وہی ہے",
+      "english": "it"
+    },
+    {
+      "arabic": "بِقَوْلِ",
+      "urdu": "کہا ہوا",
+      "english": "(is the) word"
+    },
+    {
+      "arabic": "شَيْطٰنٍ",
+      "urdu": "شیطان",
+      "english": "(of) Shaitaan"
+    },
+    {
+      "arabic": "رَّجِيْمٍ",
+      "urdu": "مردود",
+      "english": "accursed"
+    }
+  ],
+  "26": [
+    {
+      "arabic": "فَاَيْنَ",
+      "urdu": "پھر کدھر",
+      "english": "So where"
+    },
+    {
+      "arabic": "تَذْهَبُوْنَ",
+      "urdu": "تم جارہے ہو",
+      "english": "are you going"
+    }
+  ],
+  "27": [
+    {
+      "arabic": "اِنْ",
+      "urdu": "اگر",
+      "english": "Not"
+    },
+    {
+      "arabic": "هُوَ",
+      "urdu": "وہی ہے",
+      "english": "it"
+    },
+    {
+      "arabic": "اِلَّا",
+      "urdu": "مگر",
+      "english": "(is) except"
+    },
+    {
+      "arabic": "ذِكْرٌ",
+      "urdu": "نصیحت",
+      "english": "a reminder"
+    },
+    {
+      "arabic": "لِّلْعٰلَمِيْنَ",
+      "urdu": "تمام جہانوں کے لئے",
+      "english": "to the worlds"
+    }
+  ],
+  "28": [
+    {
+      "arabic": "لِمَنْ",
+      "urdu": "اسے جو",
+      "english": "for (the ones) who"
+    },
+    {
+      "arabic": "شَآءَ",
+      "urdu": "چاہتا",
+      "english": "wills"
+    },
+    {
+      "arabic": "مِنْكُمْ",
+      "urdu": "تم سے",
+      "english": "among you"
+    },
+    {
+      "arabic": "اَنْ",
+      "urdu": "یہ کہ",
+      "english": "to"
+    },
+    {
+      "arabic": "يَّسْتَقِيْمَ",
+      "urdu": "کہ سیدھا چلے",
+      "english": "to take a straight way"
+    }
+  ],
+  "29": [
+    {
+      "arabic": "وَمَا",
+      "urdu": "اور جو",
+      "english": "and what"
+    },
+    {
+      "arabic": "تَشَآءُوْنَ",
+      "urdu": "اور تم نہ چاہوگے",
+      "english": "And not you will"
+    },
+    {
+      "arabic": "اِلَّآ",
+      "urdu": "مگر",
+      "english": "except"
+    },
+    {
+      "arabic": "اَنْ",
+      "urdu": "یہ کہ",
+      "english": "that"
+    },
+    {
+      "arabic": "يَّشَآءَ",
+      "urdu": "چاہے",
+      "english": "wills"
+    },
+    {
+      "arabic": "اللّٰهُ",
+      "urdu": "اللہ نے",
+      "english": "Allah"
+    },
+    {
+      "arabic": "رَبُّ",
+      "urdu": "رب",
+      "english": "(is) the Lord"
+    },
+    {
+      "arabic": "الْعٰلَمِيْنَ",
+      "urdu": "تمام جہان",
+      "english": "of the universe"
+    }
+  ]
+}

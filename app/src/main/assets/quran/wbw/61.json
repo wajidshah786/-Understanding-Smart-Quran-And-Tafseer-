@@ -1,0 +1,1140 @@
+{
+  "1": [
+    {
+      "arabic": "سَبَّحَ",
+      "urdu": "تسبیح کی ہے۔ کرتی ہے",
+      "english": "Glorifies"
+    },
+    {
+      "arabic": "لِلّٰهِ",
+      "urdu": "اللہ کے لیے",
+      "english": "(be) to Allah"
+    },
+    {
+      "arabic": "مَا",
+      "urdu": "نہیں",
+      "english": "whatever"
+    },
+    {
+      "arabic": "فِى",
+      "urdu": "میں",
+      "english": "in"
+    },
+    {
+      "arabic": "السَّمٰوٰتِ",
+      "urdu": "آسمانوں",
+      "english": "and the earth"
+    },
+    {
+      "arabic": "وَمَا",
+      "urdu": "اور جو",
+      "english": "and what"
+    },
+    {
+      "arabic": "فِى",
+      "urdu": "میں",
+      "english": "in"
+    },
+    {
+      "arabic": "الْاَرْضِۚ",
+      "urdu": "زمین",
+      "english": "the earth"
+    },
+    {
+      "arabic": "وَهُوَ",
+      "urdu": "حالانکہ وہ",
+      "english": "and he"
+    },
+    {
+      "arabic": "الْعَزِيْزُ",
+      "urdu": "غالب",
+      "english": "the All-Mighty"
+    },
+    {
+      "arabic": "الْحَكِيْمُ",
+      "urdu": "حکمت والا ہے",
+      "english": "the All-Wise"
+    }
+  ],
+  "2": [
+    {
+      "arabic": "يٰٓاَيُّهَا",
+      "urdu": "اے",
+      "english": "O you"
+    },
+    {
+      "arabic": "الَّذِيْنَ",
+      "urdu": "ان لوگوں کا",
+      "english": "(you) who"
+    },
+    {
+      "arabic": "اٰمَنُوْا",
+      "urdu": "جو ایمان لائے",
+      "english": "believe"
+    },
+    {
+      "arabic": "لِمَ",
+      "urdu": "کیوں",
+      "english": "Why"
+    },
+    {
+      "arabic": "تَقُوْلُوْنَ",
+      "urdu": "تم کہتے ہو",
+      "english": "(do) you say"
+    },
+    {
+      "arabic": "مَا",
+      "urdu": "نہیں",
+      "english": "what"
+    },
+    {
+      "arabic": "لَا",
+      "urdu": "نہیں",
+      "english": "no"
+    },
+    {
+      "arabic": "تَفْعَلُوْنَ",
+      "urdu": "تم کرتے",
+      "english": "you do"
+    }
+  ],
+  "3": [
+    {
+      "arabic": "كَبُرَ",
+      "urdu": "گراں",
+      "english": "Great is hatred"
+    },
+    {
+      "arabic": "مَقْتًا",
+      "urdu": "بڑا ہے بغض میں۔ ناراضگی میں",
+      "english": "Great is hatred"
+    },
+    {
+      "arabic": "عِنْدَ",
+      "urdu": "نزدیک",
+      "english": "with"
+    },
+    {
+      "arabic": "اللّٰهِ",
+      "urdu": "اللہ کے",
+      "english": "of Allah"
+    },
+    {
+      "arabic": "اَنْ",
+      "urdu": "یہ کہ",
+      "english": "that"
+    },
+    {
+      "arabic": "تَقُوْلُوْا",
+      "urdu": "کہو",
+      "english": "say"
+    },
+    {
+      "arabic": "مَا",
+      "urdu": "نہیں",
+      "english": "what"
+    },
+    {
+      "arabic": "لَا",
+      "urdu": "نہیں",
+      "english": "no"
+    },
+    {
+      "arabic": "تَفْعَلُوْنَ",
+      "urdu": "تم کرتے",
+      "english": "you do"
+    }
+  ],
+  "4": [
+    {
+      "arabic": "اِنَّ",
+      "urdu": "بیشک",
+      "english": "Indeed"
+    },
+    {
+      "arabic": "اللّٰهَ",
+      "urdu": "اللہ کو",
+      "english": "Allah"
+    },
+    {
+      "arabic": "يُحِبُّ",
+      "urdu": "دوست رکھتا ہے",
+      "english": "loves"
+    },
+    {
+      "arabic": "الَّذِيْنَ",
+      "urdu": "ان لوگوں کا",
+      "english": "(of) those"
+    },
+    {
+      "arabic": "يُقَاتِلُوْنَ",
+      "urdu": "وہ لڑتے ہیں",
+      "english": "they fight"
+    },
+    {
+      "arabic": "فِيْ",
+      "urdu": "میں",
+      "english": "in"
+    },
+    {
+      "arabic": "سَبِيْلِهٖ",
+      "urdu": "اس کے راستے (میں)",
+      "english": "His Way"
+    },
+    {
+      "arabic": "صَفًّا",
+      "urdu": "صف بستہ ہو کر۔ صف بنا کر",
+      "english": "(in) a row"
+    },
+    {
+      "arabic": "كَاَنَّهُمْ",
+      "urdu": "گویا کہ وہ",
+      "english": "as if they"
+    },
+    {
+      "arabic": "بُنْيَانٌ",
+      "urdu": "گویا کہ وہ دیوار ہیں۔ عمارت ہیں",
+      "english": "as if they (were) a structure"
+    },
+    {
+      "arabic": "مَّرْصُوْصٌ",
+      "urdu": "سیسہ پلائی ہوئی",
+      "english": "joined firmly"
+    }
+  ],
+  "5": [
+    {
+      "arabic": "وَاِذْ",
+      "urdu": "اور جب",
+      "english": "And when"
+    },
+    {
+      "arabic": "قَالَ",
+      "urdu": "کہا",
+      "english": "said"
+    },
+    {
+      "arabic": "مُوْسٰى",
+      "urdu": "موسیٰ",
+      "english": "(for) Musa"
+    },
+    {
+      "arabic": "لِقَوْمِهٖ",
+      "urdu": "اپنی قوم سے",
+      "english": "to his people"
+    },
+    {
+      "arabic": "يٰقَوْمِ",
+      "urdu": "اے میری قوم",
+      "english": "O my people"
+    },
+    {
+      "arabic": "لِمَ",
+      "urdu": "کیوں",
+      "english": "Why"
+    },
+    {
+      "arabic": "تُؤْذُوْنَنِيْ",
+      "urdu": "اے میری قوم کیوں تم مجھ کو اذیت دیتے ہو",
+      "english": "O my people Why do you hurt me"
+    },
+    {
+      "arabic": "وَقَد",
+      "urdu": "اور البتہ",
+      "english": "while certainly"
+    },
+    {
+      "arabic": "تَّعْلَمُوْنَ",
+      "urdu": "جانتے ہو",
+      "english": "[you] know"
+    },
+    {
+      "arabic": "اَنِّيْ",
+      "urdu": "کہ میں",
+      "english": "that I am"
+    },
+    {
+      "arabic": "رَسُوْلُ",
+      "urdu": "رسول",
+      "english": "(the) Messenger"
+    },
+    {
+      "arabic": "اللّٰهِ",
+      "urdu": "اللہ کے",
+      "english": "of Allah"
+    },
+    {
+      "arabic": "اِلَيْكُمْؕ",
+      "urdu": "تمہاری طرف",
+      "english": "to you"
+    },
+    {
+      "arabic": "فَلَمَّا",
+      "urdu": "پھر جب",
+      "english": "then, when"
+    },
+    {
+      "arabic": "زَاغُوْٓا",
+      "urdu": "پھر جب وہ ٹیڑے ہوئے",
+      "english": "Then when they deviated"
+    },
+    {
+      "arabic": "اَزَاغَ",
+      "urdu": "ٹیڑھا کردیا اللہ نے",
+      "english": "(was caused to) deviate (by) Allah"
+    },
+    {
+      "arabic": "اللّٰهُ",
+      "urdu": "اللہ نے",
+      "english": "Allah"
+    },
+    {
+      "arabic": "قُلُوْبَهُمْؕ",
+      "urdu": "ان کے دلوں کو",
+      "english": "their hearts"
+    },
+    {
+      "arabic": "وَاللّٰهُ",
+      "urdu": "اور اللہ",
+      "english": "And Allah"
+    },
+    {
+      "arabic": "لَا",
+      "urdu": "نہیں",
+      "english": "(does) not"
+    },
+    {
+      "arabic": "يَهْدِى",
+      "urdu": "وہ ہدایت دیتا ہے",
+      "english": "He guides"
+    },
+    {
+      "arabic": "الْقَوْمَ",
+      "urdu": "لوگ",
+      "english": "the people"
+    },
+    {
+      "arabic": "الْفٰسِقِيْنَ",
+      "urdu": "نافرمان",
+      "english": "(the) defiantly disobedient"
+    }
+  ],
+  "6": [
+    {
+      "arabic": "وَاِذْ",
+      "urdu": "اور جب",
+      "english": "And when"
+    },
+    {
+      "arabic": "قَالَ",
+      "urdu": "کہا",
+      "english": "said"
+    },
+    {
+      "arabic": "عِيْسَى",
+      "urdu": "عیسیٰ",
+      "english": "Isa"
+    },
+    {
+      "arabic": "ابْنُ",
+      "urdu": "بیٹا",
+      "english": "son"
+    },
+    {
+      "arabic": "مَرْيَمَ",
+      "urdu": "مریم",
+      "english": "(of) Maryam"
+    },
+    {
+      "arabic": "يٰبَنِيْٓ",
+      "urdu": "اے میرے بیٹو",
+      "english": "O Children"
+    },
+    {
+      "arabic": "اِسْرَآءِيْلَ",
+      "urdu": "اسرائیل (یعقوب)",
+      "english": "(of) Israel"
+    },
+    {
+      "arabic": "اِنِّيْ",
+      "urdu": "میں",
+      "english": "Indeed, I (am)"
+    },
+    {
+      "arabic": "رَسُوْلُ",
+      "urdu": "رسول",
+      "english": "(the) Messenger"
+    },
+    {
+      "arabic": "اللّٰهِ",
+      "urdu": "اللہ کا",
+      "english": "(of) Allah"
+    },
+    {
+      "arabic": "اِلَيْكُمْ",
+      "urdu": "تمہاری طرف",
+      "english": "to you"
+    },
+    {
+      "arabic": "مُّصَدِّقًا",
+      "urdu": "تصدیق کرنے والا",
+      "english": "confirming"
+    },
+    {
+      "arabic": "لِّمَا",
+      "urdu": "اس کے لیے جو",
+      "english": "that which"
+    },
+    {
+      "arabic": "بَيْنَ",
+      "urdu": "درمیان",
+      "english": "(was) between"
+    },
+    {
+      "arabic": "يَدَيَّ",
+      "urdu": "اپنا ہاتھ",
+      "english": "my hand"
+    },
+    {
+      "arabic": "مِنَ",
+      "urdu": "سے",
+      "english": "[of]"
+    },
+    {
+      "arabic": "التَّوْرٰيةِ",
+      "urdu": "توریت",
+      "english": "the Taurat"
+    },
+    {
+      "arabic": "وَمُبَشِّرًۢ",
+      "urdu": "اور خوش خبری دینے والا ہوں",
+      "english": "and bringing glad tidings"
+    },
+    {
+      "arabic": "ا",
+      "urdu": "ایک رسول کی",
+      "english": "and bringing glad tidings"
+    },
+    {
+      "arabic": "بِرَسُوْلٍ",
+      "urdu": "آئے گا",
+      "english": "(of) a Messenger"
+    },
+    {
+      "arabic": "يَّاْتِيْ",
+      "urdu": "سے",
+      "english": "to come"
+    },
+    {
+      "arabic": "مِنْۢ",
+      "urdu": "میرے بعد",
+      "english": "from after me"
+    },
+    {
+      "arabic": "بَعْدِى",
+      "urdu": "اس کا نام",
+      "english": "from after me"
+    },
+    {
+      "arabic": "اسْمُهٗٓ",
+      "urdu": "اس کا نام احمد ہوگا",
+      "english": "whose name (will be) Ahmad"
+    },
+    {
+      "arabic": "اَحْمَدُؕ",
+      "urdu": "پھر جب",
+      "english": "Ahmad"
+    },
+    {
+      "arabic": "فَلَمَّا",
+      "urdu": "ان کے پاس آتی ہے",
+      "english": "But when"
+    },
+    {
+      "arabic": "جَآءَهُمْ",
+      "urdu": "ساتھ روشن دلائل کے",
+      "english": "he came to them"
+    },
+    {
+      "arabic": "بِالْبَيِّنٰتِ",
+      "urdu": "وہ کہتے ہیں",
+      "english": "with clear proofs"
+    },
+    {
+      "arabic": "قَالُوْا",
+      "urdu": "یہ",
+      "english": "they said"
+    },
+    {
+      "arabic": "هٰذَا",
+      "urdu": "جادو",
+      "english": "This"
+    },
+    {
+      "arabic": "سِحْرٌ",
+      "urdu": "کھلا",
+      "english": "(is) a magic"
+    },
+    {
+      "arabic": "مُّبِيْنٌ",
+      "urdu": "کھلا",
+      "english": "clear"
+    }
+  ],
+  "7": [
+    {
+      "arabic": "وَمَنْ",
+      "urdu": "اور کون",
+      "english": "And who"
+    },
+    {
+      "arabic": "اَظْلَمُ",
+      "urdu": "بڑا ظالم ہے",
+      "english": "(is) more wrong"
+    },
+    {
+      "arabic": "مِمَّنِ",
+      "urdu": "اس سے جو",
+      "english": "than (he) who"
+    },
+    {
+      "arabic": "افْتَـرٰى",
+      "urdu": "جھوٹ باندھے",
+      "english": "invents"
+    },
+    {
+      "arabic": "عَلَى",
+      "urdu": "اوپر",
+      "english": "upon"
+    },
+    {
+      "arabic": "اللّٰهِ",
+      "urdu": "اللہ کے",
+      "english": "of Allah"
+    },
+    {
+      "arabic": "الْكَذِبَ",
+      "urdu": "جھوٹ",
+      "english": "the lie"
+    },
+    {
+      "arabic": "وَهُوَ",
+      "urdu": "حالانکہ وہ",
+      "english": "and he"
+    },
+    {
+      "arabic": "يُدْعٰٓى",
+      "urdu": "حالانکہ وہ بلایا جاتا ہو",
+      "english": "while he is invited"
+    },
+    {
+      "arabic": "اِلَى",
+      "urdu": "طرف",
+      "english": "to"
+    },
+    {
+      "arabic": "الْاِسْلَامِؕ",
+      "urdu": "اسلام کی طرف",
+      "english": "to Islam"
+    },
+    {
+      "arabic": "وَاللّٰهُ",
+      "urdu": "اور اللہ",
+      "english": "And Allah"
+    },
+    {
+      "arabic": "لَا",
+      "urdu": "نہیں",
+      "english": "(does) not"
+    },
+    {
+      "arabic": "يَهْدِى",
+      "urdu": "وہ ہدایت دیتا ہے",
+      "english": "He guides"
+    },
+    {
+      "arabic": "الْقَوْمَ",
+      "urdu": "لوگ",
+      "english": "the people"
+    },
+    {
+      "arabic": "الظّٰلِمِيْنَ",
+      "urdu": "ظالم (جمع)",
+      "english": "(to) the wrongdoers"
+    }
+  ],
+  "8": [
+    {
+      "arabic": "يُرِيْدُوْنَ",
+      "urdu": "وہ چاہتے ہیں",
+      "english": "They intend"
+    },
+    {
+      "arabic": "لِيُطْفِــُٔـوْا",
+      "urdu": "کہ بجھادیں",
+      "english": "to put out"
+    },
+    {
+      "arabic": "نُوْرَ",
+      "urdu": "نور",
+      "english": "a light"
+    },
+    {
+      "arabic": "اللّٰهِ",
+      "urdu": "اللہ کے",
+      "english": "of Allah"
+    },
+    {
+      "arabic": "بِاَفْوَاهِهِمْ",
+      "urdu": "اپنے مونہوں سے",
+      "english": "with their mouths"
+    },
+    {
+      "arabic": "وَاللّٰهُ",
+      "urdu": "اور اللہ",
+      "english": "but Allah"
+    },
+    {
+      "arabic": "مُتِمُّ",
+      "urdu": "پورا کرنے والا ہے",
+      "english": "will perfect"
+    },
+    {
+      "arabic": "نُوْرِهٖ",
+      "urdu": "اپنے نور کو",
+      "english": "His Light"
+    },
+    {
+      "arabic": "وَلَوْ",
+      "urdu": "اور اگر",
+      "english": "although"
+    },
+    {
+      "arabic": "كَرِهَ",
+      "urdu": "ناپسند کریں",
+      "english": "disliked (it)"
+    },
+    {
+      "arabic": "الْكٰفِرُوْنَ",
+      "urdu": "کافر (جمع)",
+      "english": "(are) the disbelievers"
+    }
+  ],
+  "9": [
+    {
+      "arabic": "هُوَ",
+      "urdu": "وہی ہے",
+      "english": "He"
+    },
+    {
+      "arabic": "الَّذِيْٓ",
+      "urdu": "جس",
+      "english": "(is) the One Who"
+    },
+    {
+      "arabic": "اَرْسَلَ",
+      "urdu": "جس نے بھیجا",
+      "english": "sent"
+    },
+    {
+      "arabic": "رَسُوْلَهٗ",
+      "urdu": "اپنے رسول کو",
+      "english": "His Messenger"
+    },
+    {
+      "arabic": "بِالْهُدٰى",
+      "urdu": "ہدایت کے ساتھ",
+      "english": "with guidance"
+    },
+    {
+      "arabic": "وَدِيْنِ",
+      "urdu": "اور دین",
+      "english": "and (the) religion"
+    },
+    {
+      "arabic": "الْحَـقِّ",
+      "urdu": "سچ",
+      "english": "(of) the truth"
+    },
+    {
+      "arabic": "لِيُظْهِرَهٗ",
+      "urdu": "تاکہ غالب کردے اس کو",
+      "english": "to make it prevail"
+    },
+    {
+      "arabic": "عَلَى",
+      "urdu": "اوپر",
+      "english": "over"
+    },
+    {
+      "arabic": "الدِّيْنِ",
+      "urdu": "بدلہ",
+      "english": "the religion"
+    },
+    {
+      "arabic": "كُلِّهٖ",
+      "urdu": "سب",
+      "english": "all of it"
+    },
+    {
+      "arabic": "وَلَوْ",
+      "urdu": "اور اگر",
+      "english": "although"
+    },
+    {
+      "arabic": "كَرِهَ",
+      "urdu": "ناپسند کریں",
+      "english": "disliked (it)"
+    },
+    {
+      "arabic": "الْمُشْرِكُوْنَ",
+      "urdu": "مشرک (جمع)",
+      "english": "the polytheists"
+    }
+  ],
+  "10": [
+    {
+      "arabic": "يٰٓاَيُّهَا",
+      "urdu": "اے",
+      "english": "O you"
+    },
+    {
+      "arabic": "الَّذِيْنَ",
+      "urdu": "ان لوگوں کا",
+      "english": "(you) who"
+    },
+    {
+      "arabic": "اٰمَنُوْا",
+      "urdu": "جو ایمان لائے ہو",
+      "english": "believe"
+    },
+    {
+      "arabic": "هَلْ",
+      "urdu": "کیا",
+      "english": "Shall"
+    },
+    {
+      "arabic": "اَدُلُّكُمْ",
+      "urdu": "کیا میں رہنمائی کروں تمہاری",
+      "english": "Shall I guide you"
+    },
+    {
+      "arabic": "عَلٰى",
+      "urdu": "اوپر",
+      "english": "to"
+    },
+    {
+      "arabic": "تِجَارَةٍ",
+      "urdu": "اوپر ایک تجارت کے",
+      "english": "to a transaction"
+    },
+    {
+      "arabic": "تُنْجِيْكُمْ",
+      "urdu": "بچائے تم کو",
+      "english": "(that) will save you"
+    },
+    {
+      "arabic": "مِّنْ",
+      "urdu": "سے",
+      "english": "from"
+    },
+    {
+      "arabic": "عَذَابٍ",
+      "urdu": "عذاب",
+      "english": "a punishment"
+    },
+    {
+      "arabic": "اَلِيْمٍ",
+      "urdu": "دردناک",
+      "english": "painful"
+    }
+  ],
+  "11": [
+    {
+      "arabic": "تُؤْمِنُوْنَ",
+      "urdu": "تم ایمان لاؤ اللہ پر",
+      "english": "Believe in Allah"
+    },
+    {
+      "arabic": "بِاللّٰهِ",
+      "urdu": "اللہ پر",
+      "english": "in Allah"
+    },
+    {
+      "arabic": "وَرَسُوْلِهٖ",
+      "urdu": "اور اس کے رسول پر",
+      "english": "and His Messenger"
+    },
+    {
+      "arabic": "وَتُجَاهِدُوْنَ",
+      "urdu": "اور تم جہاد کرو",
+      "english": "and strive"
+    },
+    {
+      "arabic": "فِيْ",
+      "urdu": "میں",
+      "english": "in"
+    },
+    {
+      "arabic": "سَبِيْلِ",
+      "urdu": "راستہ",
+      "english": "(the) way"
+    },
+    {
+      "arabic": "اللّٰهِ",
+      "urdu": "اللہ کے",
+      "english": "of Allah"
+    },
+    {
+      "arabic": "بِاَمْوَالِكُمْ",
+      "urdu": "اپنے مالوں کے ساتھ",
+      "english": "with your wealth"
+    },
+    {
+      "arabic": "وَاَنْفُسِكُمْؕ",
+      "urdu": "اور اپنی جانوں کے ساتھ",
+      "english": "and your lives"
+    },
+    {
+      "arabic": "ذٰلِكُمْ",
+      "urdu": "یہ",
+      "english": "That"
+    },
+    {
+      "arabic": "خَيْرٌ",
+      "urdu": "بہتر ہے",
+      "english": "(is) better"
+    },
+    {
+      "arabic": "لَّـكُمْ",
+      "urdu": "تمہارے لیے",
+      "english": "for you"
+    },
+    {
+      "arabic": "اِنْ",
+      "urdu": "اگر",
+      "english": "if"
+    },
+    {
+      "arabic": "كُنْتُمْ",
+      "urdu": "تم ہو",
+      "english": "you are"
+    },
+    {
+      "arabic": "تَعْلَمُوْنَ",
+      "urdu": "تم علم رکھتے",
+      "english": "know"
+    }
+  ],
+  "12": [
+    {
+      "arabic": "يَغْفِرْ",
+      "urdu": "وہ بخشدے",
+      "english": "He forgives"
+    },
+    {
+      "arabic": "لَـكُمْ",
+      "urdu": "تمہارے لئے",
+      "english": "for you"
+    },
+    {
+      "arabic": "ذُنُوْبَكُمْ",
+      "urdu": "تمہارے گناہوں کو",
+      "english": "your sins"
+    },
+    {
+      "arabic": "وَيُدْخِلْكُمْ",
+      "urdu": "اور داخل کرے گا تم کو",
+      "english": "and admit you"
+    },
+    {
+      "arabic": "جَنّٰتٍ",
+      "urdu": "باغوں میں",
+      "english": "(in) Gardens"
+    },
+    {
+      "arabic": "تَجْرِيْ",
+      "urdu": "بہتی ہیں",
+      "english": "flow"
+    },
+    {
+      "arabic": "مِنْ",
+      "urdu": "سے",
+      "english": "from"
+    },
+    {
+      "arabic": "تَحْتِهَا",
+      "urdu": "اس کے نیچے",
+      "english": "underneath it"
+    },
+    {
+      "arabic": "الْاَنْهٰرُ",
+      "urdu": "نہریں",
+      "english": "the rivers"
+    },
+    {
+      "arabic": "وَمَسٰكِنَ",
+      "urdu": "اور گھروں (میں",
+      "english": "and dwellings"
+    },
+    {
+      "arabic": "طَيِّبَةً",
+      "urdu": "پاکیزہ",
+      "english": "pleasant"
+    },
+    {
+      "arabic": "فِيْ",
+      "urdu": "میں",
+      "english": "in"
+    },
+    {
+      "arabic": "جَنّٰتِ",
+      "urdu": "باغات",
+      "english": "Gardens"
+    },
+    {
+      "arabic": "عَدْنٍؕ",
+      "urdu": "ہمیشگی",
+      "english": "of Eden"
+    },
+    {
+      "arabic": "ذٰلِكَ",
+      "urdu": "وہ / یہ",
+      "english": "That"
+    },
+    {
+      "arabic": "الْفَوْزُ",
+      "urdu": "کامیابی",
+      "english": "(is) the success"
+    },
+    {
+      "arabic": "الْعَظِيْمُ",
+      "urdu": "بڑی",
+      "english": "the great"
+    }
+  ],
+  "13": [
+    {
+      "arabic": "وَاُخْرٰى",
+      "urdu": "اور دوسری چیز",
+      "english": "And another"
+    },
+    {
+      "arabic": "تُحِبُّوْنَهَاؕ",
+      "urdu": "تم محبت رکھتے ہو اس سے",
+      "english": "that you love"
+    },
+    {
+      "arabic": "نَصْرٌ",
+      "urdu": "کوئی مدد",
+      "english": "a help"
+    },
+    {
+      "arabic": "مِّنَ",
+      "urdu": "سے",
+      "english": "from"
+    },
+    {
+      "arabic": "اللّٰهِ",
+      "urdu": "اللہ کے",
+      "english": "of Allah"
+    },
+    {
+      "arabic": "وَفَـتْحٌ",
+      "urdu": "اور فتح",
+      "english": "and a victory"
+    },
+    {
+      "arabic": "قَرِيْبٌؕ",
+      "urdu": "قریبی",
+      "english": "near"
+    },
+    {
+      "arabic": "وَبَشِّرِ",
+      "urdu": "اور خوشخبری دیں آپ",
+      "english": "but give good news"
+    },
+    {
+      "arabic": "الْمُؤْمِنِيْنَ",
+      "urdu": "ایمان والے",
+      "english": "(to) the believers"
+    }
+  ],
+  "14": [
+    {
+      "arabic": "يٰٓاَيُّهَا",
+      "urdu": "اے",
+      "english": "O you"
+    },
+    {
+      "arabic": "الَّذِيْنَ",
+      "urdu": "ان لوگوں کا",
+      "english": "who"
+    },
+    {
+      "arabic": "اٰمَنُوْا",
+      "urdu": "جو ایمان لائے",
+      "english": "believe"
+    },
+    {
+      "arabic": "كُوْنُوْٓا",
+      "urdu": "ہوجاؤ",
+      "english": "Be"
+    },
+    {
+      "arabic": "اَنْصَارَ",
+      "urdu": "مدد کرنے والے",
+      "english": "(will be the) helpers"
+    },
+    {
+      "arabic": "اللّٰهِ",
+      "urdu": "اللہ کے",
+      "english": "of Allah"
+    },
+    {
+      "arabic": "كَمَا",
+      "urdu": "جیسے",
+      "english": "as"
+    },
+    {
+      "arabic": "قَالَ",
+      "urdu": "کہا",
+      "english": "said"
+    },
+    {
+      "arabic": "عِيْسَى",
+      "urdu": "عیسیٰ",
+      "english": "Isa"
+    },
+    {
+      "arabic": "ابْنُ",
+      "urdu": "بیٹا",
+      "english": "son"
+    },
+    {
+      "arabic": "مَرْيَمَ",
+      "urdu": "مریم",
+      "english": "(of) Maryam"
+    },
+    {
+      "arabic": "لِلْحَوٰارِيّٖنَ",
+      "urdu": "حواریوں سے",
+      "english": "to the disciples"
+    },
+    {
+      "arabic": "مَنْ",
+      "urdu": "جو",
+      "english": "(are some) who"
+    },
+    {
+      "arabic": "اَنْصَارِيْٓ",
+      "urdu": "میری مدد کرنے والا",
+      "english": "(will be) my helpers"
+    },
+    {
+      "arabic": "اِلَى",
+      "urdu": "طرف",
+      "english": "for"
+    },
+    {
+      "arabic": "اللّٰهِؕ",
+      "urdu": "اللہ کے",
+      "english": "of Allah"
+    },
+    {
+      "arabic": "قَالَ",
+      "urdu": "کہا",
+      "english": "said"
+    },
+    {
+      "arabic": "الْحَـوٰرِيُّوْنَ",
+      "urdu": "حواریّ (جمع)",
+      "english": "the disciples"
+    },
+    {
+      "arabic": "نَحْنُ",
+      "urdu": "ہم ہیں",
+      "english": "We"
+    },
+    {
+      "arabic": "اَنْصَارُ",
+      "urdu": "مدد کرنے والے",
+      "english": "(will be the) helpers"
+    },
+    {
+      "arabic": "اللّٰهِ",
+      "urdu": "اللہ کے",
+      "english": "of Allah"
+    },
+    {
+      "arabic": "فَاٰمَنَتْ",
+      "urdu": "پس ایمان لایا",
+      "english": "then believed"
+    },
+    {
+      "arabic": "طَّآئِفَةٌ",
+      "urdu": "ایک جماعت",
+      "english": "a group"
+    },
+    {
+      "arabic": "مِّنْۢ",
+      "urdu": "سے",
+      "english": "of"
+    },
+    {
+      "arabic": "بَنِيْٓ",
+      "urdu": "بنی اسرائیل میں سے",
+      "english": "of Children (of) Israel"
+    },
+    {
+      "arabic": "اِسْرَآءِيْلَ",
+      "urdu": "اسرائیل (یعقوب)",
+      "english": "of Children (of) Israel"
+    },
+    {
+      "arabic": "وَكَفَرَتْ",
+      "urdu": "اور انکار کردیا ایک گروہ نے",
+      "english": "and disbelieved a group"
+    },
+    {
+      "arabic": "طَّآئِفَةٌۚ",
+      "urdu": "ایک جماعت",
+      "english": "a group"
+    },
+    {
+      "arabic": "فَاَيَّدْنَا",
+      "urdu": "تو تائید کی ہم نے۔ مدد کی ہم نے",
+      "english": "So We supported"
+    },
+    {
+      "arabic": "الَّذِيْنَ",
+      "urdu": "ان لوگوں کا",
+      "english": "(of) those"
+    },
+    {
+      "arabic": "اٰمَنُوْا",
+      "urdu": "جو ایمان لائے",
+      "english": "believed"
+    },
+    {
+      "arabic": "عَلٰى",
+      "urdu": "اوپر",
+      "english": "against"
+    },
+    {
+      "arabic": "عَدُوِّهِمْ",
+      "urdu": "ان کے دشمنوں کے",
+      "english": "their enemy"
+    },
+    {
+      "arabic": "فَاَصْبَحُوْا",
+      "urdu": "تو ہوگئے وہ",
+      "english": "and they became"
+    },
+    {
+      "arabic": "ظٰهِرِيْنَ",
+      "urdu": "غالب آنے والے",
+      "english": "dominant"
+    }
+  ]
+}
