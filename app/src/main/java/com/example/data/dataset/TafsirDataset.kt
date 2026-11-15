@@ -238,10 +238,16 @@ object TafsirDataset {
      * book. They are shown only offline / until the real text (online API or JSON) is available, and
      * always with this label so they are never mistaken for the scholar's own words.
      */
-    fun curatedNotice(scholar: ScholarType, isEnglish: Boolean): String = if (isEnglish) {
-        "📝 App's short offline summary — not the original text of ${scholar.scholarName}. The full tafsir loads online."
-    } else {
-        "📝 ایپ کا مختصر آف لائن خلاصہ — یہ ${scholar.urduName} کا اصل متن نہیں۔ مکمل تفسیر انٹرنیٹ سے آتی ہے۔"
+    fun curatedNotice(scholar: ScholarType, isEnglish: Boolean): String {
+        // Only promise "loads online" when an online source really exists for this scholar/language
+        val hasOnline = scholar.quranComId(isEnglish) != null || scholar.cdnSlug(isEnglish) != null
+        return if (isEnglish) {
+            "📝 App's short offline summary — not the original text of ${scholar.scholarName}. " +
+                if (hasOnline) "The full tafsir loads online." else "The full tafsir is not in the app yet."
+        } else {
+            "📝 ایپ کا مختصر آف لائن خلاصہ — یہ ${scholar.urduName} کا اصل متن نہیں۔ " +
+                if (hasOnline) "مکمل تفسیر انٹرنیٹ سے آتی ہے۔" else "مکمل تفسیر ابھی ایپ میں شامل نہیں۔"
+        }
     }
 
     fun getCuratedEnglishTafsir(surahNumber: Int, ayahNumber: Int, scholar: ScholarType): String? {
