@@ -109,7 +109,7 @@ class QuranRepository(
                 if (!tafsirMemoryCache.containsKey(nextKey)) {
                     try {
                         getTafsirWithSource(surahNumber, nextAyah, scholar, language, forceRefresh = false)
-                    } catch (_: Exception) {}
+                    } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranRepository", e) }
                 }
             }
 
@@ -118,7 +118,7 @@ class QuranRepository(
                 if (!tafsirMemoryCache.containsKey(prevKey)) {
                     try {
                         getTafsirWithSource(surahNumber, prevAyah, scholar, language, forceRefresh = false)
-                    } catch (_: Exception) {}
+                    } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranRepository", e) }
                 }
             }
         }
@@ -765,9 +765,27 @@ class QuranRepository(
             }
         }
 
+        // 2b. Tafsir downloaded in an earlier session (saved on the device, works offline)
+        if (!forceRefresh) {
+            com.example.data.local.TafsirDiskCache.get(cacheKey)?.let { saved ->
+                if (!com.example.data.dataset.TafsirDataset.isPlaceholder(saved)) {
+                    val completeSaved = enrichToCompleteDirectTafsir(
+                        surahNumber = surahNumber,
+                        ayahNumber = ayahNumber,
+                        scholar = scholar,
+                        language = language,
+                        rawText = saved
+                    )
+                    tafsirMemoryCache[cacheKey] = completeSaved
+                    return@withContext TafsirResult(completeSaved, isFromLiveApi = true)
+                }
+            }
+        }
+
         // 3. Fetch complete live online commentary from our 4 Multi-Source Tafseer APIs
         val liveTafsir = fetchLiveTafsir(surahNumber, ayahNumber, scholar, language)
         if (!liveTafsir.isNullOrBlank() && !com.example.data.dataset.TafsirDataset.isPlaceholder(liveTafsir)) {
+            com.example.data.local.TafsirDiskCache.put(cacheKey, liveTafsir)
             val completeLive = enrichToCompleteDirectTafsir(
                 surahNumber = surahNumber,
                 ayahNumber = ayahNumber,
@@ -824,6 +842,7 @@ class QuranRepository(
                     )
                     val cacheKey = "$scholar-$language-$surahNumber:$ayahNum"
                     tafsirMemoryCache[cacheKey] = completeText
+                    com.example.data.local.TafsirDiskCache.put(cacheKey, text)
                     chapterMap[ayahNum] = completeText
                 }
                 return@withContext chapterMap

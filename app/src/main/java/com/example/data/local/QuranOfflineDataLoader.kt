@@ -30,15 +30,15 @@ object QuranOfflineDataLoader {
     private val missingSurahs = java.util.Collections.synchronizedSet(mutableSetOf<Int>())
 
     private fun logD(msg: String) {
-        try { Log.d(TAG, msg) } catch (_: Throwable) {}
+        try { Log.d(TAG, msg) } catch (e: Throwable) { com.example.util.SafeLog.ignored("QuranOfflineDataLoader", e) }
     }
 
     private fun logW(msg: String) {
-        try { Log.w(TAG, msg) } catch (_: Throwable) {}
+        try { Log.w(TAG, msg) } catch (e: Throwable) { com.example.util.SafeLog.ignored("QuranOfflineDataLoader", e) }
     }
 
     private fun logE(msg: String, tr: Throwable? = null) {
-        try { Log.e(TAG, msg, tr) } catch (_: Throwable) {}
+        try { Log.e(TAG, msg, tr) } catch (e: Throwable) { com.example.util.SafeLog.ignored("QuranOfflineDataLoader", e) }
     }
 
     @Volatile
@@ -63,7 +63,7 @@ object QuranOfflineDataLoader {
                         for (p in 1..4) {
                             getAyahsForPage(p)
                         }
-                    } catch (_: Throwable) {}
+                    } catch (e: Throwable) { com.example.util.SafeLog.ignored("QuranOfflineDataLoader", e) }
                 }.apply {
                     name = "QuranPrewarmThread"
                     priority = Thread.MIN_PRIORITY + 1

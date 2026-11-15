@@ -627,10 +627,10 @@ object QuranSingleWordAudioPlayer {
     fun stop() {
         try {
             mediaPlayer?.stop()
-        } catch (_: Throwable) {}
+        } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
         try {
             mediaPlayer?.release()
-        } catch (_: Throwable) {}
+        } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
         mediaPlayer = null
     }
 
@@ -903,8 +903,8 @@ object QuranSingleWordAudioPlayer {
             val mp = MediaPlayer()
             mediaPlayer = mp
             cont.invokeOnCancellation {
-                try { mp.stop() } catch (_: Throwable) {}
-                try { mp.release() } catch (_: Throwable) {}
+                try { mp.stop() } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
+                try { mp.release() } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
                 if (mediaPlayer === mp) mediaPlayer = null
             }
             try {
@@ -929,27 +929,27 @@ object QuranSingleWordAudioPlayer {
                                 val params = PlaybackParams()
                                     .setSpeed(playbackSpeed.coerceIn(0.65f, 1.45f))
                                 player.playbackParams = params
-                            } catch (_: Throwable) {}
+                            } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
                         }
                     } catch (_: Throwable) {
                         if (cont.isActive) cont.resume(false)
                     }
                 }
                 mp.setOnCompletionListener { player ->
-                    try { player.release() } catch (_: Throwable) {}
+                    try { player.release() } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
                     if (mediaPlayer === player) mediaPlayer = null
                     if (cont.isActive) cont.resume(true)
                 }
                 mp.setOnErrorListener { player, _, _ ->
                     if (src != url) com.example.audio.AudioCache.evict(url) // damaged saved file
-                    try { player.release() } catch (_: Throwable) {}
+                    try { player.release() } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
                     if (mediaPlayer === player) mediaPlayer = null
                     if (cont.isActive) cont.resume(false)
                     true
                 }
                 mp.prepareAsync()
             } catch (_: Throwable) {
-                try { mp.release() } catch (_: Throwable) {}
+                try { mp.release() } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
                 if (mediaPlayer === mp) mediaPlayer = null
                 if (cont.isActive) cont.resume(false)
             }
@@ -1208,8 +1208,8 @@ object QuranSingleWordAudioPlayer {
             try {
                 val preparedOk = suspendCancellableCoroutine<Boolean> { cont ->
                     cont.invokeOnCancellation {
-                        try { mp.stop() } catch (_: Throwable) {}
-                        try { mp.release() } catch (_: Throwable) {}
+                        try { mp.stop() } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
+                        try { mp.release() } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
                         if (mediaPlayer === mp) mediaPlayer = null
                     }
                     try {
@@ -1239,7 +1239,7 @@ object QuranSingleWordAudioPlayer {
                                 ) {
                                     try {
                                         player.playbackParams = PlaybackParams().setSpeed(playbackSpeed.coerceIn(0.65f, 1.45f))
-                                    } catch (_: Throwable) {}
+                                    } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
                                 }
                                 if (cont.isActive) cont.resume(true)
                             } catch (_: Throwable) {
@@ -1345,34 +1345,17 @@ object QuranSingleWordAudioPlayer {
             else -> "en"
         }
 
-        val chunks = splitSpeechTextIntoChunks(text, maxChunkLen = 135)
-        var allChunksStreamed = chunks.isNotEmpty()
-        for (chunk in chunks) {
-            val encoded = try {
-                java.net.URLEncoder.encode(chunk, "UTF-8")
-            } catch (_: Throwable) {
-                ""
-            }
-            if (encoded.isBlank()) continue
-            val cloudTtsUrl = "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=$tl&q=$encoded"
-            val ok = playStreamUrl(
-                url = cloudTtsUrl,
-                playbackSpeed = rate.coerceIn(0.68f, 1.35f),
-                playbackPitch = 1.0f
-            )
-            if (!ok) {
-                allChunksStreamed = false
-                break
-            }
-        }
-        if (allChunksStreamed) return
+        // The unofficial Google Translate voice endpoint (translate_tts, client=tw-ob) was removed:
+        // it is not a public API, may be blocked at any time and is against Google's terms.
+        // The phone's own Text-to-Speech engine below is used instead.
+        @Suppress("UNUSED_VARIABLE") val unusedLang = tl
 
         val engine = ttsEngine ?: return
         kotlinx.coroutines.withTimeoutOrNull(6500L) {
             suspendCancellableCoroutine<Unit> { cont ->
                 val utteranceId = "wbw_tts_${System.nanoTime()}"
                 cont.invokeOnCancellation {
-                    try { engine.stop() } catch (_: Throwable) {}
+                    try { engine.stop() } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
                 }
                 engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                     override fun onStart(id: String?) {}
@@ -1410,7 +1393,7 @@ object QuranSingleWordAudioPlayer {
                             if (maleVoice != null) {
                                 engine.voice = maleVoice
                             }
-                        } catch (_: Throwable) {}
+                        } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
                     }
                     val effectivePitch = if (forceMaleMufti) 0.74f else pitch.coerceIn(0.70f, 1.25f)
                     engine.setPitch(effectivePitch)
@@ -1729,7 +1712,7 @@ fun WordByWordAudioStudioDialog(
         ttsEngine?.stop()
         try {
             speechRecognizer?.stopListening()
-        } catch (_: Throwable) {}
+        } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
 
         val langCode = when (voiceLanguageMode) {
             "AR" -> "ar-SA"
@@ -1805,7 +1788,7 @@ fun WordByWordAudioStudioDialog(
         onDispose {
             try {
                 recognizer?.destroy()
-            } catch (_: Throwable) {}
+            } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
         }
     }
 
@@ -1860,7 +1843,7 @@ fun WordByWordAudioStudioDialog(
         if (isListeningSpeech) {
             try {
                 speechRecognizer?.stopListening()
-            } catch (_: Throwable) {}
+            } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
             isListeningSpeech = false
             liveVoiceRmsDb = 0f
             return

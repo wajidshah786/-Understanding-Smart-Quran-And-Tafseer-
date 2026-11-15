@@ -84,6 +84,19 @@ object TafsirJsonStore {
         return downloadSurah(scholar, isEnglish, surah)
     }
 
+    /** Tafsirs whose text needs JSON files that are not in the app yet (docs/TAFSIR_JSON_FORMAT.md). */
+    private val dataPendingScholars = setOf(ScholarType.ZIA_UL_QURAN, ScholarType.TAFSIR_MAZHARI, ScholarType.TIBYAN_UL_QURAN)
+
+    /**
+     * Scholars to show in pickers: a tafsir with no text at all (it would only show "تفسیر درج نہیں")
+     * stays hidden until its JSON is bundled or downloaded.
+     */
+    fun availableScholars(): List<ScholarType> = ScholarType.entries.filter { s ->
+        s !in dataPendingScholars ||
+            (appContext != null && (hasOfflineData(s, false) || hasOfflineData(s, true)) ) ||
+            REMOTE_BASE_URL.isNotBlank()
+    }
+
     /** True if at least Surah 1 of this scholar/language is bundled or downloaded. */
     fun hasOfflineData(scholar: ScholarType, isEnglish: Boolean): Boolean =
         getSurahLocal(scholar, isEnglish, 1).isNotEmpty() || listAssetSurahs(scholar, isEnglish).isNotEmpty()

@@ -1086,7 +1086,7 @@ fun TafsirScreen(
                     }
 
                     items(
-                        items = ScholarType.entries.toList(),
+                        items = com.example.data.local.TafsirJsonStore.availableScholars(),
                         key = { scholarItem: ScholarType -> "comparative_${scholarItem.name}" }
                     ) { scholarItem: ScholarType ->
                         val rawScholarText = comparativeTafsirs[scholarItem]
@@ -1841,7 +1841,7 @@ private fun ScholarSelectorSection(
             horizontalArrangement = Arrangement.spacedBy(7.dp),
             contentPadding = PaddingValues(vertical = 2.dp)
         ) {
-            items(ScholarType.entries.toList(), key = { it.name }) { scholar ->
+            items(com.example.data.local.TafsirJsonStore.availableScholars(), key = { it.name }) { scholar ->
                 val isSelected = scholar == selectedScholar
                 Surface(
                     onClick = { onSelectScholar(scholar) },

@@ -1116,7 +1116,7 @@ fun LibraryScreen(
                             }
                         }
 
-                        items(ScholarType.entries, key = { it.name }) { scholar ->
+                        items(com.example.data.local.TafsirJsonStore.availableScholars(), key = { it.name }) { scholar ->
                             Card(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(14.dp),

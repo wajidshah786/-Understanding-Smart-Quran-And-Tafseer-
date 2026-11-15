@@ -781,8 +781,7 @@ class QuranAudioPlayer(context: Context) {
                             durationMs = dur,
                             progressFraction = frac
                         )
-                    } catch (_: Exception) {
-                    }
+                    } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranAudioPlayer", e) }
                 }
                 delay(200L)
             }
@@ -844,12 +843,10 @@ class QuranAudioPlayer(context: Context) {
         stopProgressTracker()
         try {
             mediaPlayer?.stop()
-        } catch (_: Exception) {
-        }
+        } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranAudioPlayer", e) }
         try {
             mediaPlayer?.release()
-        } catch (_: Exception) {
-        }
+        } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranAudioPlayer", e) }
         mediaPlayer = null
     }
 

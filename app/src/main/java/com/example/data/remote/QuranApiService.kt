@@ -392,7 +392,7 @@ class QuranApiService {
                 val text = retrofitResp.body()?.tafsir?.text
                 if (!text.isNullOrBlank()) return text
             }
-        } catch (_: Exception) {}
+        } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranApiService", e) }
 
         // 2. Fallback to direct OkHttp call on /api/v4/tafsirs/{resourceId}/by_ayah/{surah}:{ayah}
         val url = "https://api.quran.com/api/v4/tafsirs/$resourceId/by_ayah/$surahNumber:$ayahNumber"
@@ -465,7 +465,7 @@ class QuranApiService {
                 val text = resp.body()?.text
                 if (!text.isNullOrBlank()) return text
             }
-        } catch (_: Exception) {}
+        } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranApiService", e) }
 
         try {
             val rawUrl = "https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/$slug/$surahNumber/$ayahNumber.json"

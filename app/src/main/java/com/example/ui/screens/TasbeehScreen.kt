@@ -200,7 +200,7 @@ fun TasbeehScreen(
                     vibrator.vibrate(if (isMilestone) 120 else 26)
                 }
             }
-        } catch (_: Exception) {}
+        } catch (e: Exception) { com.example.util.SafeLog.ignored("TasbeehScreen", e) }
     }
 
     fun selectDhikrAtIndex(newIndex: Int) {

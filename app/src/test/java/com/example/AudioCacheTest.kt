@@ -47,4 +47,19 @@ class AudioCacheTest {
         AudioCache.evict(url)
         assertFalse(AudioCache.isCached(url))
     }
+
+    @Test
+    fun `trim deletes least recently played audio first`() {
+        val urls = (1..3).map { "https://everyayah.com/data/Test/00100$it.mp3" }
+        urls.forEachIndexed { i, url ->
+            val f = AudioCache.fileFor(url)!!
+            f.parentFile!!.mkdirs()
+            f.writeBytes(ByteArray(2000))
+            f.setLastModified(1_000_000L + i * 10_000L) // url[0] is the oldest
+        }
+        AudioCache.trimToSize(4500) // room for two 2000-byte files
+        assertFalse(AudioCache.isCached(urls[0]))
+        assertTrue(AudioCache.isCached(urls[1]))
+        assertTrue(AudioCache.isCached(urls[2]))
+    }
 }

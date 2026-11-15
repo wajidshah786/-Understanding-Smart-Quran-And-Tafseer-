@@ -882,8 +882,7 @@ class IslamicAgentViewModel : ViewModel() {
                 .putString("saved_messages_v2", msgArray.toString())
                 .putString("saved_checklist_v2", taskArray.toString())
                 .apply()
-        } catch (_: Exception) {
-        }
+        } catch (e: Exception) { com.example.util.SafeLog.ignored("IslamicAgentViewModel", e) }
     }
 
     private fun loadAssistantStateFromPrefs(context: Context) {
@@ -921,27 +920,9 @@ class IslamicAgentViewModel : ViewModel() {
                             continue
                         }
 
-                        // If an earlier session stored a transient '⚠️' demand error, replace it with the resolved scholarly answer
-                        if (!isUser && rawText.trimStart().startsWith("⚠️")) {
-                            val previousUserQuery = loadedMessages.lastOrNull { it.isFromUser }?.text ?: rawText
-                            val repaired = agentService.resolveSmartIslamicAnswer(
-                                query = previousUserQuery,
-                                languageMode = _uiState.value.selectedLanguage.code,
-                                agentMode = mode.name
-                            )
-                            loadedMessages.add(
-                                ChatMessage(
-                                    id = o.optString("id", UUID.randomUUID().toString()),
-                                    text = repaired.text,
-                                    isFromUser = false,
-                                    timestamp = o.optLong("timestamp", System.currentTimeMillis()),
-                                    mode = mode,
-                                    followUpQuestions = repaired.followUpSuggestions,
-                                    quickActions = repaired.quickActions,
-                                    sourceBadge = repaired.sourceBadge,
-                                    isSaved = o.optBoolean("isSaved", false)
-                                )
-                            )
+                        // Old failure notices ("⚠️" / "📴 AI not available") are dropped on load instead of
+                        // being shown again or replaced with canned text that would look like an AI answer.
+                        if (!isUser && (rawText.trimStart().startsWith("⚠️") || rawText.trimStart().startsWith("📴"))) {
                             continue
                         }
 
@@ -982,7 +963,6 @@ class IslamicAgentViewModel : ViewModel() {
                 }
             }
             _uiState.update { it.copy(dailyChecklist = restoredTasks) }
-        } catch (_: Exception) {
-        }
+        } catch (e: Exception) { com.example.util.SafeLog.ignored("IslamicAgentViewModel", e) }
     }
 }

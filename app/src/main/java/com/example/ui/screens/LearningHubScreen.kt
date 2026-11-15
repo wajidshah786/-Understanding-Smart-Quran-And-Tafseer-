@@ -1733,7 +1733,7 @@ fun ScholarsBioSection() {
         verticalArrangement = Arrangement.spacedBy(7.dp),
         contentPadding = PaddingValues(top = 6.dp, bottom = 16.dp)
     ) {
-        items(ScholarType.entries, key = { it.name }) { scholar ->
+        items(com.example.data.local.TafsirJsonStore.availableScholars(), key = { it.name }) { scholar ->
             Card(
                 shape = RoundedCornerShape(12.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),

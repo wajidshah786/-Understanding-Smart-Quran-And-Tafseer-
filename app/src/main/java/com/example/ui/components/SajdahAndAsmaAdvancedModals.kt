@@ -262,8 +262,7 @@ fun AdvancedSajdahVersesContent(
             try {
                 mediaPlayerRef.value?.stop()
                 mediaPlayerRef.value?.release()
-            } catch (_: Exception) {
-            }
+            } catch (e: Exception) { com.example.util.SafeLog.ignored("SajdahAndAsmaAdvancedModals", e) }
             mediaPlayerRef.value = null
             ttsInstance?.stop()
             ttsInstance?.shutdown()
@@ -274,8 +273,7 @@ fun AdvancedSajdahVersesContent(
         try {
             mediaPlayerRef.value?.stop()
             mediaPlayerRef.value?.release()
-        } catch (_: Exception) {
-        }
+        } catch (e: Exception) { com.example.util.SafeLog.ignored("SajdahAndAsmaAdvancedModals", e) }
         mediaPlayerRef.value = null
         playingSajdahId = null
         loadingSajdahId = null
@@ -2260,6 +2258,5 @@ private fun shareText(context: Context, text: String) {
             putExtra(Intent.EXTRA_TEXT, text)
         }
         context.startActivity(Intent.createChooser(intent, "Share"))
-    } catch (_: Exception) {
-    }
+    } catch (e: Exception) { com.example.util.SafeLog.ignored("SajdahAndAsmaAdvancedModals", e) }
 }

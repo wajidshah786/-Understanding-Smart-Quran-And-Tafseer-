@@ -31,6 +31,14 @@ object AudioCache {
     private const val TAG = "AudioCache"
     private const val DIR = "audio_cache"
 
+    /** Upper limit for saved recitations; above it the least-recently-played files are deleted. */
+    const val MAX_CACHE_BYTES: Long = 800L * 1024 * 1024
+    private const val TRIM_TARGET_BYTES: Long = 600L * 1024 * 1024
+
+    // Running total so the folder is not walked after every download (null = not measured yet)
+    @Volatile private var knownSizeBytes: Long? = null
+    private val trimLock = Any()
+
     private var root: File? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val inFlight = ConcurrentHashMap.newKeySet<String>()
@@ -58,7 +66,11 @@ object AudioCache {
         return if (safe.isBlank()) null else File(base, safe)
     }
 
-    fun cachedFile(url: String): File? = fileFor(url)?.takeIf { it.isFile && it.length() > 1024 }
+    fun cachedFile(url: String): File? = fileFor(url)?.takeIf { it.isFile && it.length() > 1024 }?.also {
+        // Mark as recently used, so trimming removes audio that was not played for the longest time
+        val now = System.currentTimeMillis()
+        if (now - it.lastModified() > 60_000L) it.setLastModified(now)
+    }
 
     fun isCached(url: String): Boolean = cachedFile(url) != null
 
@@ -100,7 +112,10 @@ object AudioCache {
             if (part.length() <= 1024 || !part.renameTo(target)) {
                 part.delete()
                 null
-            } else target
+            } else {
+                onFileAdded(target.length())
+                target
+            }
         } catch (e: Exception) {
             part.delete()
             Log.w(TAG, "Download failed $url: ${e.message}")
@@ -117,5 +132,35 @@ object AudioCache {
 
     fun clearAll() {
         root?.listFiles()?.forEach { it.deleteRecursively() }
+        knownSizeBytes = 0L
+    }
+
+    private fun onFileAdded(bytes: Long) {
+        val total = synchronized(trimLock) {
+            val t = (knownSizeBytes ?: sizeBytes()) + bytes
+            knownSizeBytes = t
+            t
+        }
+        if (total > MAX_CACHE_BYTES) trimToSize(TRIM_TARGET_BYTES)
+    }
+
+    /** Deletes the least-recently-played files until the cache is at most [targetBytes]. */
+    fun trimToSize(targetBytes: Long) {
+        val base = root ?: return
+        synchronized(trimLock) {
+            val files = base.walkTopDown().filter { it.isFile && !it.name.endsWith(".part") }.toList()
+            var total = files.sumOf { it.length() }
+            if (total <= targetBytes) {
+                knownSizeBytes = total
+                return
+            }
+            for (f in files.sortedBy { it.lastModified() }) {
+                if (total <= targetBytes) break
+                val len = f.length()
+                if (f.delete()) total -= len
+            }
+            knownSizeBytes = total
+            Log.i(TAG, "Audio cache trimmed to ${total / (1024 * 1024)} MB")
+        }
     }
 }

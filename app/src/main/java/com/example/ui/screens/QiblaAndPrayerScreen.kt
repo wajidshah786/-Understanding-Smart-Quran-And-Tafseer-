@@ -479,13 +479,13 @@ fun QiblaAndPrayerScreen(
                 if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
                     lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 5000L, 10f, listener)
                 }
-            } catch (_: Exception) {}
+            } catch (e: Exception) { com.example.util.SafeLog.ignored("QiblaAndPrayerScreen", e) }
         }
 
         onDispose {
             try {
                 lm?.removeUpdates(listener)
-            } catch (_: Exception) {}
+            } catch (e: Exception) { com.example.util.SafeLog.ignored("QiblaAndPrayerScreen", e) }
         }
     }
 

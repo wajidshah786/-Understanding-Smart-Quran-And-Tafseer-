@@ -21,6 +21,7 @@ class QuranApp : Application() {
         QuranWordByWordEngine.init(this)
         com.example.data.local.TafsirJsonStore.init(this)
         com.example.audio.AudioCache.init(this)
+        com.example.data.local.TafsirDiskCache.init(this)
         // Identity sent with every Gemini API call, so the API key can be restricted to this app only
         com.example.data.remote.IslamicAgentService.initAndroidIdentity(this)
 
@@ -29,15 +30,13 @@ class QuranApp : Application() {
             try {
                 File(filesDir, "quran_mushaf_classic_v1.pdf").delete()
                 File(filesDir, "quran_mushaf_classic_v1.pdf.tmp").delete()
-            } catch (_: Exception) {
-            }
+            } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranApp", e) }
             val prioritySurahs = intArrayOf(1, 2, 18, 36, 55, 56, 67, 78, 112, 113, 114)
             for (surahNum in prioritySurahs) {
                 try {
                     QuranOfflineDataLoader.getAyahsForSurah(surahNum)
                     QuranWordByWordEngine.preloadSurahWbw(surahNum)
-                } catch (_: Exception) {
-                }
+                } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranApp", e) }
             }
             // Pre-warm default Surah 1 Ayah 1 Tafseer in memory cache so opening the Tafseer tab is 0ms instant
             try {
@@ -56,16 +55,14 @@ class QuranApp : Application() {
                     translationUrdu = fatihaFirst?.translationUrdu.orEmpty(),
                     translationEn = fatihaFirst?.translation.orEmpty()
                 )
-            } catch (_: Exception) {
-            }
+            } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranApp", e) }
             openBundledMadinahPdf(this@QuranApp, MushafPdfEdition.MOBILE_INDEX_620)
             // Pre-warm only the first Mushaf pages. The other Surahs load on demand when opened —
             // parsing all 114 at every launch cost memory and battery for data most users never open.
             for (p in 1..5) {
                 try {
                     QuranOfflineDataLoader.getAyahsForPage(p)
-                } catch (_: Exception) {
-                }
+                } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranApp", e) }
             }
         }
     }

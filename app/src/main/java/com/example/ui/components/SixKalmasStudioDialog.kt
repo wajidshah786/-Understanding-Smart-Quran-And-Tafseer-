@@ -294,7 +294,7 @@ fun SixKalmasStudioDialog(
         } else null
         speechRecognizer = recognizer
         onDispose {
-            try { recognizer?.destroy() } catch (_: Throwable) {}
+            try { recognizer?.destroy() } catch (e: Throwable) { com.example.util.SafeLog.ignored("SixKalmasStudioDialog", e) }
         }
     }
 
@@ -337,7 +337,7 @@ fun SixKalmasStudioDialog(
 
     fun triggerKalmaMic(kalmaNumber: Int) {
         if (listeningKalmaNumber == kalmaNumber) {
-            try { speechRecognizer?.stopListening() } catch (_: Throwable) {}
+            try { speechRecognizer?.stopListening() } catch (e: Throwable) { com.example.util.SafeLog.ignored("SixKalmasStudioDialog", e) }
             listeningKalmaNumber = null
             return
         }

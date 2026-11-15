@@ -1127,7 +1127,7 @@ fun AyahItemCard(
                             horizontalArrangement = Arrangement.spacedBy(5.dp),
                             modifier = Modifier.weight(1f)
                         ) {
-                            items(ScholarType.entries.toList()) { scholar ->
+                            items(com.example.data.local.TafsirJsonStore.availableScholars()) { scholar ->
                                 val isSel = scholar == inlineScholar
                                 Surface(
                                     onClick = { inlineScholar = scholar },
@@ -2620,7 +2620,7 @@ fun TafsirBottomSheet(
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        ScholarType.entries.forEach { scholar ->
+                        com.example.data.local.TafsirJsonStore.availableScholars().forEach { scholar ->
                             val isSel = scholar == selectedScholar
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
