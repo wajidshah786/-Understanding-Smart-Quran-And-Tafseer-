@@ -1536,6 +1536,64 @@ fun WordByWordAudioStudioDialog(
         tajweedPerWord = rules?.takeIf { it.size == wordItems.size }
     }
     var tajweedInfo by remember { mutableStateOf<com.example.util.TajweedRules.Rule?>(null) }
+
+    // Feature #14: where else this exact word appears
+    var occurrenceWord by remember { mutableStateOf<String?>(null) }
+    val occurrences by androidx.compose.runtime.produceState<List<com.example.util.WordOccurrences.Place>?>(null, occurrenceWord) {
+        value = null
+        val w = occurrenceWord ?: return@produceState
+        value = withContext(Dispatchers.Default) { com.example.util.WordOccurrences.find(w) }
+    }
+    occurrenceWord?.let { word ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { occurrenceWord = null },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { occurrenceWord = null }) { Text("بند کریں") }
+            },
+            title = {
+                Text(
+                    "«$word» قرآن میں" + (occurrences?.let { " • ${it.size} مقامات" } ?: ""),
+                    fontWeight = FontWeight.Bold, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()
+                )
+            },
+            text = {
+                val list = occurrences
+                if (list == null) {
+                    Text("تلاش ہو رہی ہے…", textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                } else {
+                    androidx.compose.foundation.lazy.LazyColumn(
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 380.dp).testTag("word_occurrences_list")
+                    ) {
+                        items(list.size) { i ->
+                            val pl = list[i]
+                            val name = SurahDataset.allSurahs.firstOrNull { it.number == pl.surah }?.nameArabic ?: ""
+                            Surface(
+                                onClick = {
+                                    // Open that ayah in this page
+                                    occurrenceWord = null
+                                    QuranSingleWordAudioPlayer.stop()
+                                    currentSurahNumber = pl.surah
+                                    currentAyahNumber = pl.ayah
+                                },
+                                color = Color.Transparent,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text("${pl.surah}:${pl.ayah}", color = WbwEmeraldMid, fontWeight = FontWeight.Bold)
+                                    Spacer(modifier = Modifier.weight(1f))
+                                    Text("$name • ${pl.meaning}", textAlign = TextAlign.Right, maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(3f))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        )
+    }
     tajweedInfo?.let { rule ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { tajweedInfo = null },
@@ -3954,6 +4012,7 @@ fun WordByWordAudioStudioDialog(
                                                 modifier = Modifier.weight(1f),
                                                 tajweedRules = tajweedPerWord?.getOrNull(idx).orEmpty(),
                                                 onTajweedRuleClick = { tajweedInfo = it },
+                                                onFindElsewhere = { occurrenceWord = item.arabic },
                                                 onClick = { playSingleWordImmediately(idx) }
                                             )
                                         }
@@ -5323,6 +5382,7 @@ private fun InteractiveWordAudioCard(
     modifier: Modifier = Modifier,
     tajweedRules: List<com.example.util.TajweedRules.Rule> = emptyList(),
     onTajweedRuleClick: (com.example.util.TajweedRules.Rule) -> Unit = {},
+    onFindElsewhere: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
     val bgColor by animateColorAsState(
@@ -5455,6 +5515,25 @@ private fun InteractiveWordAudioCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+            }
+
+            // Feature #14: where else in the Quran
+            if (onFindElsewhere != null) {
+                Surface(
+                    onClick = onFindElsewhere,
+                    shape = RoundedCornerShape(6.dp),
+                    color = WbwEmeraldMid.copy(alpha = 0.08f),
+                    modifier = Modifier.testTag("find_elsewhere_$wordNumber")
+                ) {
+                    Text(
+                        text = "🔍 قرآن میں اور کہاں",
+                        style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
+                        color = WbwEmeraldMid,
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                    )
+                }
             }
 
             // Feature #11: tajweed rules in this word — tap a chip for the Urdu explanation

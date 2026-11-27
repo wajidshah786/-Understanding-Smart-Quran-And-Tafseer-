@@ -58,6 +58,9 @@ object QuranWordByWordEngine {
         return null
     }
 
+    /** All word lists of a surah (ayah number → words), from the bundled data. */
+    fun surahWords(surahNumber: Int): Map<Int, List<WordItem>> = loadSurahWbw(surahNumber).orEmpty()
+
     private fun loadSurahWbw(surahNumber: Int): Map<Int, List<WordItem>>? {
         val cached = surahWbwCache[surahNumber]
         if (cached != null) return cached

@@ -35,10 +35,10 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 |---|---|---|
 | 9 | Hifz / Repeat mode (ayat ka hissa N dafa) | ⚠️ |
 | 10 | Lafz chhupao (Hide & Test) | ⚠️ |
-| 11 | Tajweed rang lafz cards par + qaida ki wazahat | ⏳ |
+| 11 | Tajweed qaide lafz cards par + Urdu wazahat (Quran.com data) | ⚠️ |
 | 12 | A–B loop (ayat ka hissa baar baar) | ⚠️ |
-| 13 | Lafz ka maddah (root) aur grammar | ⏳ |
-| 14 | "Yeh lafz Quran mein aur kahan?" | ⏳ |
+| 13 | Lafz ka maddah (root) aur grammar — data (Quranic Corpus, GPL) par aap ka faisla baqi | ⏳ |
+| 14 | "Yeh lafz Quran mein aur kahan?" (bilkul yahi lafz) | ⚠️ |
 | 15 | Mushkil alfaaz ki list (flashcards + dohrai) | ⚠️ |
 
 ## Batch 4 — Audio
