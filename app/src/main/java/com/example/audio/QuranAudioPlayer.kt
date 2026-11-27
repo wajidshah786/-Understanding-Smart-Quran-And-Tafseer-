@@ -182,6 +182,33 @@ val AVAILABLE_RECITERS = listOf(
         everyAyahFolder = "Yasser_Ad-Dussary_128kbps"
     ),
     ReciterInfo(
+        id = "ar.hanirifai",
+        nameEnglish = "Hani ar-Rifai",
+        nameArabic = "Hani ar-Rifai",
+        nameUrdu = "قاری ہانی الرفاعی",
+        styleBadge = "Murattal",
+        bitrate = 128,
+        everyAyahFolder = "Hani_Rifai_192kbps"
+    ),
+    ReciterInfo(
+        id = "ar.minshawimujawwad",
+        nameEnglish = "Mohamed Siddiq al-Minshawi (Mujawwad)",
+        nameArabic = "Mohamed Siddiq al-Minshawi (Mujawwad)",
+        nameUrdu = "قاری منشاوی (مجود)",
+        styleBadge = "Mujawwad",
+        bitrate = 128,
+        everyAyahFolder = "Minshawy_Mujawwad_192kbps"
+    ),
+    ReciterInfo(
+        id = "ar.tablawi",
+        nameEnglish = "Mohamed al-Tablawi",
+        nameArabic = "Mohamed al-Tablawi",
+        nameUrdu = "قاری محمد الطبلاوی",
+        styleBadge = "Murattal",
+        bitrate = 128,
+        everyAyahFolder = "Mohammad_al_Tablaway_128kbps"
+    ),
+    ReciterInfo(
         id = "ur.khan",
         nameEnglish = "Shamshad Ali Khan - Urdu Translation Audio",
         nameArabic = "الترجمة الأردية الصوتية",
@@ -747,6 +774,9 @@ class QuranAudioPlayer(context: Context) {
                 "ar.husarymuallim",
                 "ar.ghamadi",
                 "ar.yasserdussary",
+                "ar.hanirifai",
+                "ar.minshawimujawwad",
+                "ar.tablawi",
                 "ur.khan",
                 "ur.farhathashmi"
             )

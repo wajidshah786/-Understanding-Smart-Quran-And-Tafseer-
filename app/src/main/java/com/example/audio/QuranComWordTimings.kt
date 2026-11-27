@@ -44,6 +44,9 @@ object QuranComWordTimings {
         "Minshawy_Murattal_128kbps" -> 9
         "Saood_ash-Shuraym_128kbps" -> 10
         "Husary_Muallim_128kbps" -> 12
+        "Hani_Rifai_192kbps" -> 5
+        "Minshawy_Mujawwad_192kbps" -> 8
+        "Mohammad_al_Tablaway_128kbps" -> 11
         else -> null
     }
 

@@ -464,6 +464,48 @@ val WBW_MUFTI_AND_QARI_VOICES = listOf(
         recitationTypeBadgeUrdu = "پوری آیت/سورۃ"
     ),
     WbwMuftiQariProfile(
+        id = "hani_rifai",
+        nameUrdu = "قاری ہانی الرفاعی",
+        shortBadgeUrdu = "ہانی الرفاعی",
+        roleDescriptionUrdu = "پوری آیت و سورۃ کی تلاوت — لفظ بہ لفظ ہم آہنگ",
+        everyAyahFolder = "Hani_Rifai_192kbps",
+        defaultWordSpeed = 0.92f,
+        wordAudioPitch = 0.96f,
+        arabicTtsPitch = 0.95f,
+        urduTtsPitch = 0.73f,
+        urduTtsRate = 0.95f,
+        isWordByWordReciter = false,
+        recitationTypeBadgeUrdu = "پوری آیت/سورۃ"
+    ),
+    WbwMuftiQariProfile(
+        id = "minshawi_mujawwad",
+        nameUrdu = "قاری منشاوی (مجود)",
+        shortBadgeUrdu = "منشاوی (مجود)",
+        roleDescriptionUrdu = "پوری آیت و سورۃ کی تلاوت — لفظ بہ لفظ ہم آہنگ",
+        everyAyahFolder = "Minshawy_Mujawwad_192kbps",
+        defaultWordSpeed = 0.92f,
+        wordAudioPitch = 0.96f,
+        arabicTtsPitch = 0.95f,
+        urduTtsPitch = 0.73f,
+        urduTtsRate = 0.95f,
+        isWordByWordReciter = false,
+        recitationTypeBadgeUrdu = "پوری آیت/سورۃ"
+    ),
+    WbwMuftiQariProfile(
+        id = "tablawi",
+        nameUrdu = "قاری محمد الطبلاوی",
+        shortBadgeUrdu = "محمد الطبلاوی",
+        roleDescriptionUrdu = "پوری آیت و سورۃ کی تلاوت — لفظ بہ لفظ ہم آہنگ",
+        everyAyahFolder = "Mohammad_al_Tablaway_128kbps",
+        defaultWordSpeed = 0.92f,
+        wordAudioPitch = 0.96f,
+        arabicTtsPitch = 0.95f,
+        urduTtsPitch = 0.73f,
+        urduTtsRate = 0.95f,
+        isWordByWordReciter = false,
+        recitationTypeBadgeUrdu = "پوری آیت/سورۃ"
+    ),
+    WbwMuftiQariProfile(
         id = "shamshad_ali_khan_urdu",
         nameUrdu = "شمشاد علی خان (اردو ترجمہ آڈیو)",
         shortBadgeUrdu = "مولانا شمشاد (اردو)",
@@ -543,6 +585,9 @@ fun resolveWbwProfileFromAppReciterId(appReciterId: String?, fallbackProfileId: 
         "ar.aymanswoaid" -> "ayman_suwayd"
         "ar.ghamadi" -> "saad_ghamdi"
         "ar.yasserdussary" -> "yasser_dosari"
+        "ar.hanirifai" -> "hani_rifai"
+        "ar.minshawimujawwad" -> "minshawi_mujawwad"
+        "ar.tablawi" -> "tablawi"
         "ur.khan" -> "shamshad_ali_khan_urdu"
         "ur.farhathashmi" -> "farhat_hashmi_urdu"
         else -> "husary_muallim"
@@ -570,6 +615,9 @@ fun mapWbwProfileToAppReciterId(profileId: String): String? = when (profileId) {
     "yasser_dosari" -> "ar.yasserdussary"
     "shamshad_ali_khan_urdu", "mufti_kanzul_iman" -> "ur.khan"
     "farhat_hashmi_urdu" -> "ur.farhathashmi"
+    "hani_rifai" -> "ar.hanirifai"
+    "minshawi_mujawwad" -> "ar.minshawimujawwad"
+    "tablawi" -> "ar.tablawi"
     else -> null
 }
 
