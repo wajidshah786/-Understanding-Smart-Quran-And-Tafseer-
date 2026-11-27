@@ -1,6 +1,6 @@
 # Privacy Policy — Quran & Tafsir
 
-**Last updated:** 23 November 2026
+**Last updated:** 27 November 2026
 **App:** Quran & Tafsir (Android, package `com.qurantafseer.app`)
 **Contact:** ws451401@gmail.com
 
@@ -48,7 +48,14 @@ these services can see your device's IP address.
 This data is not sent to us. If Android backup is turned on in your phone, Android may include it in
 your own Google device backup.
 
-### 6. Reports about AI answers
+### 6. Notifications and reminders (optional)
+If you allow notifications, the app shows prayer-time alerts, a daily ayah and (if you turn them on)
+morning/evening azkar reminders. These are scheduled **on your device** from the prayer times it
+calculates; nothing is sent to us or to any server for this. "Alarms & reminders" permission is only
+used so prayer alerts arrive at the exact minute. You can turn each reminder off in the app or in
+Android settings.
+
+### 7. Reports about AI answers
 Every AI answer has a **Report** (flag) button. It opens your email app with the answer text so you
 can send it to us. We only receive what you choose to send, and use it to fix wrong or inappropriate
 answers.
@@ -79,7 +86,7 @@ Questions about this policy: **ws451401@gmail.com**
 
 # پرائیویسی پالیسی — قرآن و تفسیر
 
-**تاریخ:** 23 نومبر 2026 · **رابطہ:** ws451401@gmail.com
+**تاریخ:** 27 نومبر 2026 · **رابطہ:** ws451401@gmail.com
 
 - ایپ کے لیے کوئی اکاؤنٹ یا لاگ اِن ضروری نہیں۔ ایپ میں **اشتہار، اینالیٹکس یا ٹریکنگ نہیں**، اور ذاتی ڈیٹا فروخت یا شیئر نہیں کیا جاتا۔
 - **AI سوالات:** جو سوال آپ لکھتے یا بولتے ہیں وہ جواب کے لیے Google Gemini API (گوگل) کو بھیجا جاتا ہے۔ گوگل اسے اپنی شرائط کے مطابق پروسیس کرتا ہے اور اپنی سروس بہتر بنانے کے لیے استعمال کر سکتا ہے۔ **سوال میں ذاتی یا حساس معلومات نہ لکھیں۔**
@@ -88,5 +95,6 @@ Questions about this policy: **ws451401@gmail.com**
 - **قرآن، تفسیر اور تلاوت:** جو حصہ فون میں نہ ہو وہ عوامی قرآنی سروسز سے ڈاؤنلوڈ ہوتا ہے؛ اس میں ذاتی معلومات نہیں جاتیں۔
 - **فون میں محفوظ:** بک مارکس، نوٹس، پڑھنے کی پیش رفت، AI چیٹ، ڈاؤنلوڈ شدہ تلاوت (تقریباً 800MB تک) اور کھولی گئی تفسیر — یہ ہمیں نہیں بھیجے جاتے۔
 - **AI جوابات:** خودکار طور پر بنتے ہیں، غلطی ممکن ہے، **یہ فتویٰ نہیں**۔ ہر جواب پر رپورٹ (🚩) بٹن موجود ہے۔
+- **اطلاعات (اجازت دینے پر):** نماز کے اوقات، آج کی آیت اور اذکار کی یاد دہانیاں فون میں ہی طے ہوتی ہیں؛ اس کے لیے کوئی معلومات کہیں نہیں بھیجی جاتی۔
 - **ڈیٹا حذف کرنا:** Android سیٹنگز → Apps → Quran & Tafsir → Storage → Clear data، یا ایپ ان انسٹال کریں۔
 - **رابطہ:** ws451401@gmail.com

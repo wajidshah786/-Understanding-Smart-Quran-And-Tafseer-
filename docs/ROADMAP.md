@@ -1,0 +1,73 @@
+# Feature Roadmap — Quran & Tafsir
+
+Har feature ek ek kar ke banta hai: code → build → tests → phone par test → git commit.
+Haalat: ⏳ baqi · 🔨 chal raha · ✅ mukammal (phone par test) · ⚠️ mukammal magar phone test baqi
+
+Play Store par features **batch** mein jayenge (har batch = naya versionCode), taake review bar bar na ho.
+
+## Batch 1 — Yaad-dahaniyan (notifications)  →  version 1.1 (versionCode 2)
+| # | Feature | Haalat |
+|---|---|---|
+| 1 | Namaz ke auqaat ki notification + Azan ki awaaz (har namaz on/off) | ⏳ |
+| 2 | Rozana ek ayat: Home card + subah ki notification | ⏳ |
+| 3 | Subah-o-sham ke azkar ki yaad-dahani | ⏳ |
+
+## Batch 2 — Quran parhna
+| # | Feature | Haalat |
+|---|---|---|
+| 4 | Ayat ko tasveer (image card) bana kar share karna | ⏳ |
+| 5 | Night reading mode (sepia / kala background) | ⏳ |
+| 6 | Mushaf safhe par bookmark + aakhri jagah se resume | ⏳ |
+| 7 | Juz / Hizb / Ruku ke nishan | ⏳ |
+| 8 | Behtar search: Urdu tarjume aur Roman Urdu se | ⏳ |
+
+## Batch 3 — Word-by-Word (advance)
+| # | Feature | Haalat |
+|---|---|---|
+| 9 | Hifz / Repeat mode (ayat ka hissa N dafa) | ⏳ |
+| 10 | Lafz chhupao (Hide & Test) | ⏳ |
+| 11 | Tajweed rang lafz cards par + qaida ki wazahat | ⏳ |
+| 12 | A–B loop (ayat ka hissa baar baar) | ⏳ |
+| 13 | Lafz ka maddah (root) aur grammar | ⏳ |
+| 14 | "Yeh lafz Quran mein aur kahan?" | ⏳ |
+| 15 | Mushkil alfaaz ki list (flashcards + dohrai) | ⏳ |
+
+## Batch 4 — Audio
+| # | Feature | Haalat |
+|---|---|---|
+| 16 | Mazeed "⏱ ہم آہنگ" qurra (Hani ar-Rifai, Tablawi) | ⏳ |
+| 17 | Poori surah ki tilawat offline download (progress ke saath) | ⏳ |
+| 18 | Background play (screen band ho tab bhi, notification controls) | ⏳ |
+
+## Batch 5 — Ibadat
+| # | Feature | Haalat |
+|---|---|---|
+| 19 | Qaza namaz ka hisaab | ⏳ |
+| 20 | Roza / Sehri-Iftar auqaat + Ramadan mode | ⏳ |
+| 21 | Islami (Hijri) calendar + aham din | ⏳ |
+| 22 | Tasbeeh ki history aur graph | ⏳ |
+
+## Batch 6 — Seekhna aur AI
+| # | Feature | Haalat |
+|---|---|---|
+| 23 | Quiz levels aur badges | ⏳ |
+| 24 | Reader mein "AI se poochein" (ayat par) | ⏳ |
+| 25 | AI jawab awaaz mein + chat search | ⏳ |
+| 26 | Noorani Qaida (bachon ke liye) | ⏳ |
+
+## Batch 7 — User experience
+| # | Feature | Haalat |
+|---|---|---|
+| 27 | Onboarding (pehli dafa: tarjuma, qari, font) | ⏳ |
+| 28 | Home screen widget (agli namaz + aaj ki ayat) | ⏳ |
+| 29 | Backup / Restore (bookmarks, notes, progress) | ⏳ |
+| 30 | Bari likhawat ka mode | ⏳ |
+| 31 | English interface | ⏳ |
+
+## Andar ki behtari
+| # | Kaam | Haalat |
+|---|---|---|
+| 32 | Crash reporting (privacy policy update ke saath) | ⏳ |
+| 33 | Mushaf PDF download par shift (APK −15 MB) | ⏳ |
+
+> Har nayi permission (notifications, alarms) ke saath `docs/PRIVACY_POLICY.md` aur Play Console ka Data safety form update hoga.

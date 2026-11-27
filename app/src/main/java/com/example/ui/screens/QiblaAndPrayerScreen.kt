@@ -400,6 +400,11 @@ fun QiblaAndPrayerScreen(
         }
     }
 
+    // Asked when a prayer bell is switched on and notifications are not allowed yet (Android 13+)
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { /* the reminder card re-reads the permission state on resume */ }
+
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) { result ->
@@ -2042,6 +2047,11 @@ fun QiblaAndPrayerScreen(
                             }
                         }
 
+                        // Reminders: notification permission, exact time, daily ayah, azkar, test
+                        com.example.ui.components.ReminderSettingsCard(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+
                         // Sculpted Compact Prayer Cards List (Zero Extra Vertical Space)
                         Column(
                             modifier = Modifier
@@ -2250,7 +2260,14 @@ fun QiblaAndPrayerScreen(
                                                 onClick = {
                                                     val nextState = !isAlarmOn
                                                     enabledAlarms[item.id] = nextState
+                                                    // Saving re-schedules the alarms (listener in QuranApp)
                                                     prefs.edit().putBoolean("alarm_${item.id}", nextState).apply()
+                                                    if (nextState &&
+                                                        android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
+                                                        !com.example.notifications.PrayerAlarmReceiver.canPostNotifications(context)
+                                                    ) {
+                                                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                                    }
                                                 },
                                                 shape = CircleShape,
                                                 color = if (isAlarmOn) {
@@ -3010,7 +3027,7 @@ fun QiblaAndPrayerScreen(
     }
 }
 
-private fun calculateDistanceBetweenKm(lat1: Double, lng1: Double, lat2: Double, lng2: Double): Double {
+internal fun calculateDistanceBetweenKm(lat1: Double, lng1: Double, lat2: Double, lng2: Double): Double {
     val earthRadiusKm = 6371.0
     val dLat = Math.toRadians(lat2 - lat1)
     val dLng = Math.toRadians(lng2 - lng1)
@@ -3199,7 +3216,7 @@ private fun calculateDistanceToMakkahKm(latitude: Double, longitude: Double): Do
  * Ensures that even if an emulator/device clock is set to a different timezone, the GPS coordinate's
  * true local timezone (e.g., UTC+5 for Pakistan, UTC+3 for Saudi Arabia) is used for prayer times.
  */
-private fun resolveLocationTimeZoneOffsetHours(
+internal fun resolveLocationTimeZoneOffsetHours(
     latitude: Double,
     longitude: Double,
     nearestCity: CityLocation?,
@@ -3228,7 +3245,7 @@ private fun resolveLocationTimeZoneOffsetHours(
  * Returns a Calendar configured to the target location's exact UTC offset so that day-of-year,
  * current local hour, active prayer, and next prayer countdown always match the selected/tracked location.
  */
-private fun getLocationCalendar(
+internal fun getLocationCalendar(
     timeZoneOffsetHours: Double,
     currentMillis: Long = System.currentTimeMillis()
 ): Calendar {

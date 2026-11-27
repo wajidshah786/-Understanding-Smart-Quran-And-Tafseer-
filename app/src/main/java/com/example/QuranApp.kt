@@ -14,6 +14,16 @@ import java.io.File
 class QuranApp : Application() {
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    // Kept as a field: SharedPreferences holds listeners weakly. Any change on the prayer screen
+    // (city, GPS fix, method, Hanafi/Shafi'i, a bell toggle) re-schedules the reminders.
+    private val prayerPrefsListener =
+        android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+            appScope.launch {
+                com.example.notifications.PrayerAlarmScheduler.scheduleAll(this@QuranApp)
+                com.example.notifications.DailyReminderScheduler.scheduleAll(this@QuranApp)
+            }
+        }
+
     override fun onCreate() {
         super.onCreate()
         // Pre-initialize offline Quran dataset for instant access across the entire app
@@ -25,6 +35,15 @@ class QuranApp : Application() {
         com.example.util.NetworkMonitor.init(this)
         // Identity sent with every Gemini API call, so the API key can be restricted to this app only
         com.example.data.remote.IslamicAgentService.initAndroidIdentity(this)
+
+        // Reminders: channels, alarms, and automatic re-scheduling when prayer settings change
+        com.example.notifications.AppNotificationChannels.createAll(this)
+        appScope.launch {
+            com.example.notifications.PrayerAlarmScheduler.scheduleAll(this@QuranApp)
+            com.example.notifications.DailyReminderScheduler.scheduleAll(this@QuranApp)
+        }
+        getSharedPreferences(com.example.notifications.PrayerAlarmScheduler.PREFS, MODE_PRIVATE)
+            .registerOnSharedPreferenceChangeListener(prayerPrefsListener)
 
         // Pre-warm frequently read Surahs and the 620-page Mushaf PDF in background for 0ms startup & navigation
         appScope.launch {

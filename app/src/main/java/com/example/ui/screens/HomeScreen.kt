@@ -1197,6 +1197,14 @@ fun HomeScreen(
                     }
                 }
 
+                // Feature #2: today's ayah (same as the morning notification)
+                item(key = "home_daily_ayah_card", contentType = "daily_ayah") {
+                    com.example.ui.components.DailyAyahHomeCard(
+                        onOpenAyah = { surah, ayah -> onNavigateToSurah(surah, ayah) },
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+                    )
+                }
+
                 // 4. Word By Word Quran & 7-Tafsir Hub Feature Cards (Compact & Balanced Height)
                 item(key = "home_ai_tafsir_hub", contentType = "feature_hub") {
                     Row(
