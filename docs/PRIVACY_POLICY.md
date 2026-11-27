@@ -64,6 +64,9 @@ answers.
 Answers from the AI assistant are produced automatically and **may contain mistakes. They are not a
 fatwa.** For religious rulings about your own situation, please consult a qualified scholar.
 
+## Data sources and credits
+Word grammar and roots (when shown) come from the Quranic Arabic Corpus (http://corpus.quran.com, GNU GPL).
+
 ## Children
 The app is not directed at children under 13 and does not knowingly collect personal information
 from children.

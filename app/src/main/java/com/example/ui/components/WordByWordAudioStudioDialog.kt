@@ -1537,6 +1537,37 @@ fun WordByWordAudioStudioDialog(
     }
     var tajweedInfo by remember { mutableStateOf<com.example.util.TajweedRules.Rule?>(null) }
 
+    // Feature #13: root + grammar (Quranic Arabic Corpus, only if its official file is bundled and
+    // the word count matches, so grammar is never shown for the wrong word)
+    val morphReady by androidx.compose.runtime.produceState(false) {
+        value = withContext(Dispatchers.IO) { com.example.util.QuranMorphology.isAvailable(context) }
+    }
+    val morphPerWord = remember(morphReady, currentSurahNumber, currentAyahNumber, wordItems.size) {
+        if (!morphReady || com.example.util.QuranMorphology.wordCount(currentSurahNumber, currentAyahNumber) != wordItems.size) null
+        else wordItems.indices.map { com.example.util.QuranMorphology.forWord(currentSurahNumber, currentAyahNumber, it + 1) }
+    }
+    var morphInfo by remember { mutableStateOf<Pair<String, com.example.util.QuranMorphology.WordMorph>?>(null) }
+    morphInfo?.let { (word, m) ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { morphInfo = null },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { morphInfo = null }) { Text("ٹھیک ہے") } },
+            title = { Text("«$word» • صرف و نحو", fontWeight = FontWeight.Bold, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()) },
+            text = {
+                Column(horizontalAlignment = Alignment.End, modifier = Modifier.fillMaxWidth().testTag("morph_dialog")) {
+                    m.rootArabic?.let {
+                        Text("مادہ (Root): $it", fontWeight = FontWeight.Bold, color = WbwEmeraldMid)
+                        Text("قرآن میں اس مادے کے الفاظ: ${com.example.util.QuranMorphology.rootOccurrences(it)}", fontSize = 13.sp)
+                    }
+                    m.lemmaArabic?.let { Text("اصل لفظ (Lemma): $it", fontSize = 14.sp) }
+                    Text("قسم: ${m.posUrdu}", fontSize = 14.sp)
+                    if (m.detailsUrdu.isNotEmpty()) Text(m.detailsUrdu.joinToString(" • "), fontSize = 13.sp, textAlign = TextAlign.Right)
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(com.example.util.QuranMorphology.ATTRIBUTION, fontSize = 11.sp, color = Color(0xFF6B7280), textAlign = TextAlign.Right)
+                }
+            }
+        )
+    }
+
     // Feature #14: where else this exact word appears
     var occurrenceWord by remember { mutableStateOf<String?>(null) }
     val occurrences by androidx.compose.runtime.produceState<List<com.example.util.WordOccurrences.Place>?>(null, occurrenceWord) {
@@ -4013,6 +4044,8 @@ fun WordByWordAudioStudioDialog(
                                                 tajweedRules = tajweedPerWord?.getOrNull(idx).orEmpty(),
                                                 onTajweedRuleClick = { tajweedInfo = it },
                                                 onFindElsewhere = { occurrenceWord = item.arabic },
+                                                morph = morphPerWord?.getOrNull(idx),
+                                                onMorphClick = { m -> morphInfo = item.arabic to m },
                                                 onClick = { playSingleWordImmediately(idx) }
                                             )
                                         }
@@ -5383,6 +5416,8 @@ private fun InteractiveWordAudioCard(
     tajweedRules: List<com.example.util.TajweedRules.Rule> = emptyList(),
     onTajweedRuleClick: (com.example.util.TajweedRules.Rule) -> Unit = {},
     onFindElsewhere: (() -> Unit)? = null,
+    morph: com.example.util.QuranMorphology.WordMorph? = null,
+    onMorphClick: (com.example.util.QuranMorphology.WordMorph) -> Unit = {},
     onClick: () -> Unit
 ) {
     val bgColor by animateColorAsState(
@@ -5515,6 +5550,26 @@ private fun InteractiveWordAudioCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+            }
+
+            // Feature #13: root + part of speech
+            if (morph != null) {
+                Surface(
+                    onClick = { onMorphClick(morph) },
+                    shape = RoundedCornerShape(6.dp),
+                    color = Color(0xFFEEF2FF),
+                    border = BorderStroke(0.6.dp, Color(0xFF6366F1)),
+                    modifier = Modifier.testTag("morph_chip_$wordNumber")
+                ) {
+                    Text(
+                        text = listOfNotNull(morph.rootArabic?.let { "مادہ: $it" }, morph.posUrdu).joinToString(" • "),
+                        style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
+                        color = Color(0xFF3730A3),
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                    )
+                }
             }
 
             // Feature #14: where else in the Quran
