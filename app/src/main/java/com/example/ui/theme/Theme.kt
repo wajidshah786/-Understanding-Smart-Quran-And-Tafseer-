@@ -9,6 +9,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import java.util.Calendar
@@ -592,8 +593,17 @@ fun QuranAppTheme(
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
+    // Re-checked every minute, so the theme switches at 19:00 / 06:00 even if the app stays open
+    val currentHour by androidx.compose.runtime.produceState(
+        initialValue = Calendar.getInstance().get(Calendar.HOUR_OF_DAY),
+        autoNightMode
+    ) {
+        while (autoNightMode) {
+            kotlinx.coroutines.delay(60_000)
+            value = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        }
+    }
     val isAutoDark = if (autoNightMode) {
-        val currentHour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
         darkTheme || currentHour >= 19 || currentHour < 6
     } else {
         false

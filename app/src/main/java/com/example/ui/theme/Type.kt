@@ -821,6 +821,25 @@ val GLOBAL_MUSHAF_PAPER_STYLES = listOf(
         textHex = 0xFFFEF3C7,
         secondaryTextHex = 0xFFA7F3D0,
         isDark = true
+    ),
+    // Feature #5: warm sepia for long reading, and true black for night / AMOLED screens
+    MushafPaperStyle(
+        id = "sepia_warm",
+        labelUrdu = "سیپیا (آنکھوں کو آرام)",
+        bgHex = 0xFFF4ECD8,
+        borderHex = 0xFFB08D57,
+        textHex = 0xFF3E2C1C,
+        secondaryTextHex = 0xFF6B5440,
+        isDark = false
+    ),
+    MushafPaperStyle(
+        id = "midnight_black",
+        labelUrdu = "رات کا سیاہ (OLED)",
+        bgHex = 0xFF000000,
+        borderHex = 0xFF8A7330,
+        textHex = 0xFFE8DDB5,
+        secondaryTextHex = 0xFFA1A1AA,
+        isDark = true
     )
 )
 

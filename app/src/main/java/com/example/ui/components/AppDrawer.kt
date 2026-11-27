@@ -4360,6 +4360,22 @@ private val STUDIO_PAPER_THEMES = listOf(
         borderColor = Color(0xFFFFE082),
         textColor = Color(0xFFFFFBEB),
         isDark = true
+    ),
+    StudioPaperTheme(
+        id = "sepia_warm",
+        titleUrdu = "سیپیا",
+        bgColor = Color(0xFFF4ECD8),
+        borderColor = Color(0xFFB08D57),
+        textColor = Color(0xFF3E2C1C),
+        isDark = false
+    ),
+    StudioPaperTheme(
+        id = "midnight_black",
+        titleUrdu = "رات کا سیاہ",
+        bgColor = Color(0xFF000000),
+        borderColor = Color(0xFF8A7330),
+        textColor = Color(0xFFE8DDB5),
+        isDark = true
     )
 )
 
