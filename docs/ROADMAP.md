@@ -8,9 +8,18 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 ## Batch 1 — Yaad-dahaniyan (notifications)  →  version 1.1 (versionCode 2)
 | # | Feature | Haalat |
 |---|---|---|
-| 1 | Namaz ke auqaat ki notification + Azan ki awaaz (har namaz on/off) | ⏳ |
-| 2 | Rozana ek ayat: Home card + subah ki notification | ⏳ |
-| 3 | Subah-o-sham ke azkar ki yaad-dahani | ⏳ |
+| 1 | Namaz ke auqaat ki notification (har namaz on/off) — Azan ki awaaz baqi (mp3 file chahiye) | ✅ |
+| 2 | Rozana ek ayat: Home card + subah ki notification | ✅ |
+| 3 | Subah-o-sham ke azkar ki yaad-dahani | ✅ |
+
+## Is ke ilawa mukammal (roadmap se bahar)
+| Kaam | Haalat |
+|---|---|
+| Word-by-Word: Urdu awaaz (404) theek, Ghamdi ID theek, Farhat Hashmi naya qari | ✅ |
+| Word-by-Word: 10 qurra par asal lafz-ba-lafz timing ("⏱ ہم آہنگ") | ✅ |
+| Word-by-Word: qari picker bara aur aasan | ⚠️ ungli se test baqi |
+| Home: naya hero card (salam, Hijri tareekh, agli namaz countdown) | ✅ |
+| Alarm dohre lagne ki ghalti | ✅ |
 
 ## Batch 2 — Quran parhna
 | # | Feature | Haalat |
