@@ -546,115 +546,14 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(7.dp),
             contentPadding = PaddingValues(top = 7.dp, bottom = 92.dp)
         ) {
-            // 1. Royal Atmospheric Bismillah & Hijri/Gregorian Date Bar + Mushaf Page 1
+            // 1. Hero: greeting, Hijri + Gregorian date, next prayer with live countdown
             item(key = "home_greeting_bar", contentType = "greeting_bar") {
-                Surface(
-                    onClick = { onNavigateToMushafPage(1) },
-                    shape = RoundedCornerShape(14.dp),
-                    color = Color.Transparent,
-                    border = BorderStroke(1.2.dp, HomeGold.copy(alpha = 0.88f)),
-                    shadowElevation = 3.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(
-                                Brush.horizontalGradient(
-                                    listOf(
-                                        Color(0xFF042F1D),
-                                        Color(0xFF065F46),
-                                        Color(0xFF042F1D)
-                                    )
-                                )
-                            )
-                            .padding(horizontal = 10.dp, vertical = 7.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(5.dp)
-                            ) {
-                                Text(
-                                    text = "۞",
-                                    fontSize = 12.sp,
-                                    color = HomeGoldBright
-                                )
-                                Text(
-                                    text = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontFamily = activeMushafPreset.fontFamily,
-                                        fontSize = 16.5.sp,
-                                        lineHeight = 20.sp,
-                                        fontWeight = if (liveSettings.arabicBoldMode) FontWeight.Bold else FontWeight.Normal,
-                                        platformStyle = PlatformTextStyle(includeFontPadding = false)
-                                    ),
-                                    color = HomeGoldBright,
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            Text(
-                                text = "$hijriDate • $gregorianDate • ${activeMushafPreset.badgeUrdu}",
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 9.5.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    platformStyle = PlatformTextStyle(includeFontPadding = false)
-                                ),
-                                color = Color(0xFFA7F3D0),
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.width(6.dp))
-
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(5.dp)
-                        ) {
-                            // 1-Tap Mushaf Page 1 Pill
-                            Surface(
-                                onClick = { onNavigateToMushafPage(1) },
-                                shape = RoundedCornerShape(9.dp),
-                                color = Color(0xFFFFE082),
-                                border = BorderStroke(0.9.dp, Color(0xFFD4AF37))
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.AutoStories,
-                                        contentDescription = "Open Mushaf Page 1",
-                                        tint = Color(0xFF042F1D),
-                                        modifier = Modifier.size(12.dp)
-                                    )
-                                    Text(
-                                        text = "مصحف صفحہ ١",
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontFamily = JameelNooriNastaleeqFontFamily,
-                                            fontSize = 12.5.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            platformStyle = PlatformTextStyle(includeFontPadding = false)
-                                        ),
-                                        color = Color(0xFF042F1D),
-                                        maxLines = 1,
-                                        softWrap = false
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
+                com.example.ui.components.HomeHeroCard(
+                    hijriDate = hijriDate,
+                    gregorianDate = gregorianDate,
+                    onOpenPrayerTimes = onNavigateToQibla,
+                    onOpenMushaf = { onNavigateToMushafPage(1) }
+                )
             }
 
             // 2. Instant Zero-Lag Search Bar + Direct Verse Jump + 1-Tap Quick Surah Pills

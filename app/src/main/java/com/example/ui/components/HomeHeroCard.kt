@@ -1,0 +1,193 @@
+package com.example.ui.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.notifications.PrayerAlarmScheduler
+import com.example.ui.theme.AlQuranIndoPakFontFamily
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import java.util.Calendar
+
+private val HeroDeep = Color(0xFF032619)
+private val HeroGreen = Color(0xFF0B5D3F)
+private val HeroGold = Color(0xFFF6D77C)
+private val HeroGoldSoft = Color(0xFFFDE68A)
+
+/**
+ * Home hero: greeting for the time of day, Hijri + Gregorian date, and the next prayer with a live
+ * countdown (same calculation as the prayer screen and the prayer notifications). Tap → prayer screen.
+ */
+@Composable
+fun HomeHeroCard(
+    hijriDate: String,
+    gregorianDate: String,
+    onOpenPrayerTimes: () -> Unit,
+    onOpenMushaf: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+
+    // Ticks every 30 s so the countdown and "next prayer" stay current while the screen is open
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(30_000)
+            now = System.currentTimeMillis()
+        }
+    }
+    val next by produceState<PrayerAlarmScheduler.Upcoming?>(initialValue = null, now / 60_000) {
+        value = withContext(Dispatchers.Default) {
+            PrayerAlarmScheduler.upcoming(context, now).filter { it.prayerId != "Sunrise" }.minByOrNull { it.atMillis }
+        }
+    }
+    val cityName by produceState(initialValue = "") {
+        value = withContext(Dispatchers.Default) {
+            PrayerAlarmScheduler.activeCity(context).nameUrdu.substringBefore(" (")
+        }
+    }
+
+    val greeting = when (Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.HOUR_OF_DAY)) {
+        in 4..11 -> "صبح بخیر"
+        in 12..15 -> "دوپہر بخیر"
+        in 16..19 -> "شام بخیر"
+        else -> "شب بخیر"
+    }
+
+    Surface(
+        onClick = onOpenPrayerTimes,
+        shape = RoundedCornerShape(20.dp),
+        color = Color.Transparent,
+        border = BorderStroke(1.2.dp, HeroGold.copy(alpha = 0.85f)),
+        shadowElevation = 6.dp,
+        modifier = modifier.fillMaxWidth().testTag("home_hero_card")
+    ) {
+        Box(
+            modifier = Modifier.background(
+                Brush.linearGradient(listOf(HeroGreen, HeroDeep))
+            )
+        ) {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
+                // Row 1: Bismillah + Mushaf shortcut
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Surface(
+                        onClick = onOpenMushaf,
+                        shape = RoundedCornerShape(12.dp),
+                        color = HeroGold,
+                        modifier = Modifier.testTag("home_hero_mushaf_button")
+                    ) {
+                        Text(
+                            "📖 مصحف",
+                            color = HeroDeep, fontWeight = FontWeight.Bold, fontSize = 13.sp,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                        )
+                    }
+                    Text(
+                        "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                        style = TextStyle(fontFamily = AlQuranIndoPakFontFamily, fontSize = 20.sp, textDirection = TextDirection.Rtl),
+                        color = HeroGold
+                    )
+                }
+
+                Spacer(Modifier.height(10.dp))
+
+                // Row 2: greeting + dates
+                Text(
+                    "السلام علیکم • $greeting",
+                    color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp,
+                    textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()
+                )
+                Text(
+                    "$hijriDate • $gregorianDate",
+                    color = HeroGoldSoft.copy(alpha = 0.9f), fontSize = 12.5.sp,
+                    textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                // Row 3: next prayer + countdown
+                val n = next
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = Color.White.copy(alpha = 0.10f),
+                    border = BorderStroke(0.8.dp, HeroGold.copy(alpha = 0.45f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(horizontalAlignment = Alignment.Start) {
+                            Text(
+                                n?.let { remainingText(it.atMillis - now) } ?: "—",
+                                color = HeroGold, fontWeight = FontWeight.Bold, fontSize = 15.sp
+                            )
+                            Text("باقی", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                            Text(
+                                n?.let { "اگلی نماز: ${it.nameUrdu}" } ?: "نماز کے اوقات",
+                                color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp
+                            )
+                            Text(
+                                listOfNotNull(n?.timeFormatted, cityName.takeIf { it.isNotBlank() }).joinToString(" • "),
+                                color = HeroGoldSoft, fontSize = 12.sp
+                            )
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        Text("🕌", fontSize = 26.sp)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** "2 گھنٹے 15 منٹ" / "15 منٹ" / "ابھی" */
+internal fun remainingText(millis: Long): String {
+    val totalMin = (millis / 60_000L).coerceAtLeast(0)
+    val h = totalMin / 60
+    val m = totalMin % 60
+    return when {
+        totalMin < 1 -> "ابھی"
+        h == 0L -> "$m منٹ"
+        m == 0L -> "$h گھنٹے"
+        else -> "$h گھنٹے $m منٹ"
+    }
+}

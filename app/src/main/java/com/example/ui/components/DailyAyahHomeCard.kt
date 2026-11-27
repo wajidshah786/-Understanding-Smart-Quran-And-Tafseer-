@@ -1,7 +1,6 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,13 +14,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,8 +28,13 @@ import com.example.ui.theme.AlQuranIndoPakFontFamily
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+private val AyahCream = Color(0xFFFFFBEB)
+private val AyahGold = Color(0xFFD4AF37)
+private val AyahGreen = Color(0xFF064E3B)
+
 /**
  * Feature #2: "آج کی آیت" on the Home screen — the same ayah as the morning notification.
+ * Light card (cream + gold) so it stands apart from the dark "continue reading" card.
  * Text comes from the app's own Quran data. Tap opens the ayah in the reader.
  */
 @Composable
@@ -43,15 +46,14 @@ fun DailyAyahHomeCard(onOpenAyah: (Int, Int) -> Unit, modifier: Modifier = Modif
 
     Surface(
         onClick = { onOpenAyah(a.surah, a.ayah) },
-        shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, Color(0xFFD4AF37)),
-        color = Color.Transparent,
+        shape = RoundedCornerShape(18.dp),
+        color = AyahCream,
+        border = BorderStroke(1.2.dp, AyahGold),
+        shadowElevation = 2.dp,
         modifier = modifier.fillMaxWidth().testTag("daily_ayah_home_card")
     ) {
         Column(
-            modifier = Modifier
-                .background(Brush.verticalGradient(listOf(Color(0xFF064E3B), Color(0xFF0B3D2E))))
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Row(
@@ -59,38 +61,43 @@ fun DailyAyahHomeCard(onOpenAyah: (Int, Int) -> Unit, modifier: Modifier = Modif
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("${a.surahNameUrdu} • ${a.surah}:${a.ayah}", color = Color(0xFFFDE68A), fontSize = 13.sp)
-                Text("📖 آج کی آیت", color = Color(0xFFFDE68A), fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                Surface(shape = RoundedCornerShape(10.dp), color = AyahGreen) {
+                    Text(
+                        "${a.surahNameUrdu} ${a.surah}:${a.ayah}",
+                        color = Color(0xFFFDE68A), fontSize = 12.sp,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+                    )
+                }
+                Text("📖 آج کی آیت", color = AyahGreen, fontWeight = FontWeight.Bold, fontSize = 16.sp)
             }
             Text(
                 text = a.arabic,
                 style = TextStyle(
                     fontFamily = AlQuranIndoPakFontFamily,
-                    fontSize = 24.sp,
-                    lineHeight = 44.sp,
+                    fontSize = 21.sp,
+                    lineHeight = 40.sp,
                     textDirection = TextDirection.Rtl
                 ),
-                color = Color.White,
+                color = AyahGreen,
                 textAlign = TextAlign.Center,
-                maxLines = 4,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth()
             )
             if (a.urdu.isNotBlank()) {
                 Text(
                     text = a.urdu,
-                    style = TextStyle(textDirection = TextDirection.Rtl, fontSize = 14.sp, lineHeight = 24.sp),
-                    color = Color(0xFFE7F5EE),
+                    style = TextStyle(textDirection = TextDirection.Rtl, fontSize = 13.5.sp, lineHeight = 23.sp),
+                    color = Color(0xFF3F3F2E),
                     textAlign = TextAlign.Right,
-                    maxLines = 4,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
             Text(
-                "پڑھنے کے لیے ٹیپ کریں ←",
-                color = Color(0xFFFDE68A).copy(alpha = 0.85f),
-                fontSize = 12.sp,
+                "مکمل پڑھیں ←",
+                color = AyahGold, fontWeight = FontWeight.Bold, fontSize = 12.sp,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Left
             )
