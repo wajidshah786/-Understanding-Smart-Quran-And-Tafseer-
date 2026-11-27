@@ -27,19 +27,19 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 | 4 | Ayat ko tasveer (image card) bana kar share karna | ⚠️ |
 | 5 | Night reading mode (sepia / kala kaghaz, auto night live) | ⚠️ |
 | 6 | Mushaf safhe par bookmark + aakhri jagah se resume | ⚠️ |
-| 7 | Juz / Hizb / Ruku ke nishan | ⚠️ |
+| 7 | Juz / Hizb / Ruku ke nishan | ✅ |
 | 8 | Behtar search: Urdu tarjume aur Roman Urdu se | ⚠️ |
 
 ## Batch 3 — Word-by-Word (advance)
 | # | Feature | Haalat |
 |---|---|---|
-| 9 | Hifz / Repeat mode (ayat ka hissa N dafa) | ⏳ |
-| 10 | Lafz chhupao (Hide & Test) | ⏳ |
+| 9 | Hifz / Repeat mode (ayat ka hissa N dafa) | ⚠️ |
+| 10 | Lafz chhupao (Hide & Test) | ⚠️ |
 | 11 | Tajweed rang lafz cards par + qaida ki wazahat | ⏳ |
-| 12 | A–B loop (ayat ka hissa baar baar) | ⏳ |
+| 12 | A–B loop (ayat ka hissa baar baar) | ⚠️ |
 | 13 | Lafz ka maddah (root) aur grammar | ⏳ |
 | 14 | "Yeh lafz Quran mein aur kahan?" | ⏳ |
-| 15 | Mushkil alfaaz ki list (flashcards + dohrai) | ⏳ |
+| 15 | Mushkil alfaaz ki list (flashcards + dohrai) | ⚠️ |
 
 ## Batch 4 — Audio
 | # | Feature | Haalat |

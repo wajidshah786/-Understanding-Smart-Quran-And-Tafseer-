@@ -1468,6 +1468,7 @@ fun WordByWordAudioStudioDialog(
     var showSurahPicker by remember { mutableStateOf(false) }
     var surahPickerSearchQuery by remember { mutableStateOf("") }
     var showMuftiQariPicker by remember { mutableStateOf(false) }
+    var showHifzStudio by remember { mutableStateOf(false) }
     var showGoogleVoicePanel by remember { mutableStateOf(autoStartGoogleVoice) }
     var autoAdvanceNextAyah by remember { mutableStateOf(prefs.getBoolean("wbw_auto_next_ayah", false)) }
 
@@ -3583,6 +3584,41 @@ fun WordByWordAudioStudioDialog(
                             }
                         }
                     }
+                }
+
+                // Batch 3: Hifz Studio (repeat, A–B loop, hide & test, difficult words)
+                Surface(
+                    onClick = {
+                        isPlayingSequence = false
+                        isPlayingFullQariAyah = false
+                        isPlayingFullSurahContinuous = false
+                        QuranSingleWordAudioPlayer.stop()
+                        showHifzStudio = true
+                    },
+                    shape = RoundedCornerShape(10.dp),
+                    color = Color(0xFF064E3B),
+                    border = BorderStroke(1.dp, WbwGoldBright),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                        .testTag("open_hifz_studio")
+                ) {
+                    Text(
+                        text = "🧠 حفظ اسٹوڈیو • تکرار، A–B، چھپاؤ، مشکل الفاظ",
+                        style = wbwUrduCompactStyle(11f, FontWeight.Bold),
+                        color = WbwGoldBright,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(vertical = 6.dp)
+                    )
+                }
+                if (showHifzStudio) {
+                    HifzStudioDialog(
+                        surah = currentSurahNumber,
+                        startAyah = currentAyahNumber,
+                        ayahCount = currentSurahInfo.numberOfAyahs,
+                        qariFolder = selectedVoiceProfile.everyAyahFolder,
+                        onDismiss = { showHifzStudio = false }
+                    )
                 }
 
                 // =========================================================================
