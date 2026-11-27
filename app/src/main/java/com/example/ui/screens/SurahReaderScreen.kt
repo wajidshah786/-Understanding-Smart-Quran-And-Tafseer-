@@ -1323,6 +1323,13 @@ fun SurahReaderScreen(
                                         }
                                     }
 
+                                    // Feature #17: save this surah for offline listening (selected reciter)
+                                    com.example.ui.components.SurahDownloadPill(
+                                        player = quranViewModel.audioPlayer,
+                                        surah = surahNumber,
+                                        reciterId = audioState.reciterId
+                                    )
+
                                     // 2. All-24 Qari & Mufti Selector Pill (Opens 2-Column Picker Dialog)
                                     Surface(
                                         onClick = { showReciterPickerDialog = true },

@@ -762,6 +762,10 @@ class QuranAudioPlayer(context: Context) {
         }
     }
 
+    /** The exact URL [playAyah] streams/caches for this ayah and reciter (used by the surah downloader). */
+    fun ayahUrlFor(surahNumber: Int, ayahNumber: Int, reciterId: String): String =
+        resolvePrimaryUrl(surahNumber.coerceIn(1, 114), ayahNumber, "", reciterId)
+
     private fun resolvePrimaryUrl(
         surahNumber: Int,
         ayahNumber: Int,
