@@ -719,14 +719,20 @@ fun AyahItemCard(
                         }
                     }
 
-                    // 6. Share Ayah
+                    // 6. Share Ayah — as a picture (feature #4), with the text as caption
                     Surface(
                         onClick = {
-                            val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                                putExtra(Intent.EXTRA_TEXT, buildShareCopyText())
-                                type = "text/plain"
-                            }
-                            context.startActivity(Intent.createChooser(sendIntent, "آیت شیئر کریں"))
+                            com.example.share.AyahImageShare.share(
+                                context,
+                                com.example.share.AyahImageShare.Content(
+                                    arabic = ayah.textArabic,
+                                    ayahNumber = ayah.ayahNumber,
+                                    translation = resolvedUrdu.ifBlank { ayah.translation },
+                                    translationLabel = if (resolvedUrdu.isNotBlank()) "ترجمہ" else "Translation",
+                                    reference = "$surahName • ${ayah.surahNumber}:${ayah.ayahNumber}"
+                                ),
+                                fallbackText = buildShareCopyText()
+                            )
                         },
                         shape = CircleShape,
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
