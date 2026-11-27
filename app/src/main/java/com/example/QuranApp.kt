@@ -16,9 +16,13 @@ class QuranApp : Application() {
 
     // Kept as a field: SharedPreferences holds listeners weakly. Any change on the prayer screen
     // (city, GPS fix, method, Hanafi/Shafi'i, a bell toggle) re-schedules the reminders.
+    // Debounced: one GPS fix writes ~6 keys at once; re-schedule once, 0.8 s after the last change.
+    @Volatile private var rescheduleJob: kotlinx.coroutines.Job? = null
     private val prayerPrefsListener =
         android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-            appScope.launch {
+            rescheduleJob?.cancel()
+            rescheduleJob = appScope.launch {
+                kotlinx.coroutines.delay(800)
                 com.example.notifications.PrayerAlarmScheduler.scheduleAll(this@QuranApp)
                 com.example.notifications.DailyReminderScheduler.scheduleAll(this@QuranApp)
             }

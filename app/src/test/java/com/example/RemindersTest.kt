@@ -78,4 +78,19 @@ class RemindersTest {
         val london = PrayerAlarmScheduler.upcoming(ctx, now).first { it.prayerId == "Dhuhr" }.atMillis
         assertNotEquals(karachi, london)
     }
+
+    @Test
+    fun `scheduling many times at once never duplicates alarms`() {
+        val am = ctx.getSystemService(android.app.AlarmManager::class.java)
+        val threads = (1..5).map { Thread { PrayerAlarmScheduler.scheduleAll(ctx) } }
+        threads.forEach { it.start() }
+        threads.forEach { it.join() }
+        PrayerAlarmScheduler.scheduleAll(ctx)
+        val prayerAlarms = org.robolectric.Shadows.shadowOf(am).scheduledAlarms.filter {
+            org.robolectric.Shadows.shadowOf(it.operation).savedIntent.component?.className ==
+                com.example.notifications.PrayerAlarmReceiver::class.java.name
+        }
+        // Defaults: Fajr, Dhuhr, Asr, Maghrib, Isha on; Sunrise off
+        assertEquals(5, prayerAlarms.size)
+    }
 }

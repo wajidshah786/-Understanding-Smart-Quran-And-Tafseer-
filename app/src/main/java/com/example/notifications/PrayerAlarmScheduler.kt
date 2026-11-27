@@ -107,17 +107,24 @@ object PrayerAlarmScheduler {
         return am.canScheduleExactAlarms()
     }
 
-    /** (Re)schedules every enabled prayer and cancels the disabled ones. Safe to call often. */
+    /**
+     * (Re)schedules every enabled prayer and cancels the disabled ones. Safe to call often.
+     * Synchronized + one stable PendingIntent per prayer: setting an alarm with the same PendingIntent
+     * REPLACES the old one, so calls that overlap can never leave duplicate alarms behind.
+     */
+    @Synchronized
     fun scheduleAll(context: Context) {
         val ctx = context.applicationContext
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         try {
             val next = upcoming(ctx).associateBy { it.prayerId }
             for (id in PRAYER_IDS) {
-                val existing = pendingIntent(ctx, id, PendingIntent.FLAG_NO_CREATE)
-                existing?.let { am.cancel(it); it.cancel() }
-                val up = next[id] ?: continue
-                if (!isEnabled(ctx, id)) continue
+                val up = next[id]
+                if (up == null || !isEnabled(ctx, id)) {
+                    // Off: remove its alarm (never PendingIntent.cancel(): that would orphan alarms)
+                    pendingIntent(ctx, id, PendingIntent.FLAG_NO_CREATE)?.let { am.cancel(it) }
+                    continue
+                }
                 val pi = pendingIntent(ctx, id, PendingIntent.FLAG_UPDATE_CURRENT) ?: continue
                 if (canUseExactAlarms(ctx)) {
                     am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, up.atMillis, pi)

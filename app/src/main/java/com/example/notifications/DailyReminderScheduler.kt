@@ -92,6 +92,8 @@ object DailyReminderScheduler {
         return cal.timeInMillis
     }
 
+    /** Synchronized + stable PendingIntents: overlapping calls replace, never duplicate, alarms. */
+    @Synchronized
     fun scheduleAll(context: Context) {
         val ctx = context.applicationContext
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
@@ -103,8 +105,10 @@ object DailyReminderScheduler {
                 Triple(KIND_AZKAR_EVENING, 4003, if (isAzkarEnabled(ctx)) azkarTime(ctx, "Asr") else null)
             )
             for ((kind, code, at) in plan) {
-                pi(ctx, kind, code, PendingIntent.FLAG_NO_CREATE)?.let { am.cancel(it); it.cancel() }
-                if (at == null) continue
+                if (at == null) {
+                    pi(ctx, kind, code, PendingIntent.FLAG_NO_CREATE)?.let { am.cancel(it) }
+                    continue
+                }
                 val p = pi(ctx, kind, code, PendingIntent.FLAG_UPDATE_CURRENT) ?: continue
                 // Reminders do not need to be to-the-second, so no exact-alarm permission is used
                 am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p)
