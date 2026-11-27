@@ -1526,6 +1526,27 @@ fun WordByWordAudioStudioDialog(
         wordItems = loaded
     }
 
+    // Feature #11: real tajweed rules per word (Quran.com). Shown only if the word count matches,
+    // so a rule can never be attached to the wrong word.
+    var tajweedPerWord by remember(currentSurahNumber, currentAyahNumber) {
+        mutableStateOf<List<List<com.example.util.TajweedRules.Rule>>?>(null)
+    }
+    LaunchedEffect(currentSurahNumber, currentAyahNumber, wordItems.size) {
+        val rules = com.example.util.TajweedRules.forAyah(currentSurahNumber, currentAyahNumber)
+        tajweedPerWord = rules?.takeIf { it.size == wordItems.size }
+    }
+    var tajweedInfo by remember { mutableStateOf<com.example.util.TajweedRules.Rule?>(null) }
+    tajweedInfo?.let { rule ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { tajweedInfo = null },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { tajweedInfo = null }) { Text("ٹھیک ہے") }
+            },
+            title = { Text("تجوید: ${rule.nameUrdu}", color = Color(rule.color), fontWeight = FontWeight.Bold) },
+            text = { Text(rule.explainUrdu, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()) }
+        )
+    }
+
     val wordTimeFractions = remember(wordItems) {
         QuranSingleWordAudioPlayer.computeWordTimeFractions(wordItems)
     }
@@ -3931,6 +3952,8 @@ fun WordByWordAudioStudioDialog(
                                                 isMatched = isMatched,
                                                 isMissed = isMissed,
                                                 modifier = Modifier.weight(1f),
+                                                tajweedRules = tajweedPerWord?.getOrNull(idx).orEmpty(),
+                                                onTajweedRuleClick = { tajweedInfo = it },
                                                 onClick = { playSingleWordImmediately(idx) }
                                             )
                                         }
@@ -5298,6 +5321,8 @@ private fun InteractiveWordAudioCard(
     isMatched: Boolean,
     isMissed: Boolean,
     modifier: Modifier = Modifier,
+    tajweedRules: List<com.example.util.TajweedRules.Rule> = emptyList(),
+    onTajweedRuleClick: (com.example.util.TajweedRules.Rule) -> Unit = {},
     onClick: () -> Unit
 ) {
     val bgColor by animateColorAsState(
@@ -5430,6 +5455,33 @@ private fun InteractiveWordAudioCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+            }
+
+            // Feature #11: tajweed rules in this word — tap a chip for the Urdu explanation
+            if (tajweedRules.isNotEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally)
+                ) {
+                    tajweedRules.take(2).forEach { rule ->
+                        Surface(
+                            onClick = { onTajweedRuleClick(rule) },
+                            shape = RoundedCornerShape(6.dp),
+                            color = Color(rule.color).copy(alpha = 0.12f),
+                            border = BorderStroke(0.7.dp, Color(rule.color)),
+                            modifier = Modifier.testTag("tajweed_chip_${rule.id}")
+                        ) {
+                            Text(
+                                text = rule.nameUrdu,
+                                style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
+                                color = Color(rule.color),
+                                maxLines = 1,
+                                softWrap = false,
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                            )
+                        }
+                    }
+                }
             }
         }
     }
