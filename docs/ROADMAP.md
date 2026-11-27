@@ -44,9 +44,9 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 ## Batch 4 — Audio
 | # | Feature | Haalat |
 |---|---|---|
-| 16 | Mazeed "⏱ ہم آہنگ" qurra (Hani ar-Rifai, Tablawi) | ⏳ |
-| 17 | Poori surah ki tilawat offline download (progress ke saath) | ⏳ |
-| 18 | Background play (screen band ho tab bhi, notification controls) | ⏳ |
+| 16 | Mazeed "⏱ ہم آہنگ" qurra (Hani ar-Rifai, Minshawi Mujawwad, Tablawi) | ⚠️ |
+| 17 | Poori surah ki tilawat offline download (progress ke saath) | ⚠️ |
+| 18 | Background play (screen band ho tab bhi, notification controls) | ⚠️ |
 
 ## Batch 5 — Ibadat
 | # | Feature | Haalat |

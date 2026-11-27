@@ -43,6 +43,7 @@ class QuranApp : Application() {
 
         // Reminders: channels, alarms, and automatic re-scheduling when prayer settings change
         com.example.notifications.AppNotificationChannels.createAll(this)
+        com.example.audio.RecitationPlaybackService.createChannel(this)
         appScope.launch {
             com.example.notifications.PrayerAlarmScheduler.scheduleAll(this@QuranApp)
             com.example.notifications.DailyReminderScheduler.scheduleAll(this@QuranApp)

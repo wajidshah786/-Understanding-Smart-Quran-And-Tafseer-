@@ -629,6 +629,8 @@ class QuranAudioPlayer(context: Context) {
                         .build()
                 )
                 setDataSource(dataSource)
+                // Feature #18: keep the CPU awake while reciting with the screen off
+                setWakeMode(appContext, android.os.PowerManager.PARTIAL_WAKE_LOCK)
                 setOnPreparedListener { mp ->
                     // Continuous play: fetch the next ayah now so it starts instantly and offline
                     if (_playbackState.value.autoAdvance && safeAyah < totalAyahs) {
@@ -639,6 +641,8 @@ class QuranAudioPlayer(context: Context) {
                     }
                     val dur = try { mp.duration.coerceAtLeast(0) } catch (_: Exception) { 0 }
                     mp.start()
+                    // Feature #18: foreground service + notification controls, so it keeps playing in the background
+                    RecitationPlaybackService.onPlaybackStarted(appContext, this@QuranAudioPlayer)
                     applyPlaybackSpeedToPlayer(_playbackState.value.playbackSpeed)
                     _playbackState.value = _playbackState.value.copy(
                         isPlaying = true,
