@@ -552,7 +552,8 @@ fun HomeScreen(
                     hijriDate = hijriDate,
                     gregorianDate = gregorianDate,
                     onOpenPrayerTimes = onNavigateToQibla,
-                    onOpenMushaf = { onNavigateToMushafPage(1) }
+                    // Resume at the last Mushaf page read (feature #6)
+                    onOpenMushaf = { onNavigateToMushafPage(com.example.data.local.MushafProgressStore.lastPage(context)) }
                 )
             }
 

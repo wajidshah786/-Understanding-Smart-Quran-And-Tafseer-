@@ -555,7 +555,11 @@ fun MushafParaScreen(
         isLoadingPdf = false
     }
 
-    var savedMushafPages by remember { mutableStateOf(setOf(1, 293, 440, 531, 562)) }
+    // Saved on the device (was memory-only with 5 made-up bookmarks pre-filled)
+    var savedMushafPages by remember { mutableStateOf(com.example.data.local.MushafProgressStore.savedPages(context)) }
+    LaunchedEffect(savedMushafPages) {
+        com.example.data.local.MushafProgressStore.setSavedPages(context, savedMushafPages)
+    }
     var showSavedPagesSheet by remember { mutableStateOf(false) }
     var showIlluminatedOpeningStyle by remember { mutableStateOf(true) }
     var showPageTranslations by remember { mutableStateOf(false) }
@@ -572,6 +576,10 @@ fun MushafParaScreen(
     )
 
     val currentPageNumber = pagerState.currentPage + 1
+    // Remember where the user is, so the Home "مصحف" button reopens this page
+    LaunchedEffect(currentPageNumber) {
+        com.example.data.local.MushafProgressStore.setLastPage(context, currentPageNumber)
+    }
     val pageDerivedJuz = remember(currentPageNumber) {
         JuzDataset.getJuzForPage(currentPageNumber)
     }
