@@ -167,7 +167,9 @@ fun HomeHeroCard(
                             )
                             Text(
                                 listOfNotNull(n?.timeFormatted, cityName.takeIf { it.isNotBlank() }).joinToString(" • "),
-                                color = HeroGoldSoft, fontSize = 12.sp
+                                color = HeroGoldSoft, fontSize = 12.sp,
+                                maxLines = 1, // long city names wrapped and made the card taller
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                         }
                         Spacer(Modifier.width(10.dp))

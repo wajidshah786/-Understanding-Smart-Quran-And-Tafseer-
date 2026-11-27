@@ -884,7 +884,9 @@ fun AyahItemCard(
                                     onTextLayout = { arabicLayoutResult = it },
                                     style = MaterialTheme.typography.displayMedium.copy(
                                         fontSize = effectiveFontSize.sp,
-                                        lineHeight = (effectiveFontSize * mushafPreset.lineHeightMultiplier * irabLineHeightBoost).sp,
+                                        // ×0.88: the presets give ~2× the font size per line, which left big empty
+                                        // gaps in the reader; ~1.75× still keeps harakat clear of the next line
+                                        lineHeight = (effectiveFontSize * mushafPreset.lineHeightMultiplier * irabLineHeightBoost * 0.88f).sp,
                                         fontFamily = mushafPreset.fontFamily,
                                         fontWeight = if (isBoldArabic) FontWeight.Bold else FontWeight.Normal,
                                         textAlign = TextAlign.Right,
