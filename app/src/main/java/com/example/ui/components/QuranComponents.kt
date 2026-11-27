@@ -545,6 +545,30 @@ fun AyahItemCard(
                 .fillMaxWidth()
                 .padding(horizontal = 10.dp, vertical = 6.dp)
         ) {
+            // Feature #7: a new Ruku / Hizb starts at this ayah
+            val divisionMarker = remember(ayah.surahNumber, ayah.ayahNumber) {
+                com.example.data.local.QuranDivisions.markerFor(ayah.surahNumber, ayah.ayahNumber)
+            }
+            if (divisionMarker != null) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = Color(0xFFD4AF37).copy(alpha = 0.16f),
+                    border = androidx.compose.foundation.BorderStroke(0.8.dp, Color(0xFFD4AF37)),
+                    modifier = Modifier
+                        .align(Alignment.End)
+                        .padding(bottom = 4.dp)
+                        .testTag("division_marker_${ayah.ayahNumber}")
+                ) {
+                    Text(
+                        text = "۞ " + com.example.data.local.QuranDivisions.labelUrdu(divisionMarker),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp)
+                    )
+                }
+            }
+
             // Header: Ornate Ayah Badge + Quick WBW Studio Pill + Clean Non-Overlapping Action Pills
             Row(
                 modifier = Modifier.fillMaxWidth(),
