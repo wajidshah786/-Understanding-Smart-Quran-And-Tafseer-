@@ -2702,7 +2702,7 @@ fun WordByWordAudioStudioDialog(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .heightIn(max = 225.dp)
+                                    .heightIn(max = 420.dp) // taller list: fewer scrolls, fewer accidental picks
                                     .verticalScroll(rememberScrollState()),
                                 verticalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
@@ -2781,7 +2781,7 @@ fun WordByWordAudioStudioDialog(
                                                             ),
                                                             modifier = Modifier
                                                                 .weight(1f)
-                                                                .height(28.dp)
+                                                                .heightIn(min = 44.dp) // 44dp+ touch target (was 28dp)
                                                         ) {
                                                             Row(
                                                                 modifier = Modifier
@@ -2817,10 +2817,10 @@ fun WordByWordAudioStudioDialog(
                                                                 Spacer(modifier = Modifier.width(3.dp))
                                                                 Text(
                                                                     text = profile.nameUrdu,
-                                                                    style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
+                                                                    style = wbwUrduCompactStyle(11f, FontWeight.Bold),
                                                                     color = if (isSelected) WbwEmeraldDeep else Color.White,
-                                                                    maxLines = 1,
-                                                                    softWrap = false,
+                                                                    maxLines = 2,
+                                                                    softWrap = true,
                                                                     overflow = TextOverflow.Ellipsis,
                                                                     textAlign = TextAlign.Right,
                                                                     modifier = Modifier.weight(1f)
@@ -2901,7 +2901,7 @@ fun WordByWordAudioStudioDialog(
                                                             ),
                                                             modifier = Modifier
                                                                 .weight(1f)
-                                                                .height(28.dp)
+                                                                .heightIn(min = 44.dp) // 44dp+ touch target (was 28dp)
                                                         ) {
                                                             Row(
                                                                 modifier = Modifier
@@ -2939,10 +2939,10 @@ fun WordByWordAudioStudioDialog(
                                                                 Spacer(modifier = Modifier.width(3.dp))
                                                                 Text(
                                                                     text = profile.nameUrdu,
-                                                                    style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
+                                                                    style = wbwUrduCompactStyle(11f, FontWeight.Bold),
                                                                     color = if (isSelected) WbwEmeraldDeep else Color.White,
-                                                                    maxLines = 1,
-                                                                    softWrap = false,
+                                                                    maxLines = 2,
+                                                                    softWrap = true,
                                                                     overflow = TextOverflow.Ellipsis,
                                                                     textAlign = TextAlign.Right,
                                                                     modifier = Modifier.weight(1f)
