@@ -1070,6 +1070,8 @@ class QuranRepository(
         val cleanQuery = query.trim()
         if (cleanQuery.length < 2) return emptyList()
         val results = ArrayList<SearchResult>(30)
+        // Feature #8: harakat-insensitive Arabic/Urdu + Roman Urdu ("namaz" -> نماز)
+        val forms = com.example.util.SearchText.queryForms(cleanQuery)
 
         for (surah in SurahDataset.allSurahs) {
             if (results.size >= 30) break
@@ -1078,8 +1080,8 @@ class QuranRepository(
             for (ayah in ayahs) {
                 if (results.size >= 30) break
                 val matchesTranslation = ayah.translation.contains(cleanQuery, ignoreCase = true)
-                val matchesTranslationUrdu = ayah.translationUrdu.contains(cleanQuery, ignoreCase = true)
-                val matchesArabic = ayah.textArabic.contains(cleanQuery, ignoreCase = true)
+                val matchesTranslationUrdu = com.example.util.SearchText.matches(ayah.translationUrdu, forms)
+                val matchesArabic = com.example.util.SearchText.matches(ayah.textArabic, forms)
                 val matchingScholarEnglish = if (!matchesTranslation && !matchesTranslationUrdu && !matchesArabic) {
                     ScholarType.entries.find { scholar ->
                         ayah.tafsirs[scholar]?.contains(cleanQuery, ignoreCase = true) == true

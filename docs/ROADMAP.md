@@ -24,11 +24,11 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 ## Batch 2 — Quran parhna
 | # | Feature | Haalat |
 |---|---|---|
-| 4 | Ayat ko tasveer (image card) bana kar share karna | ⏳ |
-| 5 | Night reading mode (sepia / kala background) | ⏳ |
-| 6 | Mushaf safhe par bookmark + aakhri jagah se resume | ⏳ |
-| 7 | Juz / Hizb / Ruku ke nishan | ⏳ |
-| 8 | Behtar search: Urdu tarjume aur Roman Urdu se | ⏳ |
+| 4 | Ayat ko tasveer (image card) bana kar share karna | ⚠️ |
+| 5 | Night reading mode (sepia / kala kaghaz, auto night live) | ⚠️ |
+| 6 | Mushaf safhe par bookmark + aakhri jagah se resume | ⚠️ |
+| 7 | Juz / Hizb / Ruku ke nishan | ⚠️ |
+| 8 | Behtar search: Urdu tarjume aur Roman Urdu se | ⚠️ |
 
 ## Batch 3 — Word-by-Word (advance)
 | # | Feature | Haalat |
