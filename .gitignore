@@ -23,3 +23,9 @@ debug.keystore
 .env
 google-services.json
 __pycache__/
+
+# Personal data (tester emails)
+play_testers_emails.csv
+
+# Signed release bundles made in Android Studio
+app/release/
