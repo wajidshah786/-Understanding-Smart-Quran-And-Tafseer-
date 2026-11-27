@@ -231,7 +231,7 @@ val WBW_MUFTI_AND_QARI_VOICES = listOf(
         nameUrdu = "کنزالایمان و خزائن العرفان (مستند لفظی ترجمہ)",
         shortBadgeUrdu = "کنزالایمان",
         roleDescriptionUrdu = "اعلیٰ حضرت امام احمد رضا خانؒ کے مستند ترجمہ کے مطابق لفظ بہ لفظ تعلیم",
-        everyAyahFolder = "urdu_shamshad_ali_khan_46kbps",
+        everyAyahFolder = "translations/urdu_shamshad_ali_khan_46kbps", // EveryAyah keeps translations under data/translations/
         defaultWordSpeed = 0.90f,
         wordAudioPitch = 0.95f,
         arabicTtsPitch = 0.94f,
@@ -454,7 +454,7 @@ val WBW_MUFTI_AND_QARI_VOICES = listOf(
         nameUrdu = "شیخ احمد بن علی العجمی (پرجوش قرات)",
         shortBadgeUrdu = "شیخ احمد العجمی",
         roleDescriptionUrdu = "واضح اور بلند آہنگ قرآنی آواز میں پوری آیت و سورۃ تلاوت",
-        everyAyahFolder = "Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net",
+        everyAyahFolder = "ahmed_ibn_ali_al_ajamy_128kbps",
         defaultWordSpeed = 0.96f,
         wordAudioPitch = 0.99f,
         arabicTtsPitch = 0.98f,
@@ -468,11 +468,28 @@ val WBW_MUFTI_AND_QARI_VOICES = listOf(
         nameUrdu = "شمشاد علی خان (اردو ترجمہ آڈیو)",
         shortBadgeUrdu = "مولانا شمشاد (اردو)",
         roleDescriptionUrdu = "مستند مردانہ آواز میں پوری آیت کا مسلسل اردو ترجمہ آڈیو",
-        everyAyahFolder = "urdu_shamshad_ali_khan_46kbps",
+        everyAyahFolder = "translations/urdu_shamshad_ali_khan_46kbps", // EveryAyah keeps translations under data/translations/
         defaultWordSpeed = 0.92f,
         wordAudioPitch = 0.95f,
         arabicTtsPitch = 0.94f,
         urduTtsPitch = 0.72f,
+        urduTtsRate = 0.95f,
+        explainInDetailUrdu = true,
+        includeGrammarHintInSpeech = false,
+        speakFullAyahSummaryAtEnd = true,
+        isWordByWordReciter = false,
+        recitationTypeBadgeUrdu = "پوری آیت ترجمہ"
+    ),
+    WbwMuftiQariProfile(
+        id = "farhat_hashmi_urdu",
+        nameUrdu = "ڈاکٹر فرحت ہاشمی (اردو ترجمہ آڈیو)",
+        shortBadgeUrdu = "فرحت ہاشمی (اردو)",
+        roleDescriptionUrdu = "پوری آیت کا مسلسل اردو ترجمہ آڈیو (خاتون آواز)",
+        everyAyahFolder = "translations/urdu_farhat_hashmi",
+        defaultWordSpeed = 0.92f,
+        wordAudioPitch = 0.95f,
+        arabicTtsPitch = 0.94f,
+        urduTtsPitch = 0.95f,
         urduTtsRate = 0.95f,
         explainInDetailUrdu = true,
         includeGrammarHintInSpeech = false,
@@ -527,6 +544,7 @@ fun resolveWbwProfileFromAppReciterId(appReciterId: String?, fallbackProfileId: 
         "ar.ghamadi" -> "saad_ghamdi"
         "ar.yasserdussary" -> "yasser_dosari"
         "ur.khan" -> "shamshad_ali_khan_urdu"
+        "ur.farhathashmi" -> "farhat_hashmi_urdu"
         else -> "husary_muallim"
     }
     return WBW_MUFTI_AND_QARI_VOICES.find { it.id == mappedId } ?: WBW_MUFTI_AND_QARI_VOICES.first()
@@ -548,9 +566,10 @@ fun mapWbwProfileToAppReciterId(profileId: String): String? = when (profileId) {
     "hudhaify_madinah" -> "ar.hudhaify"
     "muhammad_ayyub" -> "ar.muhammadayyoub"
     "ayman_suwayd" -> "ar.aymanswoaid"
-    "saad_ghamdi" -> "ar.ghamdi"
+    "saad_ghamdi" -> "ar.ghamadi"
     "yasser_dosari" -> "ar.yasserdussary"
     "shamshad_ali_khan_urdu", "mufti_kanzul_iman" -> "ur.khan"
+    "farhat_hashmi_urdu" -> "ur.farhathashmi"
     else -> null
 }
 
@@ -1157,7 +1176,7 @@ object QuranSingleWordAudioPlayer {
                 everyAyahUrl,
                 "https://cdn.islamic.network/quran/audio/128/ar.alafasy/$globalAyah.mp3"
             )
-            "Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net" -> listOf(
+            "ahmed_ibn_ali_al_ajamy_128kbps", "Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net" -> listOf(
                 "https://cdn.islamic.network/quran/audio/128/ar.ahmedajamy/$globalAyah.mp3",
                 everyAyahUrl,
                 "https://cdn.islamic.network/quran/audio/128/ar.alafasy/$globalAyah.mp3"
@@ -1198,7 +1217,12 @@ object QuranSingleWordAudioPlayer {
         ttsEngine: TextToSpeech?,
         onWordIndexChanged: (Int) -> Unit
     ) = withContext(Dispatchers.Main) {
-        val candidateUrls = buildCandidateAyahUrls(everyAyahFolder, surahNumber, ayahNumber)
+        // Exact per-word timings (Quran.com) when this Qari has them: play the recording they were
+        // measured on first, so the highlight follows the real voice. Otherwise: estimated fractions.
+        val exactTiming = com.example.audio.QuranComWordTimings.fetch(everyAyahFolder, surahNumber, ayahNumber)
+        val candidateUrls = listOfNotNull(exactTiming?.audioUrl) +
+            buildCandidateAyahUrls(everyAyahFolder, surahNumber, ayahNumber)
+        val lastWordIndex = (if (wordFractions.isNotEmpty()) wordFractions.size else exactTiming?.words?.size ?: 0) - 1
         for (url in candidateUrls) {
             stop()
             var isCompleted = false
@@ -1254,18 +1278,29 @@ object QuranSingleWordAudioPlayer {
 
                 if (preparedOk && !hasError) {
                     val dur = try { mp.duration.coerceAtLeast(1) } catch (_: Throwable) { 1 }
+                    val timingForThisFile = exactTiming?.takeIf { it.audioUrl == url }
                     while (isActive && !isCompleted) {
                         val pos = try { mp.currentPosition.coerceAtLeast(0) } catch (_: Throwable) { 0 }
-                        val frac = (pos.toFloat() / dur.toFloat()).coerceIn(0f, 1f)
-                        if (wordFractions.isNotEmpty()) {
+                        if (timingForThisFile != null) {
+                            // Real word timing in ms (unaffected by playback speed: position is media time)
+                            timingForThisFile.wordIndexAt(pos)?.let { qcIdx ->
+                                // Quran.com and the app's IndoPak word list agree on 96% of ayat; where the
+                                // word counts differ (a word split/joined), map proportionally instead.
+                                val qcLast = (timingForThisFile.words.maxOf { it.wordPosition } - 1).coerceAtLeast(0)
+                                val idx = if (lastWordIndex < 0 || qcLast == lastWordIndex || qcLast == 0) qcIdx
+                                    else kotlin.math.round(qcIdx * lastWordIndex.toFloat() / qcLast).toInt()
+                                onWordIndexChanged(if (lastWordIndex >= 0) idx.coerceIn(0, lastWordIndex) else idx)
+                            }
+                        } else if (wordFractions.isNotEmpty()) {
+                            val frac = (pos.toFloat() / dur.toFloat()).coerceIn(0f, 1f)
                             val idx = wordFractions.indexOfFirst { (s, e) -> frac >= s && frac <= e }
                                 .takeIf { it >= 0 } ?: (wordFractions.size - 1)
                             onWordIndexChanged(idx)
                         }
-                        delay(50)
+                        delay(40)
                     }
-                    if (wordFractions.isNotEmpty() && !hasError) {
-                        onWordIndexChanged(wordFractions.size - 1)
+                    if (lastWordIndex >= 0 && !hasError) {
+                        onWordIndexChanged(lastWordIndex)
                     }
                     stop()
                     if (!hasError) return@withContext
@@ -2003,7 +2038,7 @@ fun WordByWordAudioStudioDialog(
         isPlayingFullSurahContinuous = continuousSurahMode
         activeWordIndex = 0
         scope.launch {
-            val isUrduStream = profileOverride.everyAyahFolder.startsWith("urdu_")
+            val isUrduStream = profileOverride.everyAyahFolder.contains("urdu_") // folder is "translations/urdu_..."
             QuranSingleWordAudioPlayer.playFullAyahByQariSynced(
                 everyAyahFolder = profileOverride.everyAyahFolder,
                 surahNumber = currentSurahNumber,
@@ -2074,7 +2109,7 @@ fun WordByWordAudioStudioDialog(
 
         // If user selected QARI_SYNCED_VOICE mode, stream the Qari's full Ayah with synced word highlighting
         if (teachMode == WbwAudioTeachMode.QARI_SYNCED_VOICE) {
-            val isUrduStream = selectedVoiceProfile.everyAyahFolder.startsWith("urdu_")
+            val isUrduStream = selectedVoiceProfile.everyAyahFolder.contains("urdu_") // folder is "translations/urdu_..."
             QuranSingleWordAudioPlayer.playFullAyahByQariSynced(
                 everyAyahFolder = selectedVoiceProfile.everyAyahFolder,
                 surahNumber = currentSurahNumber,
@@ -2890,7 +2925,9 @@ fun WordByWordAudioStudioDialog(
                                                                         color = if (isSelected) WbwEmeraldDeep else Color(0xFF0369A1)
                                                                     ) {
                                                                         Text(
-                                                                            text = profile.recitationTypeBadgeUrdu,
+                                                                            // "⏱ ہم آہنگ": word highlight follows this Qari's voice exactly (Quran.com timings)
+                                                                            text = profile.recitationTypeBadgeUrdu +
+                                                                                if (com.example.audio.QuranComWordTimings.hasExactTimings(profile.everyAyahFolder)) " • ⏱ ہم آہنگ" else "",
                                                                             style = wbwUrduCompactStyle(7.5f, FontWeight.Bold),
                                                                             color = WbwGoldBright,
                                                                             maxLines = 1,

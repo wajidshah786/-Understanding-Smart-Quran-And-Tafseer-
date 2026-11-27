@@ -183,12 +183,21 @@ val AVAILABLE_RECITERS = listOf(
     ),
     ReciterInfo(
         id = "ur.khan",
-        nameEnglish = "Maulana & Mufti Urdu Tarjuma Audio",
+        nameEnglish = "Shamshad Ali Khan - Urdu Translation Audio",
         nameArabic = "الترجمة الأردية الصوتية",
         nameUrdu = "اردو ترجمہ آڈیو (شمشاد علی خان)",
         styleBadge = "Urdu Audio • اردو ترجمہ",
         bitrate = 64,
-        everyAyahFolder = "urdu_shamshad_ali_khan_46kbps"
+        everyAyahFolder = "translations/urdu_shamshad_ali_khan_46kbps" // EveryAyah keeps translations under data/translations/
+    ),
+    ReciterInfo(
+        id = "ur.farhathashmi",
+        nameEnglish = "Dr. Farhat Hashmi - Urdu Translation Audio",
+        nameArabic = "الترجمة الأردية الصوتية",
+        nameUrdu = "اردو ترجمہ آڈیو (ڈاکٹر فرحت ہاشمی)",
+        styleBadge = "Urdu Audio • اردو ترجمہ",
+        bitrate = 64,
+        everyAyahFolder = "translations/urdu_farhat_hashmi"
     )
 )
 
@@ -738,7 +747,8 @@ class QuranAudioPlayer(context: Context) {
                 "ar.husarymuallim",
                 "ar.ghamadi",
                 "ar.yasserdussary",
-                "ur.khan"
+                "ur.khan",
+                "ur.farhathashmi"
             )
         ) {
             return resolveEveryAyahUrl(surahNumber, ayahNumber, reciterId)
