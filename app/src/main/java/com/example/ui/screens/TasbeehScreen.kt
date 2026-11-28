@@ -161,6 +161,11 @@ fun TasbeehScreen(
     var fatimahAutoChain by remember { mutableStateOf(prefs.getBoolean("fatimah_auto_chain", true)) }
     var isAutoCounting by remember { mutableStateOf(false) }
     var showResetDialog by remember { mutableStateOf(false) }
+    // Feature #22: daily history (today's count shown in the stats row, chart in a dialog)
+    var todayCount by remember {
+        mutableIntStateOf(com.example.data.local.TasbeehHistory.countOn(context, com.example.util.HijriDates.todayEpochDay()))
+    }
+    var showHistory by remember { mutableStateOf(false) }
 
     // Tap scale animation
     var isPressed by remember { mutableStateOf(false) }
@@ -176,7 +181,6 @@ fun TasbeehScreen(
     } else {
         ((count % 33).toFloat() / 33f).coerceIn(0f, 1f)
     }
-    val progressPercent = (progressFraction * 100f).toInt().coerceIn(0, 100)
     val animatedProgress by animateFloatAsState(
         targetValue = progressFraction,
         animationSpec = tween(durationMillis = 200, easing = FastOutSlowInEasing),
@@ -221,6 +225,9 @@ fun TasbeehScreen(
         val newLifetime = lifetimeCount + 1
         lifetimeCount = newLifetime
         prefs.edit().putInt("lifetime_count", newLifetime).apply()
+        val tappedDhikr = DHIKR_PRESETS.getOrElse(selectedDhikrIndex) { DHIKR_PRESETS[0] }
+        com.example.data.local.TasbeehHistory.record(context, tappedDhikr.english, 1)
+        todayCount = com.example.data.local.TasbeehHistory.countOn(context, com.example.util.HijriDates.todayEpochDay())
 
         if (target > 0 && newCount >= target) {
             vibrateDevice(isMilestone = true)
@@ -264,6 +271,10 @@ fun TasbeehScreen(
         if (count > 0) {
             val newCount = count - 1
             count = newCount
+            com.example.data.local.TasbeehHistory.record(
+                context, DHIKR_PRESETS.getOrElse(selectedDhikrIndex) { DHIKR_PRESETS[0] }.english, -1
+            )
+            todayCount = com.example.data.local.TasbeehHistory.countOn(context, com.example.util.HijriDates.todayEpochDay())
             if (lifetimeCount > 0) {
                 lifetimeCount -= 1
                 prefs.edit().putInt("lifetime_count", lifetimeCount).apply()
@@ -926,10 +937,13 @@ fun TasbeehScreen(
                     accentColor = TasbeehEmeraldDark
                 )
                 TasbeehStatCard(
-                    modifier = Modifier.weight(1f),
-                    titleUrdu = "ہدف تکمیل",
-                    titleEn = "Target Progress",
-                    value = "$progressPercent%",
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { showHistory = true }
+                        .testTag("tasbeeh_today_card"),
+                    titleUrdu = "آج کا ذکر 📊",
+                    titleEn = "Today • tap for chart",
+                    value = "$todayCount",
                     accentColor = TasbeehEmeraldMid
                 )
                 TasbeehStatCard(
@@ -941,6 +955,13 @@ fun TasbeehScreen(
                 )
             }
         }
+    }
+
+    if (showHistory) {
+        com.example.ui.components.TasbeehHistoryDialog(
+            dhikrLabels = remember { DHIKR_PRESETS.associate { it.english to it.arabic } },
+            onDismiss = { showHistory = false }
+        )
     }
 
     if (showResetDialog) {

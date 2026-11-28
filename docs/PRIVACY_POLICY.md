@@ -42,6 +42,7 @@ these services can see your device's IP address.
 
 ### 5. Data stored on your device
 - Bookmarks, notes, reading progress, quiz scores, settings and AI chat history.
+- Worship records you enter: qaza prayer and fast counts, your Ramadan fasting record and tasbeeh history.
 - Downloaded recitations (up to about 800 MB; older files are removed automatically) and tafsir text
   you have opened, so they work offline.
 
@@ -49,8 +50,9 @@ This data is not sent to us. If Android backup is turned on in your phone, Andro
 your own Google device backup.
 
 ### 6. Notifications and reminders (optional)
-If you allow notifications, the app shows prayer-time alerts, a daily ayah and (if you turn them on)
-morning/evening azkar reminders. These are scheduled **on your device** from the prayer times it
+If you allow notifications, the app shows prayer-time alerts, a daily ayah, (if you turn them on)
+morning/evening azkar reminders, and in Ramadan sehri and iftar reminders. While a recitation is
+playing, a notification with play/pause controls is shown so it can continue with the screen off. These are scheduled **on your device** from the prayer times it
 calculates; nothing is sent to us or to any server for this. "Alarms & reminders" permission is only
 used so prayer alerts arrive at the exact minute. You can turn each reminder off in the app or in
 Android settings.
@@ -98,6 +100,6 @@ Questions about this policy: **ws451401@gmail.com**
 - **قرآن، تفسیر اور تلاوت:** جو حصہ فون میں نہ ہو وہ عوامی قرآنی سروسز سے ڈاؤنلوڈ ہوتا ہے؛ اس میں ذاتی معلومات نہیں جاتیں۔
 - **فون میں محفوظ:** بک مارکس، نوٹس، پڑھنے کی پیش رفت، AI چیٹ، ڈاؤنلوڈ شدہ تلاوت (تقریباً 800MB تک) اور کھولی گئی تفسیر — یہ ہمیں نہیں بھیجے جاتے۔
 - **AI جوابات:** خودکار طور پر بنتے ہیں، غلطی ممکن ہے، **یہ فتویٰ نہیں**۔ ہر جواب پر رپورٹ (🚩) بٹن موجود ہے۔
-- **اطلاعات (اجازت دینے پر):** نماز کے اوقات، آج کی آیت اور اذکار کی یاد دہانیاں فون میں ہی طے ہوتی ہیں؛ اس کے لیے کوئی معلومات کہیں نہیں بھیجی جاتی۔
+- **اطلاعات (اجازت دینے پر):** نماز کے اوقات، آج کی آیت، اذکار اور رمضان میں سحری و افطار کی یاد دہانیاں فون میں ہی طے ہوتی ہیں؛ اس کے لیے کوئی معلومات کہیں نہیں بھیجی جاتی۔
 - **ڈیٹا حذف کرنا:** Android سیٹنگز → Apps → Quran & Tafsir → Storage → Clear data، یا ایپ ان انسٹال کریں۔
 - **رابطہ:** ws451401@gmail.com
