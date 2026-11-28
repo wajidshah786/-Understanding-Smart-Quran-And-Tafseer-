@@ -40,7 +40,7 @@ fun UrduTranslationPill(player: QuranAudioPlayer, modifier: Modifier = Modifier)
             player.toggleUrduAfterArabic()
             val nowOn = player.playbackState.value.urduAfterArabic
             val msg = when {
-                nowOn && isUrduTranslationReciter(player.playbackState.value.reciterId) ->
+                nowOn && isUrduTranslationReciter(player.selectedReciterId()) ->
                     if (en) "Choose an Arabic qari — then the Urdu translation follows each ayah"
                     else "پہلے کوئی عربی قاری منتخب کریں — پھر ہر آیت کے بعد اردو ترجمہ آئے گا"
                 nowOn -> if (en) "Each ayah in Arabic, then its Urdu translation (Shamshad Ali Khan)"

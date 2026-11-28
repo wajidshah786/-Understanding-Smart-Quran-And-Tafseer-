@@ -457,6 +457,9 @@ class QuranAudioPlayer(context: Context) {
         setUrduAfterArabic(!_playbackState.value.urduAfterArabic)
     }
 
+    /** The qari the user chose (saved), which may differ from the voice that played last. */
+    fun selectedReciterId(): String = prefs.getString("reciter_id", null) ?: _playbackState.value.reciterId
+
     fun setHifzRange(startAyah: Int?, endAyah: Int?) {
         _playbackState.value = _playbackState.value.copy(
             rangeStartAyah = startAyah,
