@@ -290,7 +290,7 @@ fun HomeScreen(
         }
     }
     // Same Hijri source (and moon-sighting adjustment) as the calendar and prayer screens
-    val hijriDate = remember { com.example.util.HijriDates.formatToday(context) }
+    val hijriDate = remember(liveSettings.uiLanguage) { com.example.util.HijriDates.formatToday(context) }
     // Ramadan card (feature #20): only in Ramadan, or as a short notice in the 10 days before it
     val ramadanState = remember { com.example.notifications.RamadanMode.cardState(context) }
 

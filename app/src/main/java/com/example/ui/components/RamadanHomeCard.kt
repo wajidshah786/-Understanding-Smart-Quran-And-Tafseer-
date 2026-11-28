@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.i18n.hasRtlScript
+import com.example.ui.i18n.tr
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -48,11 +50,15 @@ private val RDark = Color(0xFF07291C)
 private val RMid = Color(0xFF0E4A31)
 private val RTile = Color.White.copy(alpha = 0.08f)
 
-private fun hm(ms: Long): String {
+private fun hm(ms: Long, en: Boolean): String {
     val totalMin = (ms / 60_000L).coerceAtLeast(0)
     val h = totalMin / 60
     val m = totalMin % 60
-    return if (h > 0) "$h گھنٹے $m منٹ" else "$m منٹ"
+    return if (en) {
+        if (h > 0) "${h}h ${m}m" else "${m} min"
+    } else {
+        if (h > 0) "$h گھنٹے $m منٹ" else "$m منٹ"
+    }
 }
 
 /**
@@ -63,6 +69,7 @@ private fun hm(ms: Long): String {
 @Composable
 fun RamadanHomeCard(state: RamadanMode.CardState, onOpenCalendar: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val en = com.example.ui.i18n.isEnglishUi()
     if (state.mode == RamadanMode.CardMode.HIDDEN) return
 
     if (state.mode == RamadanMode.CardMode.UPCOMING) {
@@ -77,8 +84,8 @@ fun RamadanHomeCard(state: RamadanMode.CardState, onOpenCalendar: () -> Unit, mo
                 Text("${state.daysLeft}", color = RGold, fontSize = 26.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.padding(start = 10.dp))
                 Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                    Urdu("🌙 رمضان المبارک ${state.hijriYear}ھ آنے میں دن باقی", 14, RGold, bold = true)
-                    Urdu("سحری و افطار کی یاد دہانیاں رمضان میں خود بخود چلیں گی", 11, RGoldDim)
+                    Urdu(tr("🌙 رمضان المبارک ${state.hijriYear}ھ آنے میں دن باقی", "🌙 days until Ramadan ${state.hijriYear} AH"), 14, RGold, bold = true)
+                    Urdu(tr("سحری و افطار کی یاد دہانیاں رمضان میں خود بخود چلیں گی", "Sehri and iftar reminders start by themselves in Ramadan"), 11, RGoldDim)
                 }
             }
         }
@@ -131,10 +138,10 @@ fun RamadanHomeCard(state: RamadanMode.CardState, onOpenCalendar: () -> Unit, mo
             // Header
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(shape = RoundedCornerShape(10.dp), color = RGold) {
-                    Urdu("روزہ ${state.rozaNumber}", 13, RDark, bold = true, modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp))
+                    Urdu(tr("روزہ ${state.rozaNumber}", "Fast ${state.rozaNumber}"), 13, RDark, bold = true, modifier = Modifier.padding(horizontal = 10.dp, vertical = 1.dp))
                 }
                 Spacer(Modifier.weight(1f))
-                Urdu("🌙 رمضان المبارک ${state.hijriYear}ھ", 16, RGold, bold = true)
+                Urdu(tr("🌙 رمضان المبارک ${state.hijriYear}ھ", "🌙 Ramadan ${state.hijriYear} AH"), 16, RGold, bold = true)
             }
 
             // Sehri / iftar tiles + countdown
@@ -142,18 +149,18 @@ fun RamadanHomeCard(state: RamadanMode.CardState, onOpenCalendar: () -> Unit, mo
                 val sehriPassed = now >= today.sehriEnd
                 val iftarPassed = now >= today.iftar
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TimeTile("🌇 افطار", today.iftarText, highlight = sehriPassed && !iftarPassed, modifier = Modifier.weight(1f))
+                    TimeTile(tr("🌇 افطار", "🌇 Iftar"), today.iftarText, highlight = sehriPassed && !iftarPassed, modifier = Modifier.weight(1f))
                     TimeTile(
-                        if (sehriPassed) "🌙 کل سحری ختم" else "🌙 سحری ختم",
+                        if (sehriPassed) tr("🌙 کل سحری ختم", "🌙 Sehri ends tomorrow") else tr("🌙 سحری ختم", "🌙 Sehri ends"),
                         if (sehriPassed) tomorrow?.sehriText ?: "—" else today.sehriText,
                         highlight = !sehriPassed || iftarPassed,
                         modifier = Modifier.weight(1f)
                     )
                 }
                 val line = when {
-                    !sehriPassed -> "سحری ختم ہونے میں ${hm(today.sehriEnd - now)} باقی"
-                    !iftarPassed -> "افطار میں ${hm(today.iftar - now)} باقی"
-                    tomorrow != null -> "اگلی سحری ختم ہونے میں ${hm(tomorrow.sehriEnd - now)} باقی"
+                    !sehriPassed -> if (en) "Sehri ends in ${hm(today.sehriEnd - now, true)}" else "سحری ختم ہونے میں ${hm(today.sehriEnd - now, false)} باقی"
+                    !iftarPassed -> if (en) "Iftar in ${hm(today.iftar - now, true)}" else "افطار میں ${hm(today.iftar - now, false)} باقی"
+                    tomorrow != null -> if (en) "Next sehri ends in ${hm(tomorrow.sehriEnd - now, true)}" else "اگلی سحری ختم ہونے میں ${hm(tomorrow.sehriEnd - now, false)} باقی"
                     else -> ""
                 }
                 if (line.isNotEmpty()) Urdu(line, 13, Color.White, bold = true, modifier = Modifier.fillMaxWidth())
@@ -161,40 +168,40 @@ fun RamadanHomeCard(state: RamadanMode.CardState, onOpenCalendar: () -> Unit, mo
 
             // Today's roza record
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Chip("✗ قضا ہوا", todayRoza == Roza.MISSED, "roza_missed_chip") {
+                Chip(tr("✗ قضا ہوا", "✗ Missed"), todayRoza == Roza.MISSED, "roza_missed_chip") {
                     val r = if (todayRoza == Roza.MISSED) Roza.NONE else Roza.MISSED
                     RamadanMode.setRoza(context, state.hijriYear, state.rozaNumber, r); refreshCounts()
                 }
-                Chip("✓ رکھا", todayRoza == Roza.KEPT, "roza_kept_chip") {
+                Chip(tr("✓ رکھا", "✓ Kept"), todayRoza == Roza.KEPT, "roza_kept_chip") {
                     val r = if (todayRoza == Roza.KEPT) Roza.NONE else Roza.KEPT
                     RamadanMode.setRoza(context, state.hijriYear, state.rozaNumber, r); refreshCounts()
                 }
                 Spacer(Modifier.weight(1f))
-                Urdu("آج کا روزہ:", 13, RGoldDim, lineFactor = 1.3f)
+                Urdu(tr("آج کا روزہ:", "Today's fast:"), 13, RGoldDim, lineFactor = 1.3f)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Chip("📅 پورا ریکارڈ", false, "roza_record_chip") { showRecord = true }
+                Chip(tr("📅 پورا ریکارڈ", "📅 Full record"), false, "roza_record_chip") { showRecord = true }
                 Spacer(Modifier.weight(1f))
-                Urdu("رکھے: $kept  •  قضا: $missed", 12, RGoldDim, lineFactor = 1.3f)
+                Urdu(tr("رکھے: $kept  •  قضا: $missed", "Kept: $kept  •  missed: $missed"), 12, RGoldDim, lineFactor = 1.3f)
             }
 
             // Reminders
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Chip(if (iftarOn) "🔔 افطار" else "🔕 افطار", iftarOn, "iftar_reminder_chip") {
+                Chip(if (iftarOn) tr("🔔 افطار", "🔔 Iftar") else tr("🔕 افطار", "🔕 Iftar"), iftarOn, "iftar_reminder_chip") {
                     iftarOn = !iftarOn; RamadanMode.setIftarReminder(context, iftarOn)
                 }
-                Chip(if (sehriOn) "🔔 سحری" else "🔕 سحری", sehriOn, "sehri_reminder_chip") {
+                Chip(if (sehriOn) tr("🔔 سحری", "🔔 Sehri") else tr("🔕 سحری", "🔕 Sehri"), sehriOn, "sehri_reminder_chip") {
                     sehriOn = !sehriOn; RamadanMode.setSehriReminder(context, sehriOn)
                 }
                 if (sehriOn) {
-                    Chip("$sehriMin منٹ پہلے", false, "sehri_minutes_chip") {
+                    Chip(tr("$sehriMin منٹ پہلے", "$sehriMin min before"), false, "sehri_minutes_chip") {
                         val opts = RamadanMode.SEHRI_MINUTE_OPTIONS
                         sehriMin = opts[(opts.indexOf(sehriMin) + 1) % opts.size]
                         RamadanMode.setSehriMinutes(context, sehriMin)
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                Chip(if (showDuas) "دعا ▲" else "افطار کی دعا ▼", showDuas, "iftar_dua_chip") { showDuas = !showDuas }
+                Chip(if (showDuas) tr("دعا ▲", "Dua ▲") else tr("افطار کی دعا ▼", "Iftar dua ▼"), showDuas, "iftar_dua_chip") { showDuas = !showDuas }
             }
 
             if (showDuas) {
@@ -202,7 +209,7 @@ fun RamadanHomeCard(state: RamadanMode.CardState, onOpenCalendar: () -> Unit, mo
                     (RamadanMode.IFTAR_DUAS + RamadanMode.SEHRI_HADITH).forEachIndexed { i, d ->
                         Surface(shape = RoundedCornerShape(12.dp), color = RTile) {
                             Column(modifier = Modifier.fillMaxWidth().padding(8.dp), horizontalAlignment = Alignment.End) {
-                                if (i == RamadanMode.IFTAR_DUAS.size) Urdu("سحری کے بارے میں حدیث", 11, RGoldDim)
+                                if (i == RamadanMode.IFTAR_DUAS.size) Urdu(tr("سحری کے بارے میں حدیث", "Hadith about sehri"), 11, RGoldDim)
                                 Text(
                                     d.arabic,
                                     fontFamily = UthmanicHafsFontFamily,
@@ -212,8 +219,8 @@ fun RamadanHomeCard(state: RamadanMode.CardState, onOpenCalendar: () -> Unit, mo
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier.fillMaxWidth()
                                 )
-                                Urdu(d.urdu, 12, Color.White)
-                                Urdu("— ${d.ref}", 10, RGoldDim)
+                                Urdu(if (en) d.english else d.urdu, 12, Color.White)
+                                Urdu(if (en) "— ${d.refEn}" else "— ${d.ref}", 10, RGoldDim)
                             }
                         }
                     }
@@ -268,11 +275,11 @@ private fun RozaRecordDialog(year: Int, onDismiss: () -> Unit) {
     var version by remember { mutableIntStateOf(0) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = onDismiss) { Text("ٹھیک ہے") } },
-        title = { Urdu("روزوں کا ریکارڈ • رمضان ${year}ھ", 16, Color(0xFF052417), bold = true, modifier = Modifier.fillMaxWidth()) },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("ٹھیک ہے", "OK")) } },
+        title = { Urdu(tr("روزوں کا ریکارڈ • رمضان ${year}ھ", "Fasting record • Ramadan $year AH"), 16, Color(0xFF052417), bold = true, modifier = Modifier.fillMaxWidth()) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Urdu("دن پر ٹیپ کریں: ✓ رکھا → ✗ قضا → خالی", 12, Color(0xFF6B7280), modifier = Modifier.fillMaxWidth())
+                Urdu(tr("دن پر ٹیپ کریں: ✓ رکھا → ✗ قضا → خالی", "Tap a day: ✓ kept → ✗ missed → empty"), 12, Color(0xFF6B7280), modifier = Modifier.fillMaxWidth())
                 key(version) {
                     (1..30).chunked(6).forEach { row ->
                         Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -309,7 +316,7 @@ private fun RozaRecordDialog(year: Int, onDismiss: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.height(2.dp))
-                Urdu("قضا روزے \"قضا نمازیں\" والے صفحے میں بھی گنے جاتے ہیں", 11, Color(0xFF6B7280), modifier = Modifier.fillMaxWidth())
+                Urdu(tr("قضا روزے \"قضا نمازیں\" والے صفحے میں بھی گنے جاتے ہیں", "Missed fasts are also counted on the Qaza page"), 11, Color(0xFF6B7280), modifier = Modifier.fillMaxWidth())
             }
         }
     )
@@ -327,13 +334,13 @@ private fun Urdu(
     Text(
         text = text,
         modifier = modifier,
-        fontFamily = JameelNooriNastaleeqFontFamily,
+        fontFamily = if (text.hasRtlScript()) JameelNooriNastaleeqFontFamily else null,
         fontSize = size.sp,
         lineHeight = (size * lineFactor).sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         color = color,
         // Right, not End: with right-to-left text "End" means the LEFT edge
-        textAlign = TextAlign.Right,
-        style = TextStyle(textDirection = TextDirection.Rtl)
+        textAlign = if (text.hasRtlScript()) TextAlign.Right else TextAlign.Start,
+        style = TextStyle(textDirection = if (text.hasRtlScript()) TextDirection.Rtl else TextDirection.Ltr)
     )
 }

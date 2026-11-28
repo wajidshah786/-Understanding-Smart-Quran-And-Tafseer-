@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.ui.i18n.hasRtlScript
+import com.example.ui.i18n.tr
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -66,13 +68,13 @@ private val ONBOARDING_RECITERS = listOf(
     "ar.minshawi", "ar.mahermuaiqly", "ar.saoodshuraym", "ar.ghamadi"
 )
 
-private data class TransOption(val key: String, val labelUr: String, val sub: String)
+private data class TransOption(val key: String, val labelUr: String, val sub: String, val labelEn: String, val subEn: String)
 
 private val TRANSLATION_OPTIONS = listOf(
-    TransOption("Kanzul Iman", "اردو — کنزالایمان", "امام احمد رضا خانؒ"),
-    TransOption("Dinpuri", "براہوئی — دین پوری", "مولانا محمد عمر دین پوریؒ"),
-    TransOption("English", "English", "Sahih International"),
-    TransOption("Both", "اردو + English", "دونوں ترجمے ساتھ ساتھ")
+    TransOption("Kanzul Iman", "اردو — کنزالایمان", "امام احمد رضا خانؒ", "Urdu — Kanzul Iman", "Imam Ahmad Raza Khan"),
+    TransOption("Dinpuri", "براہوئی — دین پوری", "مولانا محمد عمر دین پوریؒ", "Brahui — Dinpuri", "Maulana Muhammad Umar Dinpuri"),
+    TransOption("English", "English", "Sahih International", "English", "Sahih International"),
+    TransOption("Both", "اردو + English", "دونوں ترجمے ساتھ ساتھ", "Urdu + English", "Both translations together")
 )
 
 /**
@@ -117,7 +119,7 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
         // top: skip + step dots
         Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Surface(onClick = { finish() }, shape = RoundedCornerShape(10.dp), color = OTile, modifier = Modifier.testTag("onboarding_skip")) {
-                ORText("چھوڑیں", 13, OGoldDim, modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp))
+                ORText(tr("چھوڑیں", "Skip"), 13, OGoldDim, modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp))
             }
             Spacer(Modifier.weight(1f))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -142,7 +144,22 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
         ) {
             when (step) {
                 0 -> {
-                    Spacer(Modifier.height(24.dp))
+                    // Feature #31: choose the app language first
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        listOf("ur" to "اردو", "en" to "English").forEach { (code, label) ->
+                            val on = settings.uiLanguage == code
+                            Surface(
+                                onClick = { settingsManager.setUiLanguage(code) },
+                                shape = RoundedCornerShape(12.dp),
+                                color = if (on) OGold else OTile,
+                                border = BorderStroke(1.dp, OGold),
+                                modifier = Modifier.weight(1f).testTag("onboarding_lang_$code")
+                            ) {
+                                ORText(label, 16, if (on) ODark else OGold, bold = true, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp), center = true)
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(14.dp))
                     Text(
                         "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
                         fontFamily = UthmanicHafsFontFamily,
@@ -151,16 +168,22 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
                         textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth()
                     )
-                    ORText("قرآن و تفسیر میں خوش آمدید", 24, Color.White, bold = true, modifier = Modifier.fillMaxWidth())
-                    ORText("چند لمحوں میں ایپ اپنی پسند کے مطابق ترتیب دیں — یہ سب بعد میں بھی بدلا جا سکتا ہے۔", 14, OGoldDim, modifier = Modifier.fillMaxWidth())
+                    ORText(tr("قرآن و تفسیر میں خوش آمدید", "Welcome to Quran & Tafsir"), 24, Color.White, bold = true, modifier = Modifier.fillMaxWidth())
+                    ORText(tr("چند لمحوں میں ایپ اپنی پسند کے مطابق ترتیب دیں — یہ سب بعد میں بھی بدلا جا سکتا ہے۔", "Set the app up your way in a few moments — you can change all of it later."), 14, OGoldDim, modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.height(6.dp))
-                    listOf(
+                    (if (settings.uiLanguage == "en") listOf(
+                        "📖  The whole Quran, translations and 7 tafsirs — offline too",
+                        "🔤  Word-by-word meaning, tajweed colours, hifz studio",
+                        "🎧  20+ reciters, recitation keeps playing with the screen off",
+                        "🕌  Prayer times, Qibla, Ramadan, Hijri calendar",
+                        "🤖  AI assistant — questions about the Quran and hadith"
+                    ) else listOf(
                         "📖  پورا قرآن، ترجمہ اور 7 تفاسیر — آف لائن بھی",
                         "🔤  لفظ بہ لفظ ترجمہ، تجوید کے رنگ، حفظ اسٹوڈیو",
                         "🎧  20 سے زیادہ قراء، اسکرین بند ہونے پر بھی تلاوت",
                         "🕌  نماز کے اوقات، قبلہ، رمضان، اسلامی کیلنڈر",
                         "🤖  AI اسسٹنٹ — قرآن و حدیث کے سوالات"
-                    ).forEach { line ->
+                    )).forEach { line ->
                         Surface(shape = RoundedCornerShape(12.dp), color = OTile, modifier = Modifier.fillMaxWidth()) {
                             ORText(line, 14, Color.White, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp))
                         }
@@ -168,12 +191,12 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
                 }
 
                 1 -> {
-                    ORText("ترجمہ منتخب کریں", 22, Color.White, bold = true, modifier = Modifier.fillMaxWidth())
-                    ORText("قرآن پڑھتے وقت ہر آیت کے نیچے یہ ترجمہ دکھایا جائے گا", 13, OGoldDim, modifier = Modifier.fillMaxWidth())
+                    ORText(tr("ترجمہ منتخب کریں", "Choose a translation"), 22, Color.White, bold = true, modifier = Modifier.fillMaxWidth())
+                    ORText(tr("قرآن پڑھتے وقت ہر آیت کے نیچے یہ ترجمہ دکھایا جائے گا", "Shown under every ayah while you read"), 13, OGoldDim, modifier = Modifier.fillMaxWidth())
                     TRANSLATION_OPTIONS.forEach { opt ->
                         OptionCard(
-                            title = opt.labelUr,
-                            sub = opt.sub,
+                            title = tr(opt.labelUr, opt.labelEn),
+                            sub = tr(opt.sub, opt.subEn),
                             selected = translation == opt.key,
                             tag = "onboarding_trans_${opt.key}"
                         ) { applyTranslation(opt.key) }
@@ -181,8 +204,8 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
                 }
 
                 2 -> {
-                    ORText("پسندیدہ قاری", 22, Color.White, bold = true, modifier = Modifier.fillMaxWidth())
-                    ORText("▶ دبا کر آواز سنیں، پھر منتخب کریں", 13, OGoldDim, modifier = Modifier.fillMaxWidth())
+                    ORText(tr("پسندیدہ قاری", "Favourite reciter"), 22, Color.White, bold = true, modifier = Modifier.fillMaxWidth())
+                    ORText(tr("▶ دبا کر آواز سنیں، پھر منتخب کریں", "Tap ▶ to listen, then choose"), 13, OGoldDim, modifier = Modifier.fillMaxWidth())
                     ONBOARDING_RECITERS.mapNotNull { id -> AVAILABLE_RECITERS.firstOrNull { it.id == id } }.forEach { r ->
                         val selected = settings.reciterId == r.id
                         Surface(
@@ -214,7 +237,7 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
                                 Text(r.styleBadge.substringBefore(" •"), color = OGoldDim, fontSize = 10.sp)
                                 Spacer(Modifier.weight(1f))
                                 Column(horizontalAlignment = Alignment.End) {
-                                    ORText(r.nameUrdu.ifBlank { r.nameEnglish }, 15, Color.White, bold = true)
+                                    ORText(if (settings.uiLanguage == "en") r.nameEnglish else r.nameUrdu.ifBlank { r.nameEnglish }, 15, Color.White, bold = true)
                                     Text(r.nameEnglish, color = OGoldDim, fontSize = 10.sp)
                                 }
                                 if (selected) {
@@ -227,10 +250,10 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
                 }
 
                 else -> {
-                    ORText("لکھائی", 22, Color.White, bold = true, modifier = Modifier.fillMaxWidth())
+                    ORText(tr("لکھائی", "Text"), 22, Color.White, bold = true, modifier = Modifier.fillMaxWidth())
                     Surface(shape = RoundedCornerShape(14.dp), color = OTile, modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.padding(12.dp), horizontalAlignment = Alignment.End) {
-                            ORText("عربی متن کا سائز: ${settings.arabicFontSize}", 14, OGoldDim)
+                            ORText(tr("عربی متن کا سائز: ${settings.arabicFontSize}", "Arabic text size: ${settings.arabicFontSize}"), 14, OGoldDim)
                             Text(
                                 "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
                                 fontFamily = UthmanicHafsFontFamily,
@@ -251,7 +274,7 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
                     }
                     Surface(shape = RoundedCornerShape(14.dp), color = OTile, modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.padding(12.dp), horizontalAlignment = Alignment.End) {
-                            ORText("پوری ایپ کی لکھائی", 14, OGoldDim)
+                            ORText(tr("پوری ایپ کی لکھائی", "Text size in the whole app"), 14, OGoldDim)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 TEXT_SCALE_OPTIONS.forEach { (scale, label) ->
                                     val on = kotlin.math.abs(settings.textScale - scale) < 0.01f
@@ -263,7 +286,7 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
                                         modifier = Modifier.weight(1f).testTag("onboarding_scale_$label")
                                     ) {
                                         ORText(
-                                            label, 14, if (on) ODark else OGold, bold = true,
+                                            textScaleLabel(label, settings.uiLanguage == "en"), 14, if (on) ODark else OGold, bold = true,
                                             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), center = true
                                         )
                                     }
@@ -273,8 +296,8 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
                     }
                     if (Build.VERSION.SDK_INT >= 33) {
                         OptionCard(
-                            title = "🔔 اطلاعات کی اجازت دیں",
-                            sub = "نماز کے اوقات، آج کی آیت اور رمضان میں سحری و افطار کی یاد دہانی",
+                            title = tr("🔔 اطلاعات کی اجازت دیں", "🔔 Allow notifications"),
+                            sub = tr("نماز کے اوقات، آج کی آیت اور رمضان میں سحری و افطار کی یاد دہانی", "Prayer times, ayah of the day, and sehri / iftar reminders in Ramadan"),
                             selected = false,
                             tag = "onboarding_notifications"
                         ) { notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) }
@@ -288,7 +311,7 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
         Row(modifier = Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             if (step > 0) {
                 Surface(onClick = { step-- }, shape = RoundedCornerShape(14.dp), color = OTile, modifier = Modifier.testTag("onboarding_back")) {
-                    ORText("پیچھے", 15, OGoldDim, modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp))
+                    ORText(tr("پیچھے", "Back"), 15, OGoldDim, modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp))
                 }
             }
             Spacer(Modifier.weight(1f))
@@ -302,7 +325,7 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
                 modifier = Modifier.testTag("onboarding_next")
             ) {
                 ORText(
-                    if (step < 3) "آگے  ←" else "شروع کریں ✓", 16, ODark, bold = true,
+                    if (step < 3) tr("آگے  ←", "Next  →") else tr("شروع کریں ✓", "Start ✓"), 16, ODark, bold = true,
                     modifier = Modifier.padding(horizontal = 26.dp, vertical = 6.dp)
                 )
             }
@@ -342,12 +365,12 @@ private fun ORText(
     Text(
         text = text,
         modifier = modifier,
-        fontFamily = JameelNooriNastaleeqFontFamily,
+        fontFamily = if (text.hasRtlScript()) JameelNooriNastaleeqFontFamily else null,
         fontSize = size.sp,
         lineHeight = (size * 1.55f).sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         color = color,
-        textAlign = if (center) TextAlign.Center else TextAlign.Right,
-        style = TextStyle(textDirection = TextDirection.Rtl)
+        textAlign = if (center) TextAlign.Center else if (text.hasRtlScript()) TextAlign.Right else TextAlign.Start,
+        style = TextStyle(textDirection = if (text.hasRtlScript()) TextDirection.Rtl else TextDirection.Ltr)
     )
 }

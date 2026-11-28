@@ -136,24 +136,30 @@ object RamadanMode {
 
     // ── duas (authentic, with references) ────────────────────────────────────────
 
-    data class Dua(val arabic: String, val urdu: String, val ref: String)
+    data class Dua(val arabic: String, val urdu: String, val ref: String, val english: String = "", val refEn: String = "")
 
     val IFTAR_DUAS = listOf(
         Dua(
             "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
             "پیاس بجھ گئی، رگیں تر ہو گئیں اور اجر ثابت ہو گیا، ان شاء اللہ",
-            "سنن ابی داؤد: 2357"
+            "سنن ابی داؤد: 2357",
+            "The thirst has gone, the veins are moist, and the reward is certain, if Allah wills",
+            "Sunan Abi Dawud 2357"
         ),
         Dua(
             "اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ",
             "اے اللہ! میں نے تیرے لیے روزہ رکھا اور تیرے رزق سے افطار کیا",
-            "سنن ابی داؤد: 2358"
+            "سنن ابی داؤد: 2358",
+            "O Allah, for You I fasted and with Your provision I break my fast",
+            "Sunan Abi Dawud 2358"
         )
     )
 
     val SEHRI_HADITH = Dua(
         "تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً",
         "سحری کھاؤ، کیونکہ سحری میں برکت ہے",
-        "صحیح بخاری: 1923، صحیح مسلم: 1095"
+        "صحیح بخاری: 1923، صحیح مسلم: 1095",
+        "Take sehri, for there is blessing in sehri",
+        "Sahih al-Bukhari 1923, Sahih Muslim 1095"
     )
 }

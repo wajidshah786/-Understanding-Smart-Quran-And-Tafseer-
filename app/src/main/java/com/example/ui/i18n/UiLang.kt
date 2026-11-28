@@ -1,0 +1,40 @@
+package com.example.ui.i18n
+
+import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
+
+/**
+ * Feature #31: interface language (اردو / English) for the app's own labels. The Quran,
+ * its translations and tafsir are content and are not affected.
+ *
+ * In Compose: `tr("اردو", "English")`. Outside Compose (notifications, widget): [UiLang.isEnglish].
+ */
+val LocalEnglishUi = staticCompositionLocalOf { false }
+
+@Composable
+@ReadOnlyComposable
+fun tr(ur: String, en: String): String = if (LocalEnglishUi.current) en else ur
+
+@Composable
+@ReadOnlyComposable
+fun isEnglishUi(): Boolean = LocalEnglishUi.current
+
+object UiLang {
+    const val KEY = "ui_language"
+    const val URDU = "ur"
+    const val ENGLISH = "en"
+
+    fun isEnglish(context: Context): Boolean =
+        context.getSharedPreferences("quran_app_settings", Context.MODE_PRIVATE).getString(KEY, URDU) == ENGLISH
+
+    /** Plain (non-Compose) pick. */
+    fun pick(context: Context, ur: String, en: String): String = if (isEnglish(context)) en else ur
+}
+
+/** True if the text contains Arabic-script letters (Urdu / Arabic) → lay it out right-to-left. */
+fun String.hasRtlScript(): Boolean = any {
+    it in '؀'..'ۿ' || it in 'ݐ'..'ݿ' || it in 'ࢠ'..'ࣿ' ||
+        it in 'ﭐ'..'﷿' || it in 'ﹰ'..'﻿'
+}

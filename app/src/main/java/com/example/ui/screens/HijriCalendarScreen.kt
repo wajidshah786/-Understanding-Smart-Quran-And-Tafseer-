@@ -45,10 +45,12 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.components.IbadatColors
 import com.example.ui.components.IbadatTopBar
 import com.example.ui.theme.JameelNooriNastaleeqFontFamily
+import com.example.ui.i18n.hasRtlScript
 import com.example.util.HijriDates
 import com.example.util.HijriDates.HDate
 
 private val WEEKDAYS_UR = listOf("اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ")
+private val WEEKDAYS_EN = listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
 private val GREG_MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 internal fun gregorianLabel(epochDay: Long): String {
@@ -60,6 +62,8 @@ internal fun gregorianLabel(epochDay: Long): String {
 @Composable
 fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
     val context = LocalContext.current
+    val en = com.example.ui.i18n.isEnglishUi()
+    val weekdays = if (en) WEEKDAYS_EN else WEEKDAYS_UR
     var adjust by remember { mutableIntStateOf(HijriDates.adjustment(context)) }
     val todayEpoch = remember { HijriDates.todayEpochDay() }
     val todayH = remember(adjust) { HijriDates.fromEpochDay(todayEpoch, adjust) }
@@ -83,7 +87,7 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize().background(IbadatColors.Cream)) {
         IbadatTopBar(
-            titleUr = "اسلامی کیلنڈر • Hijri Calendar",
+            titleUr = com.example.ui.i18n.tr("اسلامی کیلنڈر • Hijri Calendar", "Hijri Calendar"),
             subtitle = "Today • ${gregorianLabel(todayEpoch)}",
             onBack = onNavigateBack,
             backTag = "hijri_back_button"
@@ -103,9 +107,9 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
                         MonthArrow("‹", "hijri_next_month") { shiftMonth(1) }
                         Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                "${HijriDates.MONTHS_UR[viewMonth - 1]} ${viewYear}ھ",
+                                if (en) "${HijriDates.MONTHS_EN[viewMonth - 1]} $viewYear AH" else "${HijriDates.MONTHS_UR[viewMonth - 1]} ${viewYear}ھ",
                                 color = IbadatColors.GoldBright,
-                                fontFamily = JameelNooriNastaleeqFontFamily,
+                                fontFamily = if (en) null else JameelNooriNastaleeqFontFamily,
                                 fontSize = 19.sp,
                                 lineHeight = 26.sp,
                                 fontWeight = FontWeight.Bold
@@ -133,7 +137,7 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
                     ) {
                         Column(modifier = Modifier.padding(6.dp)) {
                             Row(Modifier.fillMaxWidth()) {
-                                WEEKDAYS_UR.forEachIndexed { i, w ->
+                                weekdays.forEachIndexed { i, w ->
                                     Text(
                                         w,
                                         modifier = Modifier.weight(1f),
@@ -185,16 +189,16 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
                     border = BorderStroke(0.8.dp, IbadatColors.EmeraldLight.copy(alpha = 0.35f))
                 ) {
                     Column(modifier = Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.End) {
-                        UrduLine("${WEEKDAYS_UR[HijriDates.dayOfWeek(selected) - 1]}، ${HijriDates.format(h)}", 15, IbadatColors.EmeraldDark, bold = true)
+                        UrduLine("${weekdays[HijriDates.dayOfWeek(selected) - 1]}${if (en) ", " else "، "}${HijriDates.format(h, en)}", 15, IbadatColors.EmeraldDark, bold = true)
                         Text(gregorianLabel(selected), fontSize = 11.sp, color = IbadatColors.Muted)
                         events.forEach { e ->
                             Spacer(Modifier.height(4.dp))
-                            UrduLine("✦ ${e.titleUr}", 14, Color(0xFF92400E), bold = true)
-                            UrduLine(e.noteUr, 12, IbadatColors.Ink)
+                            UrduLine("✦ ${e.title(en)}", 14, Color(0xFF92400E), bold = true)
+                            UrduLine(e.note(en), 12, IbadatColors.Ink)
                         }
                         if (HijriDates.isAyyamulBeed(h)) {
                             Spacer(Modifier.height(4.dp))
-                            UrduLine("ایامِ بیض (۱۳، ۱۴، ۱۵) — ان دنوں کے روزے سنت ہیں", 12, IbadatColors.EmeraldLight)
+                            UrduLine(com.example.ui.i18n.tr("ایامِ بیض (۱۳، ۱۴، ۱۵) — ان دنوں کے روزے سنت ہیں", "White days (13, 14, 15) — fasting on them is sunnah"), 12, IbadatColors.EmeraldLight)
                         }
                     }
                 }
@@ -211,7 +215,7 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
                             Text("$daysToRamadan", color = IbadatColors.GoldBright, fontSize = 26.sp, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.width(10.dp))
                             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                                UrduLine("🌙 رمضان المبارک آنے میں دن باقی", 14, IbadatColors.GoldBright, bold = true)
+                                UrduLine(com.example.ui.i18n.tr("🌙 رمضان المبارک آنے میں دن باقی", "🌙 days until Ramadan"), 14, IbadatColors.GoldBright, bold = true)
                                 Text(
                                     "≈ ${gregorianLabel(todayEpoch + daysToRamadan)}",
                                     color = Color.White.copy(alpha = 0.8f),
@@ -225,7 +229,7 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
 
             // ── upcoming ──
             item(key = "upcoming_title") {
-                UrduLine("آنے والے اہم دن", 15, IbadatColors.EmeraldDark, bold = true, modifier = Modifier.fillMaxWidth())
+                UrduLine(com.example.ui.i18n.tr("آنے والے اہم دن", "Upcoming important days"), 15, IbadatColors.EmeraldDark, bold = true, modifier = Modifier.fillMaxWidth())
             }
             upcoming.forEach { u ->
                 item(key = "up_${u.hijri.year}_${u.event.month}_${u.event.day}") {
@@ -239,7 +243,7 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
                         Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Surface(shape = RoundedCornerShape(8.dp), color = if (u.daysLeft == 0L) IbadatColors.Gold else IbadatColors.Cream) {
                                 Text(
-                                    if (u.daysLeft == 0L) "آج" else "${u.daysLeft} دن",
+                                    if (u.daysLeft == 0L) com.example.ui.i18n.tr("آج", "Today") else com.example.ui.i18n.tr("${u.daysLeft} دن", "${u.daysLeft} days"),
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold,
@@ -248,11 +252,11 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
                             }
                             Spacer(Modifier.width(8.dp))
                             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                                UrduLine(u.event.titleUr, 14, IbadatColors.Ink, bold = true)
+                                UrduLine(u.event.title(en), 14, IbadatColors.Ink, bold = true)
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(gregorianLabel(u.epochDay), fontSize = 10.sp, color = IbadatColors.Muted)
                                     Text("  •  ", fontSize = 10.sp, color = IbadatColors.Muted)
-                                    Text(HijriDates.format(u.hijri), fontSize = 11.sp, color = IbadatColors.Muted)
+                                    Text(HijriDates.format(u.hijri, en), fontSize = 11.sp, color = IbadatColors.Muted)
                                 }
                             }
                         }
@@ -268,9 +272,12 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
                     border = BorderStroke(0.8.dp, IbadatColors.Gold.copy(alpha = 0.5f))
                 ) {
                     Column(modifier = Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.End) {
-                        UrduLine("چاند کے مطابق تاریخ درست کریں", 14, IbadatColors.EmeraldDark, bold = true)
+                        UrduLine(com.example.ui.i18n.tr("چاند کے مطابق تاریخ درست کریں", "Adjust the date to the moon sighting"), 14, IbadatColors.EmeraldDark, bold = true)
                         UrduLine(
-                            "یہ تاریخ ام القریٰ (مکہ) کے حساب سے ہے۔ پاکستان میں چاند اکثر ایک دن بعد نظر آتا ہے — اگر آپ کی مقامی تاریخ مختلف ہو تو یہاں درست کر لیں۔",
+                            com.example.ui.i18n.tr(
+                                "یہ تاریخ ام القریٰ (مکہ) کے حساب سے ہے۔ پاکستان میں چاند اکثر ایک دن بعد نظر آتا ہے — اگر آپ کی مقامی تاریخ مختلف ہو تو یہاں درست کر لیں۔",
+                                "Dates follow the Umm al-Qura (Makkah) calendar. In Pakistan the moon is often seen a day later — if your local date differs, adjust it here."
+                            ),
                             11, IbadatColors.Muted
                         )
                         Spacer(Modifier.height(6.dp))
@@ -381,16 +388,20 @@ internal fun UrduLine(
     bold: Boolean = false,
     modifier: Modifier = Modifier
 ) {
+    // Urdu: Nastaleeq, right-to-left, right-aligned. English (feature #31): normal font, left-to-right.
+    val rtl = text.hasRtlScript()
     Text(
         text = text,
         modifier = modifier,
-        fontFamily = JameelNooriNastaleeqFontFamily,
+        fontFamily = if (rtl) JameelNooriNastaleeqFontFamily else null,
         fontSize = size.sp,
-        lineHeight = (size * 1.55f).sp,
+        lineHeight = (size * if (rtl) 1.55f else 1.3f).sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         color = color,
         // Right, not End: with right-to-left text "End" means the LEFT edge
-        textAlign = TextAlign.Right,
-        style = androidx.compose.ui.text.TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Rtl)
+        textAlign = if (rtl) TextAlign.Right else TextAlign.Start,
+        style = androidx.compose.ui.text.TextStyle(
+            textDirection = if (rtl) androidx.compose.ui.text.style.TextDirection.Rtl else androidx.compose.ui.text.style.TextDirection.Ltr
+        )
     )
 }

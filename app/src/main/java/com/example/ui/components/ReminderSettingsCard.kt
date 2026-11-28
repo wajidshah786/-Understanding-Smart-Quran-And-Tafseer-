@@ -48,6 +48,7 @@ import com.example.notifications.PrayerAlarmScheduler
 @Composable
 fun ReminderSettingsCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val en = com.example.ui.i18n.isEnglishUi()
     var canNotify by remember { mutableStateOf(PrayerAlarmReceiver.canPostNotifications(context)) }
     var exactOk by remember { mutableStateOf(PrayerAlarmScheduler.canUseExactAlarms(context)) }
     var dailyAyah by remember { mutableStateOf(DailyReminderScheduler.isDailyAyahEnabled(context)) }
@@ -72,7 +73,7 @@ fun ReminderSettingsCard(modifier: Modifier = Modifier) {
 
     val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         canNotify = granted
-        if (!granted) Toast.makeText(context, "اطلاعات کی اجازت نہیں ملی", Toast.LENGTH_SHORT).show()
+        if (!granted) Toast.makeText(context, if (en) "Notification permission was not given" else "اطلاعات کی اجازت نہیں ملی", Toast.LENGTH_SHORT).show()
     }
 
     val green = Color(0xFF064E3B)
@@ -86,7 +87,7 @@ fun ReminderSettingsCard(modifier: Modifier = Modifier) {
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                "🔔 یاد دہانیاں (نماز، آج کی آیت، اذکار)",
+                com.example.ui.i18n.tr("🔔 یاد دہانیاں (نماز، آج کی آیت، اذکار)", "🔔 Reminders (prayers, ayah of the day, adhkar)"),
                 fontWeight = FontWeight.Bold, fontSize = 15.sp, color = green,
                 textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()
             )
@@ -99,7 +100,7 @@ fun ReminderSettingsCard(modifier: Modifier = Modifier) {
                         }
                     },
                     modifier = Modifier.fillMaxWidth().testTag("allow_notifications_button")
-                ) { Text("⚠️ اطلاعات بند ہیں — اجازت دیں", color = Color(0xFFB45309), fontWeight = FontWeight.Bold) }
+                ) { Text(com.example.ui.i18n.tr("⚠️ اطلاعات بند ہیں — اجازت دیں", "⚠️ Notifications are off — allow them"), color = Color(0xFFB45309), fontWeight = FontWeight.Bold) }
             }
 
             if (!exactOk && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -117,20 +118,20 @@ fun ReminderSettingsCard(modifier: Modifier = Modifier) {
                     modifier = Modifier.fillMaxWidth().testTag("allow_exact_alarm_button")
                 ) {
                     Text(
-                        "⏰ نماز کی اطلاع بالکل وقت پر چاہیے؟ اجازت دیں",
+                        com.example.ui.i18n.tr("⏰ نماز کی اطلاع بالکل وقت پر چاہیے؟ اجازت دیں", "⏰ Want prayer alerts on the exact minute? Allow it"),
                         color = green, fontSize = 13.sp, textAlign = TextAlign.Center
                     )
                 }
             }
 
-            ReminderSwitchRow("📖 آج کی آیت (روزانہ صبح 8 بجے)", dailyAyah, "daily_ayah_switch") {
+            ReminderSwitchRow(com.example.ui.i18n.tr("📖 آج کی آیت (روزانہ صبح 8 بجے)", "📖 Ayah of the day (every day at 8 am)"), dailyAyah, "daily_ayah_switch") {
                 dailyAyah = it
                 DailyReminderScheduler.setDailyAyahEnabled(context, it)
                 if (it && !canNotify && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                 }
             }
-            ReminderSwitchRow("🌄🌇 صبح و شام کے اذکار (فجر و عصر کے 30 منٹ بعد)", azkar, "azkar_switch") {
+            ReminderSwitchRow(com.example.ui.i18n.tr("🌄🌇 صبح و شام کے اذکار (فجر و عصر کے 30 منٹ بعد)", "🌄🌇 Morning & evening adhkar (30 min after Fajr and Asr)"), azkar, "azkar_switch") {
                 azkar = it
                 DailyReminderScheduler.setAzkarEnabled(context, it)
                 if (it && !canNotify && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -151,14 +152,15 @@ fun ReminderSettingsCard(modifier: Modifier = Modifier) {
                         PrayerAlarmReceiver.showPrayerNotification(context, next?.prayerId ?: "Fajr")
                         Toast.makeText(
                             context,
-                            next?.let { "آزمائشی اطلاع بھیج دی • اگلی نماز ${it.nameUrdu}: ${it.timeFormatted}" }
+                            if (en) next?.let { "Test notification sent • next prayer ${it.prayerId}: ${it.timeFormatted}" } ?: "Test notification sent"
+                            else next?.let { "آزمائشی اطلاع بھیج دی • اگلی نماز ${it.nameUrdu}: ${it.timeFormatted}" }
                                 ?: "آزمائشی اطلاع بھیج دی",
                             Toast.LENGTH_LONG
                         ).show()
                     }
                 },
                 modifier = Modifier.fillMaxWidth().testTag("test_notification_button")
-            ) { Text("🔔 آزمائشی اطلاع بھیجیں", color = green) }
+            ) { Text(com.example.ui.i18n.tr("🔔 آزمائشی اطلاع بھیجیں", "🔔 Send a test notification"), color = green) }
         }
     }
 }

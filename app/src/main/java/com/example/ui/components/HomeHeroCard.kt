@@ -74,17 +74,19 @@ fun HomeHeroCard(
             PrayerAlarmScheduler.upcoming(context, now).filter { it.prayerId != "Sunrise" }.minByOrNull { it.atMillis }
         }
     }
-    val cityName by produceState(initialValue = "") {
+    val en = com.example.ui.i18n.isEnglishUi()
+    val cityName by produceState(initialValue = "", en) {
         value = withContext(Dispatchers.Default) {
-            PrayerAlarmScheduler.activeCity(context).nameUrdu.substringBefore(" (")
+            val city = PrayerAlarmScheduler.activeCity(context)
+            (if (en) city.name else city.nameUrdu).substringBefore(" (")
         }
     }
 
     val greeting = when (Calendar.getInstance().apply { timeInMillis = now }.get(Calendar.HOUR_OF_DAY)) {
-        in 4..11 -> "صبح بخیر"
-        in 12..15 -> "دوپہر بخیر"
-        in 16..19 -> "شام بخیر"
-        else -> "شب بخیر"
+        in 4..11 -> if (en) "Good morning" else "صبح بخیر"
+        in 12..15 -> if (en) "Good afternoon" else "دوپہر بخیر"
+        in 16..19 -> if (en) "Good evening" else "شام بخیر"
+        else -> if (en) "Good night" else "شب بخیر"
     }
 
     Surface(
@@ -114,7 +116,7 @@ fun HomeHeroCard(
                         modifier = Modifier.testTag("home_hero_mushaf_button")
                     ) {
                         Text(
-                            "📖 مصحف",
+                            if (en) "📖 Mushaf" else "📖 مصحف",
                             color = HeroDeep, fontWeight = FontWeight.Bold, fontSize = 13.sp,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                         )
@@ -130,7 +132,7 @@ fun HomeHeroCard(
 
                 // Row 2: greeting + dates
                 Text(
-                    "السلام علیکم • $greeting",
+                    if (en) "Assalamu Alaikum • $greeting" else "السلام علیکم • $greeting",
                     color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp,
                     textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()
                 )
@@ -166,15 +168,16 @@ fun HomeHeroCard(
                     ) {
                         Column(horizontalAlignment = Alignment.Start) {
                             Text(
-                                n?.let { remainingText(it.atMillis - now) } ?: "—",
+                                n?.let { remainingText(it.atMillis - now, en) } ?: "—",
                                 color = HeroGold, fontWeight = FontWeight.Bold, fontSize = 15.sp
                             )
-                            Text("باقی", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
+                            Text(if (en) "left" else "باقی", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
                         }
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                             Text(
-                                n?.let { "اگلی نماز: ${it.nameUrdu}" } ?: "نماز کے اوقات",
+                                if (en) n?.let { "Next prayer: ${it.prayerId}" } ?: "Prayer times"
+                                else n?.let { "اگلی نماز: ${it.nameUrdu}" } ?: "نماز کے اوقات",
                                 color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp
                             )
                             Text(
@@ -193,11 +196,19 @@ fun HomeHeroCard(
     }
 }
 
-/** "2 گھنٹے 15 منٹ" / "15 منٹ" / "ابھی" */
-internal fun remainingText(millis: Long): String {
+/** "2 گھنٹے 15 منٹ" / "15 منٹ" / "ابھی" (English interface: "2h 15m" / "15 min" / "now") */
+internal fun remainingText(millis: Long, en: Boolean = false): String {
     val totalMin = (millis / 60_000L).coerceAtLeast(0)
     val h = totalMin / 60
     val m = totalMin % 60
+    if (en) {
+        return when {
+            totalMin < 1 -> "now"
+            h == 0L -> "$m min"
+            m == 0L -> "${h}h"
+            else -> "${h}h ${m}m"
+        }
+    }
     return when {
         totalMin < 1 -> "ابھی"
         h == 0L -> "$m منٹ"

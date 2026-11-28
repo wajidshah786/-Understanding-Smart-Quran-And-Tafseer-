@@ -34,10 +34,13 @@ data class AppSettings(
     val navBarStyle: String = "LiquidGlass",
     val navBarPalette: String = "EmeraldCrystal",
     /** Feature #30: whole-app text size (1.0 normal, 1.12 large, 1.25 extra large). */
-    val textScale: Float = 1.0f
+    val textScale: Float = 1.0f,
+    /** Feature #31: "ur" or "en" — language of the app's own labels (not of the Quran text). */
+    val uiLanguage: String = "ur"
 )
 
 class AppSettingsManager(context: Context) {
+    private val appContext: Context = context.applicationContext
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences("quran_app_settings", Context.MODE_PRIVATE)
 
@@ -155,7 +158,8 @@ class AppSettingsManager(context: Context) {
                 geminiModel = prefs.getString("gemini_model", "gemini-3.5-flash") ?: "gemini-3.5-flash",
                 navBarStyle = prefs.getString("nav_bar_style_v3", "LiquidGlass") ?: "LiquidGlass",
                 navBarPalette = prefs.getString("nav_bar_palette_v3", "EmeraldCrystal") ?: "EmeraldCrystal",
-                textScale = prefs.getFloat("text_scale", 1.0f).coerceIn(1.0f, 1.3f)
+                textScale = prefs.getFloat("text_scale", 1.0f).coerceIn(1.0f, 1.3f),
+                uiLanguage = if (prefs.getString("ui_language", "ur") == "en") "en" else "ur"
             )
         }
     }
@@ -316,6 +320,14 @@ class AppSettingsManager(context: Context) {
         val s = scale.coerceIn(1.0f, 1.3f)
         prefs.edit().putFloat("text_scale", s).apply()
         _settings.value = _settings.value.copy(textScale = s)
+    }
+
+    fun setUiLanguage(lang: String) {
+        val l = if (lang == "en") "en" else "ur"
+        prefs.edit().putString("ui_language", l).apply()
+        _settings.value = _settings.value.copy(uiLanguage = l)
+        // Notifications and the home-screen widget read the language themselves: redraw the widget
+        com.example.widget.PrayerAyahWidget.updateAll(appContext)
     }
 
     fun setNavBarStyle(style: String) {

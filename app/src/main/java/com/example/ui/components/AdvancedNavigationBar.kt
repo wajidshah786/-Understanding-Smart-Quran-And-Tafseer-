@@ -493,7 +493,9 @@ private val NAV_STYLE_OPTIONS = listOf(
     NavStyleOption("Spotlight", "Prism Beam", "پرزم بیم", Icons.Filled.WbIridescent)
 )
 
-private fun getUrduLabelForScreen(screen: Screen): String = when (screen) {
+// English interface (feature #31): no Urdu line under the icons, the English label is shown larger
+@Composable
+private fun getUrduLabelForScreen(screen: Screen): String = if (com.example.ui.i18n.isEnglishUi()) "" else when (screen) {
     Screen.Home -> "ہوم"
     Screen.Paras -> "٣٠ پارے"
     Screen.Library -> "لائبریری"
@@ -2663,7 +2665,7 @@ private fun RoyalMihrabTabSlot(
             Text(
                 text = item.label,
                 style = TextStyle(
-                    fontSize = 8.sp,
+                    fontSize = if (urduLabel.isEmpty()) 10.5.sp else 8.sp,
                     fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
                     platformStyle = PlatformTextStyle(includeFontPadding = false)
                 ),
@@ -2845,6 +2847,7 @@ private fun CurvedFloatingOrbNavigationBar(
                     else -> Icons.Filled.AutoAwesome
                 },
                 urduLabel = when {
+                    com.example.ui.i18n.isEnglishUi() -> ""
                     isCommandHubExpanded -> "بند"
                     centerContext.isHubDestination -> centerContext.urduTitle
                     else -> "مرکز"
@@ -3011,7 +3014,7 @@ private fun CurvedOrbSlotItem(
             Text(
                 text = englishLabel,
                 style = TextStyle(
-                    fontSize = 7.8.sp,
+                    fontSize = if (urduLabel.isEmpty()) 10.5.sp else 7.8.sp,
                     fontWeight = if (isSelected) FontWeight.ExtraBold else FontWeight.Medium,
                     platformStyle = PlatformTextStyle(includeFontPadding = false)
                 ),

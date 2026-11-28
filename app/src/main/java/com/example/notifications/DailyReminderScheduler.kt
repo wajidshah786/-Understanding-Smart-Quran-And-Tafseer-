@@ -63,15 +63,28 @@ object DailyReminderScheduler {
         return DAILY_AYAT[dayIndex % DAILY_AYAT.size]
     }
 
-    data class DailyAyah(val surah: Int, val ayah: Int, val arabic: String, val urdu: String, val surahNameUrdu: String)
+    data class DailyAyah(
+        val surah: Int,
+        val ayah: Int,
+        val arabic: String,
+        val urdu: String,
+        val surahNameUrdu: String,
+        val english: String = "",
+        val surahNameEn: String = ""
+    ) {
+        /** Translation in the interface language (feature #31); Urdu when there is no English. */
+        fun translation(englishUi: Boolean) = if (englishUi && english.isNotBlank()) english else urdu
+        fun surahName(englishUi: Boolean) = if (englishUi && surahNameEn.isNotBlank()) surahNameEn else surahNameUrdu
+    }
 
     /** Today's ayah with Arabic + Urdu from the bundled data, or null if it could not be read. */
     fun todaysAyah(now: Long = System.currentTimeMillis()): DailyAyah? = try {
         val (s, a) = todaysAyahRef(now)
         val ayah = QuranOfflineDataLoader.getAyahsForSurah(s).firstOrNull { it.ayahNumber == a }
-        val surahName = com.example.data.dataset.SurahDataset.allSurahs.firstOrNull { it.number == s }?.nameArabic ?: ""
+        val surahInfo = com.example.data.dataset.SurahDataset.allSurahs.firstOrNull { it.number == s }
+        val surahName = surahInfo?.nameArabic ?: ""
         ayah?.takeIf { it.textArabic.isNotBlank() }?.let {
-            DailyAyah(s, a, it.textArabic, it.translationUrdu, surahName)
+            DailyAyah(s, a, it.textArabic, it.translationUrdu, surahName, it.translation, surahInfo?.nameEnglish ?: "")
         }
     } catch (e: Exception) {
         SafeLog.ignored("DailyReminderScheduler.todaysAyah", e)
@@ -151,6 +164,8 @@ object DailyReminderScheduler {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val now = System.currentTimeMillis()
+        val en = com.example.ui.i18n.UiLang.isEnglish(context)
+        val nl = Char(10).toString() // line break
         val builder = when (kind) {
             KIND_RAMADAN_CHECK -> return // only re-schedules (done by the receiver)
             KIND_SEHRI -> {
@@ -159,11 +174,11 @@ object DailyReminderScheduler {
                 val left = ((t.sehriEnd - now) / 60_000L).coerceAtLeast(0)
                 val h = RamadanMode.SEHRI_HADITH
                 NotificationCompat.Builder(context, AppNotificationChannels.RAMADAN)
-                    .setContentTitle("🌙 سحری — ختم ہونے میں $left منٹ")
-                    .setContentText("ختمِ سحری: ${t.sehriText}")
+                    .setContentTitle(if (en) "🌙 Sehri — ends in $left min" else "🌙 سحری — ختم ہونے میں $left منٹ")
+                    .setContentText(if (en) "Sehri ends at ${t.sehriText}" else "ختمِ سحری: ${t.sehriText}")
                     .setStyle(
                         NotificationCompat.BigTextStyle()
-                            .bigText("ختمِ سحری: ${t.sehriText} ($left منٹ باقی)\n\n${h.arabic}\n${h.urdu} — ${h.ref}")
+                            .bigText(if (en) "Sehri ends at ${t.sehriText} ($left min left)$nl$nl${h.arabic}$nl${h.english} — ${h.refEn}" else "ختمِ سحری: ${t.sehriText} ($left منٹ باقی)\n\n${h.arabic}\n${h.urdu} — ${h.ref}")
                     )
             }
             KIND_IFTAR -> {
@@ -171,23 +186,29 @@ object DailyReminderScheduler {
                 val roza = RamadanMode.cardState(context, now).rozaNumber
                 val d = RamadanMode.IFTAR_DUAS.first()
                 NotificationCompat.Builder(context, AppNotificationChannels.RAMADAN)
-                    .setContentTitle("🌇 افطار کا وقت ہو گیا" + if (roza > 0) " • روزہ $roza" else "")
+                    .setContentTitle(
+                        if (en) "🌇 It is time for iftar" + (if (roza > 0) " • fast $roza" else "")
+                        else "🌇 افطار کا وقت ہو گیا" + if (roza > 0) " • روزہ $roza" else ""
+                    )
                     .setContentText(d.arabic)
-                    .setStyle(NotificationCompat.BigTextStyle().bigText("${d.arabic}\n${d.urdu}\n— ${d.ref}"))
+                    .setStyle(NotificationCompat.BigTextStyle().bigText(if (en) "${d.arabic}$nl${d.english}$nl— ${d.refEn}" else "${d.arabic}\n${d.urdu}\n— ${d.ref}"))
             }
             KIND_AYAH -> {
                 val a = todaysAyah() ?: return
                 NotificationCompat.Builder(context, AppNotificationChannels.DAILY_AYAH)
-                    .setContentTitle("📖 آج کی آیت • ${a.surahNameUrdu} ${a.surah}:${a.ayah}")
-                    .setContentText(a.urdu)
-                    .setStyle(NotificationCompat.BigTextStyle().bigText("${a.arabic}\n\n${a.urdu}"))
+                    .setContentTitle(
+                        if (en) "📖 Ayah of the day • ${a.surahName(true)} ${a.surah}:${a.ayah}"
+                        else "📖 آج کی آیت • ${a.surahNameUrdu} ${a.surah}:${a.ayah}"
+                    )
+                    .setContentText(a.translation(en))
+                    .setStyle(NotificationCompat.BigTextStyle().bigText(if (en) "${a.arabic}$nl$nl${a.translation(true)}" else "${a.arabic}\n\n${a.urdu}"))
             }
             KIND_AZKAR_MORNING -> NotificationCompat.Builder(context, AppNotificationChannels.AZKAR)
-                .setContentTitle("🌄 صبح کے اذکار")
-                .setContentText("آیت الکرسی، تین قل اور صبح کی دعائیں پڑھنے کا وقت")
+                .setContentTitle(if (en) "🌄 Morning adhkar" else "🌄 صبح کے اذکار")
+                .setContentText(if (en) "Time for Ayat al-Kursi, the three Quls and the morning duas" else "آیت الکرسی، تین قل اور صبح کی دعائیں پڑھنے کا وقت")
             else -> NotificationCompat.Builder(context, AppNotificationChannels.AZKAR)
-                .setContentTitle("🌇 شام کے اذکار")
-                .setContentText("آیت الکرسی، تین قل اور شام کی دعائیں پڑھنے کا وقت")
+                .setContentTitle(if (en) "🌇 Evening adhkar" else "🌇 شام کے اذکار")
+                .setContentText(if (en) "Time for Ayat al-Kursi, the three Quls and the evening duas" else "آیت الکرسی، تین قل اور شام کی دعائیں پڑھنے کا وقت")
         }
         val n = builder.setSmallIcon(R.drawable.ic_stat_mosque)
             .setContentIntent(open)

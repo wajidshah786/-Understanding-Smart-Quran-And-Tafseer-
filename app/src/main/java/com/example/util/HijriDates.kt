@@ -31,7 +31,16 @@ object HijriDates {
         "رمضان المبارک", "شوال المکرم", "ذوالقعدہ", "ذوالحجہ"
     )
 
+    val MONTHS_EN = listOf(
+        "Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani",
+        "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Sha'ban",
+        "Ramadan", "Shawwal", "Dhu al-Qadah", "Dhu al-Hijjah"
+    )
+
     const val RAMADAN = 9
+
+    /** Right-to-left mark (written as a code so it is visible in the source). */
+    private val RLM = Char(0x200F)
 
     // ── user adjustment ─────────────────────────────────────────────────────────
 
@@ -89,9 +98,13 @@ object HijriDates {
      * right-to-left mark: a line that begins with a number would otherwise be laid out left-to-right
      * and show the parts in the wrong order.
      */
-    fun format(h: HDate): String = "‏${h.day} ${MONTHS_UR[h.month - 1]} ${h.year}ھ"
+    fun format(h: HDate, english: Boolean = false): String =
+        if (english) "${h.day} ${MONTHS_EN[h.month - 1]} ${h.year} AH"
+        else "${RLM}${h.day} ${MONTHS_UR[h.month - 1]} ${h.year}ھ"
 
-    fun formatToday(context: Context): String = format(today(context))
+    /** Today's date in the interface language (feature #31). */
+    fun formatToday(context: Context): String =
+        format(today(context), com.example.ui.i18n.UiLang.isEnglish(context))
 
     /**
      * Gregorian epoch day on which Hijri date [h] falls (with the same [adjust]), or null if that
@@ -148,23 +161,33 @@ object HijriDates {
 
     // ── important days ──────────────────────────────────────────────────────────
 
-    data class IslamicDay(val month: Int, val day: Int, val titleUr: String, val noteUr: String)
+    data class IslamicDay(
+        val month: Int,
+        val day: Int,
+        val titleUr: String,
+        val noteUr: String,
+        val titleEn: String = "",
+        val noteEn: String = ""
+    ) {
+        fun title(english: Boolean) = if (english && titleEn.isNotEmpty()) titleEn else titleUr
+        fun note(english: Boolean) = if (english && noteEn.isNotEmpty()) noteEn else noteUr
+    }
 
     /** Widely observed dates. Exact days depend on moon sighting (see the adjustment setting). */
     val IMPORTANT_DAYS = listOf(
-        IslamicDay(1, 1, "اسلامی نیا سال", "یکم محرم الحرام"),
-        IslamicDay(1, 10, "یومِ عاشور", "۱۰ محرم — عاشوراء کا روزہ (ساتھ ۹ یا ۱۱ محرم کا بھی)"),
-        IslamicDay(3, 12, "۱۲ ربیع الاول", "پاکستان میں عید میلاد النبی ﷺ کی سرکاری تعطیل"),
-        IslamicDay(7, 27, "۲۷ رجب", "عام طور پر شبِ معراج اس رات منائی جاتی ہے"),
-        IslamicDay(8, 15, "۱۵ شعبان", "شبِ برات — ۱۴ اور ۱۵ شعبان کی درمیانی رات"),
-        IslamicDay(9, 1, "آغازِ رمضان", "پہلا روزہ"),
-        IslamicDay(9, 21, "آخری عشرہ", "طاق راتوں (۲۱، ۲۳، ۲۵، ۲۷، ۲۹) میں لیلۃ القدر تلاش کریں"),
-        IslamicDay(9, 27, "۲۷ ویں شب", "رمضان کی طاق رات"),
-        IslamicDay(10, 1, "عید الفطر", "یکم شوال"),
-        IslamicDay(12, 1, "عشرہ ذوالحجہ", "سال کے افضل ترین دس دن"),
-        IslamicDay(12, 8, "حج کا آغاز", "یوم الترویہ — حجاج منیٰ روانہ"),
-        IslamicDay(12, 9, "یومِ عرفہ", "حج کا رکنِ اعظم؛ غیر حاجیوں کے لیے روزہ"),
-        IslamicDay(12, 10, "عید الاضحیٰ", "۱۰ ذوالحجہ — قربانی"),
+        IslamicDay(1, 1, "اسلامی نیا سال", "یکم محرم الحرام", "Islamic New Year", "1st of Muharram"),
+        IslamicDay(1, 10, "یومِ عاشور", "۱۰ محرم — عاشوراء کا روزہ (ساتھ ۹ یا ۱۱ محرم کا بھی)", "Day of Ashura", "10 Muharram — fast of Ashura (with the 9th or 11th)"),
+        IslamicDay(3, 12, "۱۲ ربیع الاول", "پاکستان میں عید میلاد النبی ﷺ کی سرکاری تعطیل", "12 Rabi al-Awwal", "Public holiday in Pakistan (Eid Milad-un-Nabi ﷺ)"),
+        IslamicDay(7, 27, "۲۷ رجب", "عام طور پر شبِ معراج اس رات منائی جاتی ہے", "27 Rajab", "Commonly observed as the night of Mi'raj"),
+        IslamicDay(8, 15, "۱۵ شعبان", "شبِ برات — ۱۴ اور ۱۵ شعبان کی درمیانی رات", "15 Sha'ban", "Shab-e-Barat — the night between 14 and 15 Sha'ban"),
+        IslamicDay(9, 1, "آغازِ رمضان", "پہلا روزہ", "Ramadan begins", "First fast"),
+        IslamicDay(9, 21, "آخری عشرہ", "طاق راتوں (۲۱، ۲۳، ۲۵، ۲۷، ۲۹) میں لیلۃ القدر تلاش کریں", "Last ten nights", "Seek Laylat al-Qadr in the odd nights (21, 23, 25, 27, 29)"),
+        IslamicDay(9, 27, "۲۷ ویں شب", "رمضان کی طاق رات", "27th night", "An odd night of Ramadan"),
+        IslamicDay(10, 1, "عید الفطر", "یکم شوال", "Eid al-Fitr", "1st of Shawwal"),
+        IslamicDay(12, 1, "عشرہ ذوالحجہ", "سال کے افضل ترین دس دن", "First ten days of Dhu al-Hijjah", "The best ten days of the year"),
+        IslamicDay(12, 8, "حج کا آغاز", "یوم الترویہ — حجاج منیٰ روانہ", "Hajj begins", "Day of Tarwiyah — pilgrims go to Mina"),
+        IslamicDay(12, 9, "یومِ عرفہ", "حج کا رکنِ اعظم؛ غیر حاجیوں کے لیے روزہ", "Day of Arafah", "The main pillar of Hajj; a fast for those not on Hajj"),
+        IslamicDay(12, 10, "عید الاضحیٰ", "۱۰ ذوالحجہ — قربانی", "Eid al-Adha", "10 Dhu al-Hijjah — sacrifice"),
     )
 
     fun eventsOn(h: HDate): List<IslamicDay> = IMPORTANT_DAYS.filter { it.month == h.month && it.day == h.day }

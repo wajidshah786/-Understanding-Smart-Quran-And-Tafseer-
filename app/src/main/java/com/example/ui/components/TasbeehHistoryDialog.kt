@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.i18n.hasRtlScript
+import com.example.ui.i18n.tr
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -68,13 +70,13 @@ fun TasbeehHistoryDialog(dhikrLabels: Map<String, String>, onDismiss: () -> Unit
                     .padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Label("📊 ذکر کی تاریخ", 17, IbadatColors.EmeraldDark, bold = true, modifier = Modifier.fillMaxWidth())
+                Label(tr("📊 ذکر کی تاریخ", "📊 Dhikr history"), 17, IbadatColors.EmeraldDark, bold = true, modifier = Modifier.fillMaxWidth())
 
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Stat("بہترین دن", best?.second?.toString() ?: "—", Modifier.weight(1f))
-                    Stat("🔥 لگاتار دن", "$streak", Modifier.weight(1f))
-                    Stat("7 دن", "$week", Modifier.weight(1f))
-                    Stat("آج", "$todayCount", Modifier.weight(1f))
+                    Stat(tr("بہترین دن", "Best day"), best?.second?.toString() ?: "—", Modifier.weight(1f))
+                    Stat(tr("🔥 لگاتار دن", "🔥 Streak"), "$streak", Modifier.weight(1f))
+                    Stat(tr("7 دن", "7 days"), "$week", Modifier.weight(1f))
+                    Stat(tr("آج", "Today"), "$todayCount", Modifier.weight(1f))
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -86,19 +88,19 @@ fun TasbeehHistoryDialog(dhikrLabels: Map<String, String>, onDismiss: () -> Unit
                             modifier = Modifier.testTag("tasbeeh_range_$r")
                         ) {
                             Label(
-                                "$r دن", 12, if (range == r) IbadatColors.GoldBright else IbadatColors.Ink, bold = true,
+                                tr("$r دن", "$r days"), 12, if (range == r) IbadatColors.GoldBright else IbadatColors.Ink, bold = true,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 1.dp)
                             )
                         }
                     }
                     Spacer(Modifier.weight(1f))
-                    Label("روزانہ ذکر", 14, IbadatColors.EmeraldDark, bold = true)
+                    Label(tr("روزانہ ذکر", "Daily dhikr"), 14, IbadatColors.EmeraldDark, bold = true)
                 }
 
                 BarChart(days, today, showValues = range == 7)
 
                 if (perDhikr.isNotEmpty()) {
-                    Label("ہر ذکر کی کل تعداد", 14, IbadatColors.EmeraldDark, bold = true, modifier = Modifier.fillMaxWidth())
+                    Label(tr("ہر ذکر کی کل تعداد", "Total for each dhikr"), 14, IbadatColors.EmeraldDark, bold = true, modifier = Modifier.fillMaxWidth())
                     perDhikr.forEach { (key, n) ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("%,d".format(n), fontWeight = FontWeight.Bold, fontSize = 15.sp, color = IbadatColors.EmeraldDark)
@@ -113,10 +115,10 @@ fun TasbeehHistoryDialog(dhikrLabels: Map<String, String>, onDismiss: () -> Unit
                         }
                     }
                 } else {
-                    Label("ابھی کوئی ذکر محفوظ نہیں — تسبیح پڑھیں تو یہاں روزانہ کا ریکارڈ بنے گا", 12, IbadatColors.Muted, modifier = Modifier.fillMaxWidth())
+                    Label(tr("ابھی کوئی ذکر محفوظ نہیں — تسبیح پڑھیں تو یہاں روزانہ کا ریکارڈ بنے گا", "No dhikr saved yet — count with the tasbeeh and your daily record appears here"), 12, IbadatColors.Muted, modifier = Modifier.fillMaxWidth())
                 }
 
-                TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("بند کریں") }
+                TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text(tr("بند کریں", "Close")) }
             }
         }
     }
@@ -200,13 +202,13 @@ private fun Label(text: String, size: Int, color: Color, bold: Boolean = false, 
     Text(
         text = text,
         modifier = modifier,
-        fontFamily = JameelNooriNastaleeqFontFamily,
+        fontFamily = if (text.hasRtlScript()) JameelNooriNastaleeqFontFamily else null,
         fontSize = size.sp,
         lineHeight = (size * 1.45f).sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         color = color,
-        textAlign = TextAlign.Right,
+        textAlign = if (text.hasRtlScript()) TextAlign.Right else TextAlign.Start,
         maxLines = 2,
-        style = TextStyle(textDirection = TextDirection.Rtl)
+        style = TextStyle(textDirection = if (text.hasRtlScript()) TextDirection.Rtl else TextDirection.Ltr)
     )
 }

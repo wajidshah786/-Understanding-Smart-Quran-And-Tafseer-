@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import com.example.ui.i18n.hasRtlScript
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -77,7 +78,7 @@ fun IbadatTopBar(
                 Text(
                     text = titleUr,
                     style = TextStyle(
-                        fontFamily = JameelNooriNastaleeqFontFamily,
+                        fontFamily = if (titleUr.hasRtlScript()) JameelNooriNastaleeqFontFamily else null,
                         fontSize = 15.sp,
                         lineHeight = 19.sp,
                         fontWeight = FontWeight.Bold,

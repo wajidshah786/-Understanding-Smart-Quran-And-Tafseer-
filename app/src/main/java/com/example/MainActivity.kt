@@ -100,6 +100,10 @@ class MainActivity : ComponentActivity() {
                 var showOnboarding by remember {
                     mutableStateOf(!com.example.data.local.OnboardingState.isDone(context))
                 }
+                // Feature #31: interface language for every screen below
+                androidx.compose.runtime.CompositionLocalProvider(
+                    com.example.ui.i18n.LocalEnglishUi provides (settings.uiLanguage == "en")
+                ) {
                 if (showOnboarding) {
                     OnboardingScreen(
                         settingsManager = settingsManager,
@@ -113,6 +117,7 @@ class MainActivity : ComponentActivity() {
                         agentViewModel = agentViewModel,
                         settingsManager = settingsManager
                     )
+                }
                 }
             }
         }

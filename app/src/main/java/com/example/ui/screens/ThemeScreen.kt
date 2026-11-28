@@ -401,6 +401,13 @@ fun ThemeScreen(
                 }
             }
 
+            // 2a. Interface language (feature #31)
+            LanguageCard(
+                english = settings.uiLanguage == "en",
+                preset = activePreset,
+                onSelect = { settingsManager.setUiLanguage(it) }
+            )
+
             // 2b. Whole-app text size (feature #30)
             TextSizeCard(
                 current = settings.textScale,
@@ -839,6 +846,13 @@ fun ThemePresetCardItem(
 /** Feature #30: one tap makes every text in the app larger (for elderly readers / weak eyesight). */
 internal val TEXT_SCALE_OPTIONS = listOf(1.0f to "عام", 1.12f to "بڑا", 1.25f to "بہت بڑا")
 
+/** English names of the text sizes, same order as [TEXT_SCALE_OPTIONS]. */
+internal fun textScaleLabel(label: String, english: Boolean): String = if (!english) label else when (label) {
+    "عام" -> "Normal"
+    "بڑا" -> "Large"
+    else -> "Extra large"
+}
+
 @Composable
 private fun TextSizeCard(current: Float, preset: AppThemePreset, onSelect: (Float) -> Unit) {
     Surface(
@@ -850,7 +864,7 @@ private fun TextSizeCard(current: Float, preset: AppThemePreset, onSelect: (Floa
     ) {
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp), horizontalAlignment = Alignment.End) {
             Text(
-                text = "لکھائی کا سائز • Text size",
+                text = com.example.ui.i18n.tr("لکھائی کا سائز • Text size", "Text size"),
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontFamily = JameelNooriNastaleeqFontFamily,
                     fontSize = 16.sp,
@@ -859,8 +873,11 @@ private fun TextSizeCard(current: Float, preset: AppThemePreset, onSelect: (Floa
                 color = preset.textPrimaryColor
             )
             Text(
-                text = "پوری ایپ کی لکھائی بڑی کریں — آنکھوں پر آسان",
-                style = MaterialTheme.typography.bodySmall.copy(fontFamily = JameelNooriNastaleeqFontFamily, fontSize = 13.sp),
+                text = com.example.ui.i18n.tr("پوری ایپ کی لکھائی بڑی کریں — آنکھوں پر آسان", "Make all text in the app larger — easier on the eyes"),
+                style = MaterialTheme.typography.bodySmall.copy(
+                    fontFamily = if (com.example.ui.i18n.isEnglishUi()) null else JameelNooriNastaleeqFontFamily,
+                    fontSize = 13.sp
+                ),
                 color = preset.textPrimaryColor.copy(alpha = 0.76f)
             )
             Spacer(Modifier.height(6.dp))
@@ -882,14 +899,68 @@ private fun TextSizeCard(current: Float, preset: AppThemePreset, onSelect: (Floa
                                 color = if (selected) Color(0xFFFFE082) else preset.textPrimaryColor
                             )
                             Text(
-                                label,
-                                fontFamily = JameelNooriNastaleeqFontFamily,
+                                textScaleLabel(label, com.example.ui.i18n.isEnglishUi()),
+                                fontFamily = if (com.example.ui.i18n.isEnglishUi()) null else JameelNooriNastaleeqFontFamily,
                                 fontSize = 13.sp,
                                 color = if (selected) Color(0xFFFFE082) else preset.textPrimaryColor
                             )
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Feature #31: language of the app's own labels (the Quran text and translations stay as chosen). */
+@Composable
+private fun LanguageCard(english: Boolean, preset: AppThemePreset, onSelect: (String) -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = if (preset.isDark) preset.cardSurfaceColor else Color(0xFFFFFDF8),
+        border = BorderStroke(1.2.dp, Color(0xFFD4AF37).copy(alpha = 0.65f)),
+        shadowElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth().testTag("language_card")
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            listOf("en" to "English", "ur" to "اردو").forEach { (code, label) ->
+                val selected = (code == "en") == english
+                Surface(
+                    onClick = { onSelect(code) },
+                    shape = RoundedCornerShape(10.dp),
+                    color = if (selected) preset.headerColor else Color.Transparent,
+                    border = BorderStroke(1.dp, Color(0xFFD4AF37)),
+                    modifier = Modifier.testTag("ui_language_$code")
+                ) {
+                    Text(
+                        label,
+                        fontFamily = if (code == "ur") JameelNooriNastaleeqFontFamily else null,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (selected) Color(0xFFFFE082) else preset.textPrimaryColor,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                    )
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    if (english) "App language" else "ایپ کی زبان • Language",
+                    fontFamily = if (english) null else JameelNooriNastaleeqFontFamily,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = preset.textPrimaryColor
+                )
+                Text(
+                    if (english) "Quran translation is set separately" else "قرآن کا ترجمہ الگ سے منتخب ہوتا ہے",
+                    fontFamily = if (english) null else JameelNooriNastaleeqFontFamily,
+                    fontSize = 12.sp,
+                    color = preset.textPrimaryColor.copy(alpha = 0.76f)
+                )
             }
         }
     }

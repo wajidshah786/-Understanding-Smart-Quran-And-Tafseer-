@@ -14,15 +14,15 @@ import com.example.util.HijriDates
 object QazaStore {
     const val PREFS = "qaza_prefs"
 
-    data class Prayer(val id: String, val nameUr: String, val noteUr: String = "")
+    data class Prayer(val id: String, val nameUr: String, val noteUr: String = "", val nameEn: String = "", val noteEn: String = "")
 
     val PRAYERS = listOf(
-        Prayer("fajr", "فجر"),
-        Prayer("dhuhr", "ظہر"),
-        Prayer("asr", "عصر"),
-        Prayer("maghrib", "مغرب"),
-        Prayer("isha", "عشاء"),
-        Prayer("witr", "وتر", "حنفی فقہ میں واجب")
+        Prayer("fajr", "فجر", nameEn = "Fajr"),
+        Prayer("dhuhr", "ظہر", nameEn = "Dhuhr"),
+        Prayer("asr", "عصر", nameEn = "Asr"),
+        Prayer("maghrib", "مغرب", nameEn = "Maghrib"),
+        Prayer("isha", "عشاء", nameEn = "Isha"),
+        Prayer("witr", "وتر", "حنفی فقہ میں واجب", "Witr", "Wajib in Hanafi fiqh")
     )
 
     private fun p(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -106,6 +106,20 @@ object QazaStore {
     fun daysToFinish(c: Context, perDay: Int = dailyTarget(c)): Int {
         val most = prayersFor(c).maxOfOrNull { remaining(c, it.id) } ?: 0
         return (most + perDay - 1) / perDay
+    }
+
+    /** "2 years 3 months" / "1 month 15 days" (English interface). */
+    fun durationEn(days: Int): String {
+        if (days <= 0) return "0 days"
+        val y = days / 365
+        val m = (days % 365) / 30
+        val d = (days % 365) % 30
+        fun unit(n: Int, w: String) = "$n $w" + if (n == 1) "" else "s"
+        return buildList {
+            if (y > 0) add(unit(y, "year"))
+            if (m > 0) add(unit(m, "month"))
+            if (y == 0 && d > 0) add(unit(d, "day"))
+        }.joinToString(" ")
     }
 
     /** "2 سال 3 ماہ" / "45 دن" for a number of days. */

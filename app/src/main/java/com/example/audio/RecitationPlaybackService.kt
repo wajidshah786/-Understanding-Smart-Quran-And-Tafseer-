@@ -105,7 +105,10 @@ class RecitationPlaybackService : Service() {
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_mosque)
             .setContentTitle(title)
-            .setContentText(st.reciterNameUrdu.ifBlank { st.reciterName })
+            .setContentText(
+                if (com.example.ui.i18n.UiLang.isEnglish(this)) st.reciterName.ifBlank { st.reciterNameUrdu }
+                else st.reciterNameUrdu.ifBlank { st.reciterName }
+            )
             .setContentIntent(open)
             .setDeleteIntent(action(ACTION_STOP, 5)) // swiping it away (when paused) stops recitation
             .setOngoing(st.isPlaying || st.isBuffering)
@@ -114,7 +117,12 @@ class RecitationPlaybackService : Service() {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
             .addAction(0, "⏮", action(ACTION_PREV, 1))
-            .addAction(0, if (st.isPlaying) "⏸ روکیں" else "▶ چلائیں", action(ACTION_TOGGLE, 2))
+            .addAction(
+                0,
+                if (com.example.ui.i18n.UiLang.isEnglish(this)) { if (st.isPlaying) "⏸ Pause" else "▶ Play" }
+                else { if (st.isPlaying) "⏸ روکیں" else "▶ چلائیں" },
+                action(ACTION_TOGGLE, 2)
+            )
             .addAction(0, "⏭", action(ACTION_NEXT, 3))
             .addAction(0, "✕", action(ACTION_STOP, 4))
             .build()

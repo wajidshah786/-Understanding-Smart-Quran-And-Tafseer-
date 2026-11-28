@@ -63,12 +63,12 @@ fun DailyAyahHomeCard(onOpenAyah: (Int, Int) -> Unit, modifier: Modifier = Modif
             ) {
                 Surface(shape = RoundedCornerShape(10.dp), color = AyahGreen) {
                     Text(
-                        "${a.surahNameUrdu} ${a.surah}:${a.ayah}",
+                        "${a.surahName(com.example.ui.i18n.isEnglishUi())} ${a.surah}:${a.ayah}",
                         color = Color(0xFFFDE68A), fontSize = 12.sp,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
                     )
                 }
-                Text("📖 آج کی آیت", color = AyahGreen, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text(com.example.ui.i18n.tr("📖 آج کی آیت", "📖 Ayah of the day"), color = AyahGreen, fontWeight = FontWeight.Bold, fontSize = 16.sp)
             }
             Text(
                 text = a.arabic,
@@ -84,19 +84,26 @@ fun DailyAyahHomeCard(onOpenAyah: (Int, Int) -> Unit, modifier: Modifier = Modif
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth()
             )
-            if (a.urdu.isNotBlank()) {
+            val englishUi = com.example.ui.i18n.isEnglishUi()
+            val meaning = a.translation(englishUi)
+            val meaningRtl = meaning == a.urdu
+            if (meaning.isNotBlank()) {
                 Text(
-                    text = a.urdu,
-                    style = TextStyle(textDirection = TextDirection.Rtl, fontSize = 13.5.sp, lineHeight = 23.sp),
+                    text = meaning,
+                    style = TextStyle(
+                        textDirection = if (meaningRtl) TextDirection.Rtl else TextDirection.Ltr,
+                        fontSize = 13.5.sp,
+                        lineHeight = if (meaningRtl) 23.sp else 19.sp
+                    ),
                     color = Color(0xFF3F3F2E),
-                    textAlign = TextAlign.Right,
+                    textAlign = if (meaningRtl) TextAlign.Right else TextAlign.Left,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
             Text(
-                "مکمل پڑھیں ←",
+                com.example.ui.i18n.tr("مکمل پڑھیں ←", "Read in full →"),
                 color = AyahGold, fontWeight = FontWeight.Bold, fontSize = 12.sp,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Left

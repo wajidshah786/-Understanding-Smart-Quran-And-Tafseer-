@@ -41,9 +41,17 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 
         fun showPrayerNotification(context: Context, prayerId: String) {
             if (!canPostNotifications(context)) return
+            val en = com.example.ui.i18n.UiLang.isEnglish(context)
             val name = URDU_NAMES[prayerId] ?: prayerId
-            val city = PrayerAlarmScheduler.activeCity(context).nameUrdu
-            val (title, body) = if (prayerId == "Sunrise") {
+            val activeCity = PrayerAlarmScheduler.activeCity(context)
+            val city = if (en) activeCity.name else activeCity.nameUrdu
+            val (title, body) = if (en) {
+                if (prayerId == "Sunrise") {
+                    "🌅 Sunrise" to "The sun is rising — praying now is disliked (makruh). ($city)"
+                } else {
+                    "🕌 It is time for $prayerId prayer" to "$city — حَیَّ عَلَی الصَّلَاة"
+                }
+            } else if (prayerId == "Sunrise") {
                 "🌅 طلوعِ آفتاب" to "سورج طلوع ہو رہا ہے — اس وقت نماز مکروہ ہے۔ ($city)"
             } else {
                 "🕌 نمازِ $name کا وقت ہو گیا" to "$city — حَیَّ عَلَی الصَّلَاة"

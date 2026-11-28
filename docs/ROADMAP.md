@@ -71,7 +71,7 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 | 28 | Home screen widget: agli namaz + ulti ginti, Hijri tareekh, shehar, aaj ki ayat (Urdu) — har namaz ke baad khud update | ⚠️ |
 | 29 | Backup / Restore: ek file (bookmarks, notes, progress, quiz, qaza, Ramadan, tasbeeh, hifz, settings) — merge, API key/GPS kabhi nahi | ⚠️ |
 | 30 | Bari likhawat ka mode (poori app: عام / بڑا / بہت بڑا — Theme screen aur onboarding mein) | ⚠️ |
-| 31 | English interface | ⏳ |
+| 31 | English interface (main hisse): Theme screen / onboarding mein زبان; bottom bar, Home, naye screens, notifications, widget. Baqi purane screens abhi Urdu/dono | ⚠️ |
 
 ## Andar ki behtari
 | # | Kaam | Haalat |

@@ -53,6 +53,7 @@ private const val ROZA_ID = "roza"
 @Composable
 fun QazaScreen(onNavigateBack: () -> Unit) {
     val context = LocalContext.current
+    val en = com.example.ui.i18n.isEnglishUi()
     // Bumped after every change so the counts below are read again from the store
     var version by remember { mutableIntStateOf(0) }
     val prayers = remember { QazaStore.prayersFor(context) }
@@ -72,7 +73,7 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize().background(IbadatColors.Cream)) {
         IbadatTopBar(
-            titleUr = "قضا نمازیں • Qaza Tracker",
+            titleUr = com.example.ui.i18n.tr("قضا نمازیں • Qaza Tracker", "Qaza Tracker"),
             subtitle = "Missed prayers & fasts — saved only on this phone",
             onBack = onNavigateBack,
             backTag = "qaza_back_button"
@@ -95,9 +96,9 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                                 modifier = Modifier.testTag("qaza_total")
                             )
                             Spacer(Modifier.weight(1f))
-                            UrduLine("کل باقی قضا نمازیں", 16, IbadatColors.GoldBright, bold = true)
+                            UrduLine(com.example.ui.i18n.tr("کل باقی قضا نمازیں", "Qaza prayers remaining"), 16, IbadatColors.GoldBright, bold = true)
                         }
-                        UrduLine("آج ادا کیں: $doneToday  •  اب تک ادا: $doneAll", 12, Color.White)
+                        UrduLine(com.example.ui.i18n.tr("آج ادا کیں: $doneToday  •  اب تک ادا: $doneAll", "Prayed today: $doneToday  •  all time: $doneAll"), 12, Color.White)
                         if (total > 0) {
                             Spacer(Modifier.height(4.dp))
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -117,9 +118,9 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                                     }
                                 }
                                 Spacer(Modifier.weight(1f))
-                                UrduLine("روزانہ ہر نماز کی:", 12, IbadatColors.GoldBright)
+                                UrduLine(com.example.ui.i18n.tr("روزانہ ہر نماز کی:", "Per prayer each day:"), 12, IbadatColors.GoldBright)
                             }
-                            UrduLine("اس رفتار سے تقریباً ${QazaStore.durationUr(days)} میں مکمل", 13, Color.White, bold = true)
+                            UrduLine(com.example.ui.i18n.tr("اس رفتار سے تقریباً ${QazaStore.durationUr(days)} میں مکمل", "At this pace: about ${QazaStore.durationEn(days)}"), 13, Color.White, bold = true)
                         }
                     }
                 }
@@ -131,13 +132,13 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                     val n = remember(version) { QazaStore.remaining(context, pr.id) }
                     QazaRow(
                         id = pr.id,
-                        nameUr = pr.nameUr,
-                        noteUr = pr.noteUr,
+                        nameUr = if (en) pr.nameEn else pr.nameUr,
+                        noteUr = if (en) pr.noteEn else pr.noteUr,
                         count = n,
                         onPrayed = {
                             if (QazaStore.markPrayed(context, pr.id)) {
                                 version++
-                                Toast.makeText(context, "${pr.nameUr} کی ایک قضا ادا — اللہ قبول فرمائے", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, if (en) "One ${pr.nameEn} qaza prayed — may Allah accept it" else "${pr.nameUr} کی ایک قضا ادا — اللہ قبول فرمائے", Toast.LENGTH_SHORT).show()
                             }
                         },
                         onPlus = { QazaStore.add(context, pr.id, 1); version++ },
@@ -153,10 +154,10 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                 val fromRamadan = remember(version) { RamadanMode.allMissed(context) }
                 QazaRow(
                     id = ROZA_ID,
-                    nameUr = "روزے",
-                    noteUr = if (fromRamadan > 0) "رمضان ریکارڈ سے: $fromRamadan" else "",
+                    nameUr = com.example.ui.i18n.tr("روزے", "Fasts"),
+                    noteUr = if (fromRamadan > 0) com.example.ui.i18n.tr("رمضان ریکارڈ سے: $fromRamadan", "From Ramadan record: $fromRamadan") else "",
                     count = n,
-                    doneLabel = "✓ رکھا",
+                    doneLabel = com.example.ui.i18n.tr("✓ رکھا", "✓ Kept"),
                     onPrayed = { if (QazaStore.markRozaKept(context)) version++ },
                     onPlus = { QazaStore.addRoza(context, 1); version++ },
                     onMinus = { QazaStore.addRoza(context, -1); version++ },
@@ -172,13 +173,13 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                     border = BorderStroke(0.8.dp, IbadatColors.Gold.copy(alpha = 0.5f))
                 ) {
                     Column(modifier = Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.End) {
-                        UrduLine("حساب لگائیں", 15, IbadatColors.EmeraldDark, bold = true)
-                        UrduLine("کتنے عرصے کی نمازیں قضا ہوئیں؟ (مثلاً بالغ ہونے کے بعد کے سال)", 12, IbadatColors.Muted)
+                        UrduLine(com.example.ui.i18n.tr("حساب لگائیں", "Calculate"), 15, IbadatColors.EmeraldDark, bold = true)
+                        UrduLine(com.example.ui.i18n.tr("کتنے عرصے کی نمازیں قضا ہوئیں؟ (مثلاً بالغ ہونے کے بعد کے سال)", "How long were prayers missed? (e.g. years after reaching puberty)"), 12, IbadatColors.Muted)
                         Spacer(Modifier.height(4.dp))
-                        Stepper("سال", calcYears, 0..60, "calc_years") { calcYears = it }
-                        Stepper("ماہ", calcMonths, 0..11, "calc_months") { calcMonths = it }
+                        Stepper(com.example.ui.i18n.tr("سال", "Years"), calcYears, 0..60, "calc_years") { calcYears = it }
+                        Stepper(com.example.ui.i18n.tr("ماہ", "Months"), calcMonths, 0..11, "calc_months") { calcMonths = it }
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            UrduLine("ہر سال کے رمضان کے 30 روزے بھی شامل کریں", 12, IbadatColors.Ink)
+                            UrduLine(com.example.ui.i18n.tr("ہر سال کے رمضان کے 30 روزے بھی شامل کریں", "Also add 30 Ramadan fasts per year"), 12, IbadatColors.Ink)
                             Checkbox(checked = calcFasts, onCheckedChange = { calcFasts = it }, modifier = Modifier.testTag("calc_fasts"))
                         }
                         Surface(
@@ -188,7 +189,7 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                             modifier = Modifier.testTag("calc_add")
                         ) {
                             UrduLine(
-                                "+ ہر نماز میں ${calcYears * 365 + calcMonths * 30} شامل کریں",
+                                com.example.ui.i18n.tr("+ ہر نماز میں ${calcYears * 365 + calcMonths * 30} شامل کریں", "+ Add ${calcYears * 365 + calcMonths * 30} to each prayer"),
                                 13, IbadatColors.GoldBright, bold = true,
                                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 2.dp)
                             )
@@ -201,9 +202,12 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
             item(key = "note") {
                 Surface(shape = RoundedCornerShape(14.dp), color = Color(0xFFFFF8E1)) {
                     Column(modifier = Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.End) {
-                        UrduLine("رہنمائی", 14, Color(0xFF92400E), bold = true)
+                        UrduLine(com.example.ui.i18n.tr("رہنمائی", "Guidance"), 14, Color(0xFF92400E), bold = true)
                         UrduLine(
-                            "جب قضا نمازیں زیادہ ہوں اور دن یاد نہ ہوں تو نیت میں یوں کہا جا سکتا ہے: \"میرے ذمے جو سب سے پہلی فجر (یا ظہر وغیرہ) کی قضا ہے، وہ ادا کرتا/کرتی ہوں\"۔ مزید مسائل کے لیے کسی مستند عالم سے رجوع کریں۔",
+                            com.example.ui.i18n.tr(
+                                "جب قضا نمازیں زیادہ ہوں اور دن یاد نہ ہوں تو نیت میں یوں کہا جا سکتا ہے: \"میرے ذمے جو سب سے پہلی فجر (یا ظہر وغیرہ) کی قضا ہے، وہ ادا کرتا/کرتی ہوں\"۔ مزید مسائل کے لیے کسی مستند عالم سے رجوع کریں۔",
+                                "When there are many qaza prayers and the days are not remembered, one may intend: 'the first Fajr (or Dhuhr etc.) qaza that I owe'. For other questions ask a qualified scholar."
+                            ),
                             12, IbadatColors.Ink
                         )
                     }
@@ -213,7 +217,7 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
             item(key = "reset") {
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     TextButton(onClick = { showReset = true }, modifier = Modifier.testTag("qaza_reset")) {
-                        Text("سب صفر کریں", color = Color(0xFFB91C1C))
+                        Text(com.example.ui.i18n.tr("سب صفر کریں", "Reset all"), color = Color(0xFFB91C1C))
                     }
                 }
             }
@@ -223,10 +227,10 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
 
     editId?.let { id ->
         var text by remember(id) { mutableStateOf(QazaStore.remaining(context, id).toString()) }
-        val name = QazaStore.PRAYERS.firstOrNull { it.id == id }?.nameUr.orEmpty()
+        val name = QazaStore.PRAYERS.firstOrNull { it.id == id }?.let { if (en) it.nameEn else it.nameUr }.orEmpty()
         AlertDialog(
             onDismissRequest = { editId = null },
-            title = { UrduLine("$name — باقی قضا لکھیں", 15, IbadatColors.EmeraldDark, bold = true, modifier = Modifier.fillMaxWidth()) },
+            title = { UrduLine(com.example.ui.i18n.tr("$name — باقی قضا لکھیں", "$name — enter qaza remaining"), 15, IbadatColors.EmeraldDark, bold = true, modifier = Modifier.fillMaxWidth()) },
             text = {
                 OutlinedTextField(
                     value = text,
@@ -240,9 +244,9 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                 TextButton(onClick = {
                     QazaStore.setRemaining(context, id, text.toIntOrNull() ?: 0)
                     editId = null; version++
-                }) { Text("محفوظ کریں") }
+                }) { Text(com.example.ui.i18n.tr("محفوظ کریں", "Save")) }
             },
-            dismissButton = { TextButton(onClick = { editId = null }) { Text("واپس") } }
+            dismissButton = { TextButton(onClick = { editId = null }) { Text(com.example.ui.i18n.tr("واپس", "Back")) } }
         )
     }
 
@@ -250,11 +254,16 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
         val perPrayer = calcYears * 365 + calcMonths * 30
         AlertDialog(
             onDismissRequest = { confirmCalc = false },
-            title = { UrduLine("تصدیق کریں", 15, IbadatColors.EmeraldDark, bold = true, modifier = Modifier.fillMaxWidth()) },
+            title = { UrduLine(com.example.ui.i18n.tr("تصدیق کریں", "Confirm"), 15, IbadatColors.EmeraldDark, bold = true, modifier = Modifier.fillMaxWidth()) },
             text = {
                 UrduLine(
-                    "ہر نماز (${prayers.joinToString("، ") { it.nameUr }}) میں $perPrayer قضا شامل ہوں گی" +
-                        if (calcFasts && calcYears > 0) "، اور ${calcYears * 30} روزے۔" else "۔",
+                    if (en) {
+                        "$perPrayer qaza will be added to each prayer (${prayers.joinToString(", ") { it.nameEn }})" +
+                            if (calcFasts && calcYears > 0) ", and ${calcYears * 30} fasts." else "."
+                    } else {
+                        "ہر نماز (${prayers.joinToString("، ") { it.nameUr }}) میں $perPrayer قضا شامل ہوں گی" +
+                            if (calcFasts && calcYears > 0) "، اور ${calcYears * 30} روزے۔" else "۔"
+                    },
                     13, IbadatColors.Ink, modifier = Modifier.fillMaxWidth()
                 )
             },
@@ -262,24 +271,24 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                 TextButton(onClick = {
                     QazaStore.addPeriod(context, calcYears, calcMonths, calcFasts)
                     calcYears = 0; calcMonths = 0; confirmCalc = false; version++
-                }, modifier = Modifier.testTag("calc_confirm")) { Text("شامل کریں") }
+                }, modifier = Modifier.testTag("calc_confirm")) { Text(com.example.ui.i18n.tr("شامل کریں", "Add")) }
             },
-            dismissButton = { TextButton(onClick = { confirmCalc = false }) { Text("واپس") } }
+            dismissButton = { TextButton(onClick = { confirmCalc = false }) { Text(com.example.ui.i18n.tr("واپس", "Back")) } }
         )
     }
 
     if (showReset) {
         AlertDialog(
             onDismissRequest = { showReset = false },
-            title = { UrduLine("سب صفر کریں؟", 15, Color(0xFFB91C1C), bold = true, modifier = Modifier.fillMaxWidth()) },
-            text = { UrduLine("تمام نمازوں اور ہاتھ سے لکھے روزوں کی گنتی صفر ہو جائے گی (رمضان ریکارڈ کے قضا روزے وہیں سے بدلیں)۔ یہ واپس نہیں ہو سکتا۔", 13, IbadatColors.Ink, modifier = Modifier.fillMaxWidth()) },
+            title = { UrduLine(com.example.ui.i18n.tr("سب صفر کریں؟", "Reset everything?"), 15, Color(0xFFB91C1C), bold = true, modifier = Modifier.fillMaxWidth()) },
+            text = { UrduLine(com.example.ui.i18n.tr("تمام نمازوں اور ہاتھ سے لکھے روزوں کی گنتی صفر ہو جائے گی (رمضان ریکارڈ کے قضا روزے وہیں سے بدلیں)۔ یہ واپس نہیں ہو سکتا۔", "All prayer counts and hand-added fasts go back to zero (fasts from the Ramadan record are changed there). This cannot be undone."), 13, IbadatColors.Ink, modifier = Modifier.fillMaxWidth()) },
             confirmButton = {
                 TextButton(onClick = {
                     QazaStore.resetAll(context)
                     showReset = false; version++
-                }) { Text("ہاں، صفر کریں", color = Color(0xFFB91C1C)) }
+                }) { Text(com.example.ui.i18n.tr("ہاں، صفر کریں", "Yes, reset"), color = Color(0xFFB91C1C)) }
             },
-            dismissButton = { TextButton(onClick = { showReset = false }) { Text("واپس") } }
+            dismissButton = { TextButton(onClick = { showReset = false }) { Text(com.example.ui.i18n.tr("واپس", "Back")) } }
         )
     }
 }
@@ -290,7 +299,7 @@ private fun QazaRow(
     nameUr: String,
     noteUr: String,
     count: Int,
-    doneLabel: String = "✓ ادا کی",
+    doneLabel: String = com.example.ui.i18n.tr("✓ ادا کی", "✓ Prayed"),
     onPrayed: () -> Unit,
     onPlus: () -> Unit,
     onMinus: () -> Unit,

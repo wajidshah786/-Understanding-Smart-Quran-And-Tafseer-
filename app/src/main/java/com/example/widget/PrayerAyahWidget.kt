@@ -74,23 +74,32 @@ class PrayerAyahWidget : AppWidgetProvider() {
 
         internal fun buildViews(ctx: Context, next: PrayerAlarmScheduler.Upcoming?, now: Long): RemoteViews {
             val v = RemoteViews(ctx.packageName, R.layout.widget_prayer_ayah)
+            val en = com.example.ui.i18n.UiLang.isEnglish(ctx)
             if (next != null) {
-                v.setTextViewText(R.id.widget_prayer, "🕌 اگلی نماز: ${next.nameUrdu} • ${next.timeFormatted}")
+                v.setTextViewText(
+                    R.id.widget_prayer,
+                    if (en) "🕌 Next: ${next.prayerId} • ${next.timeFormatted}" else "🕌 اگلی نماز: ${next.nameUrdu} • ${next.timeFormatted}"
+                )
                 // Chronometer counts down to the prayer by itself (no updates every second needed)
                 v.setChronometer(R.id.widget_countdown, SystemClock.elapsedRealtime() + (next.atMillis - now), null, true)
                 v.setChronometerCountDown(R.id.widget_countdown, true)
             } else {
-                v.setTextViewText(R.id.widget_prayer, "🕌 نماز کے اوقات")
+                v.setTextViewText(R.id.widget_prayer, if (en) "🕌 Prayer times" else "🕌 نماز کے اوقات")
             }
-            val city = PrayerAlarmScheduler.activeCity(ctx).nameUrdu
+            val activeCity = PrayerAlarmScheduler.activeCity(ctx)
+            val city = if (en) activeCity.name else activeCity.nameUrdu
             v.setTextViewText(R.id.widget_date, "${HijriDates.formatToday(ctx)} • $city")
 
             val ayah = DailyReminderScheduler.todaysAyah(now)
             if (ayah != null) {
-                v.setTextViewText(R.id.widget_ayah_ref, "📖 آج کی آیت • ${ayah.surahNameUrdu} ${ayah.surah}:${ayah.ayah}")
-                v.setTextViewText(R.id.widget_ayah_text, ayah.urdu)
+                v.setTextViewText(
+                    R.id.widget_ayah_ref,
+                    if (en) "📖 Ayah of the day • ${ayah.surahName(true)} ${ayah.surah}:${ayah.ayah}"
+                    else "📖 آج کی آیت • ${ayah.surahNameUrdu} ${ayah.surah}:${ayah.ayah}"
+                )
+                v.setTextViewText(R.id.widget_ayah_text, ayah.translation(en))
             } else {
-                v.setTextViewText(R.id.widget_ayah_ref, "📖 آج کی آیت")
+                v.setTextViewText(R.id.widget_ayah_ref, if (en) "📖 Ayah of the day" else "📖 آج کی آیت")
                 v.setTextViewText(R.id.widget_ayah_text, "")
             }
 

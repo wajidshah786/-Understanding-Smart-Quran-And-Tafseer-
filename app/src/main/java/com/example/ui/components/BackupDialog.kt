@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import com.example.ui.i18n.hasRtlScript
+import com.example.ui.i18n.tr
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -45,6 +47,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun BackupDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
+    val en = com.example.ui.i18n.isEnglishUi()
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
@@ -64,8 +67,8 @@ fun BackupDialog(onDismiss: () -> Unit) {
             }
             busy = false
             isError = !ok
-            message = if (ok) "✓ بیک اپ محفوظ ہو گیا۔ یہ فائل نئے فون میں \"بحال کریں\" سے واپس لائی جا سکتی ہے۔"
-            else "بیک اپ محفوظ نہیں ہو سکا — دوبارہ کوشش کریں۔"
+            message = if (ok && en) "✓ Backup saved. Use 'Restore' with this file on a new phone." else if (ok) "✓ بیک اپ محفوظ ہو گیا۔ یہ فائل نئے فون میں \"بحال کریں\" سے واپس لائی جا سکتی ہے۔"
+            else if (en) "The backup could not be saved — please try again." else "بیک اپ محفوظ نہیں ہو سکا — دوبارہ کوشش کریں۔"
         }
     }
 
@@ -86,12 +89,21 @@ fun BackupDialog(onDismiss: () -> Unit) {
             busy = false
             result.onSuccess { s ->
                 isError = false
-                message = "✓ بحال ہو گیا: ${s.bookmarksAdded} بک مارک، ${s.notesAdded} نوٹس، ${s.quizAdded} کوئز نتائج" +
-                    (if (s.progressRestored) "، پڑھنے کی جگہ" else "") + "، ${s.settingFiles} ترتیبات۔"
+                message = if (en) {
+                    "✓ Restored: ${s.bookmarksAdded} bookmarks, ${s.notesAdded} notes, ${s.quizAdded} quiz results" +
+                        (if (s.progressRestored) ", reading position" else "") + ", ${s.settingFiles} settings groups."
+                } else {
+                    "✓ بحال ہو گیا: ${s.bookmarksAdded} بک مارک، ${s.notesAdded} نوٹس، ${s.quizAdded} کوئز نتائج" +
+                        (if (s.progressRestored) "، پڑھنے کی جگہ" else "") + "، ${s.settingFiles} ترتیبات۔"
+                }
             }.onFailure { e ->
                 isError = true
-                message = if (e is BackupManager.BadBackupException) "یہ اس ایپ کی بیک اپ فائل نہیں ہے۔"
-                else "فائل نہیں پڑھی جا سکی — دوبارہ کوشش کریں۔"
+                message = when {
+                    e is BackupManager.BadBackupException && en -> "This is not a backup file of this app."
+                    e is BackupManager.BadBackupException -> "یہ اس ایپ کی بیک اپ فائل نہیں ہے۔"
+                    en -> "The file could not be read — please try again."
+                    else -> "فائل نہیں پڑھی جا سکی — دوبارہ کوشش کریں۔"
+                }
             }
         }
     }
@@ -99,25 +111,27 @@ fun BackupDialog(onDismiss: () -> Unit) {
     Dialog(onDismissRequest = { if (!busy) onDismiss() }) {
         Surface(shape = RoundedCornerShape(20.dp), color = IbadatColors.Ivory, modifier = Modifier.testTag("backup_dialog")) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.End) {
-                BLabel("💾 بیک اپ اور بحالی", 18, IbadatColors.EmeraldDark, bold = true)
+                BLabel(tr("💾 بیک اپ اور بحالی", "💾 Backup & restore"), 18, IbadatColors.EmeraldDark, bold = true)
                 BLabel(
-                    "بک مارکس، نوٹس، پڑھنے کی جگہ، کوئز، قضا نمازیں، رمضان و تسبیح کا ریکارڈ، حفظ اور ساری ترتیبات ایک فائل میں۔ " +
+                    if (en) "Bookmarks, notes, reading position, quiz, qaza prayers, Ramadan and tasbeeh records, hifz and all settings in one file. " +
+                        "You save the file yourself (Downloads or Google Drive) — the app uploads nothing."
+                    else "بک مارکس، نوٹس، پڑھنے کی جگہ، کوئز، قضا نمازیں، رمضان و تسبیح کا ریکارڈ، حفظ اور ساری ترتیبات ایک فائل میں۔ " +
                         "فائل آپ خود محفوظ کرتے ہیں (Downloads یا Google Drive) — ایپ کچھ اپ لوڈ نہیں کرتی۔",
                     12, IbadatColors.Muted
                 )
-                BigButton("⬆ بیک اپ بنائیں", "backup_save", enabled = !busy) {
+                BigButton(tr("⬆ بیک اپ بنائیں", "⬆ Create backup"), "backup_save", enabled = !busy) {
                     message = null; saveLauncher.launch(BackupManager.suggestedFileName())
                 }
-                BigButton("⬇ بیک اپ سے بحال کریں", "backup_restore", enabled = !busy, outlined = true) {
+                BigButton(tr("⬇ بیک اپ سے بحال کریں", "⬇ Restore from backup"), "backup_restore", enabled = !busy, outlined = true) {
                     message = null; openLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                 }
-                BLabel("بحال کرنے سے موجودہ بک مارکس / نوٹس نہیں مٹتے — صرف نئے شامل ہوتے ہیں۔", 11, IbadatColors.Muted)
+                BLabel(tr("بحال کرنے سے موجودہ بک مارکس / نوٹس نہیں مٹتے — صرف نئے شامل ہوتے ہیں۔", "Restoring never deletes your current bookmarks / notes — only missing ones are added."), 11, IbadatColors.Muted)
                 if (busy) CircularProgressIndicator(color = IbadatColors.EmeraldDark, modifier = Modifier.align(Alignment.CenterHorizontally))
                 message?.let {
                     BLabel(it, 13, if (isError) Color(0xFFB91C1C) else IbadatColors.EmeraldLight, bold = true, modifier = Modifier.testTag("backup_message"))
                 }
                 TextButton(onClick = onDismiss, enabled = !busy, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                    Text("بند کریں")
+                    Text(tr("بند کریں", "Close"))
                 }
             }
         }
@@ -146,12 +160,12 @@ private fun BLabel(text: String, size: Int, color: Color, bold: Boolean = false,
     Text(
         text = text,
         modifier = modifier,
-        fontFamily = JameelNooriNastaleeqFontFamily,
+        fontFamily = if (text.hasRtlScript()) JameelNooriNastaleeqFontFamily else null,
         fontSize = size.sp,
         lineHeight = (size * 1.55f).sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         color = color,
-        textAlign = if (center) TextAlign.Center else TextAlign.Right,
-        style = TextStyle(textDirection = TextDirection.Rtl)
+        textAlign = if (center) TextAlign.Center else if (text.hasRtlScript()) TextAlign.Right else TextAlign.Start,
+        style = TextStyle(textDirection = if (text.hasRtlScript()) TextDirection.Rtl else TextDirection.Ltr)
     )
 }
