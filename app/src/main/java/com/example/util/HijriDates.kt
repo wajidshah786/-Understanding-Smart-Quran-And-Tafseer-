@@ -79,7 +79,7 @@ object HijriDates {
     /** Hijri date of a Gregorian day, after shifting by [adjust] days. */
     fun fromEpochDay(epochDay: Long, adjust: Int = 0, useUmmAlQura: Boolean = Build.VERSION.SDK_INT >= 26): HDate {
         val d = epochDay + adjust
-        if (useUmmAlQura) {
+        if (useUmmAlQura && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             try {
                 return ummAlQura(d)
             } catch (e: Exception) {
@@ -136,6 +136,7 @@ object HijriDates {
         return if (fromEpochDay(first + 29, adjust, useUmmAlQura).day == 30) 30 else 29
     }
 
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.O)
     private fun ummAlQura(epochDay: Long): HDate {
         val h = java.time.chrono.HijrahDate.from(java.time.LocalDate.ofEpochDay(epochDay))
         return HDate(

@@ -453,7 +453,7 @@ fun SurahReaderScreen(
                                                     )
                                                 }
                                                 Text(
-                                                    text = "${surah?.translationEnglish ?: ""} • ⁨${surah?.numberOfAyahs ?: 0} آیات⁩ • ⁨پارہ ${surah?.juzStart ?: 1}⁩",
+                                                    text = "${surah?.translationEnglish ?: ""} • ${Char(0x2068)}${surah?.numberOfAyahs ?: 0} آیات${Char(0x2069)} • ${Char(0x2068)}پارہ ${surah?.juzStart ?: 1}${Char(0x2069)}",
                                                     style = MaterialTheme.typography.labelSmall.copy(
                                                         fontFamily = JameelNooriNastaleeqFontFamily,
                                                         fontSize = 11.5.sp,
@@ -1263,7 +1263,7 @@ fun SurahReaderScreen(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Text(
-                                        text = "$revLabel • ⁨${surah?.numberOfAyahs ?: 0} آیات⁩ • ⁨پارہ ${surah?.juzStart ?: 1}⁩",
+                                        text = "$revLabel • ${Char(0x2068)}${surah?.numberOfAyahs ?: 0} آیات${Char(0x2069)} • ${Char(0x2068)}پارہ ${surah?.juzStart ?: 1}${Char(0x2069)}",
                                         style = TextStyle(
                                             fontFamily = JameelNooriNastaleeqFontFamily,
                                             fontSize = 13.5.sp,

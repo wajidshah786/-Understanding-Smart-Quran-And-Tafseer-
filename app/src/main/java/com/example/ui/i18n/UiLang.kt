@@ -41,6 +41,7 @@ object UiLang {
 
 /** True if the text contains Arabic-script letters (Urdu / Arabic) → lay it out right-to-left. */
 fun String.hasRtlScript(): Boolean = any {
-    it in '؀'..'ۿ' || it in 'ݐ'..'ݿ' || it in 'ࢠ'..'ࣿ' ||
-        it in 'ﭐ'..'﷿' || it in 'ﹰ'..'﻿'
+    val c = it.code
+    c in 0x0600..0x06FF || c in 0x0750..0x077F || c in 0x08A0..0x08FF ||
+        c in 0xFB50..0xFDFF || c in 0xFE70..0xFEFF
 }

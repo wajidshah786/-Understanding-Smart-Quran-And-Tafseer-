@@ -39,6 +39,10 @@ class QuranApp : Application() {
         com.example.audio.AudioCache.init(this)
         com.example.data.local.TafsirDiskCache.init(this)
         com.example.util.NetworkMonitor.init(this)
+        // Notification channels stay on the main thread (a few ms): an alarm or the playback
+        // service can post right after a cold start, and a missing channel drops the notification
+        com.example.notifications.AppNotificationChannels.createAll(this)
+        com.example.audio.RecitationPlaybackService.createChannel(this)
 
         // Startup speed: everything below runs off the main thread, so the first screen draws sooner
         appScope.launch {
@@ -46,9 +50,7 @@ class QuranApp : Application() {
             com.example.data.local.QuranDivisions.init(this@QuranApp)
             // Identity sent with every Gemini API call, so the API key can be restricted to this app only
             com.example.data.remote.IslamicAgentService.initAndroidIdentity(this@QuranApp)
-            // Reminders: channels, alarms, and automatic re-scheduling when prayer settings change
-            com.example.notifications.AppNotificationChannels.createAll(this@QuranApp)
-            com.example.audio.RecitationPlaybackService.createChannel(this@QuranApp)
+            // Reminder alarms (re-scheduled automatically when prayer settings change)
             com.example.notifications.PrayerAlarmScheduler.scheduleAll(this@QuranApp)
             com.example.notifications.DailyReminderScheduler.scheduleAll(this@QuranApp)
         }

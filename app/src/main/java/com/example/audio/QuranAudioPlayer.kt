@@ -869,8 +869,9 @@ class QuranAudioPlayer(context: Context) {
         reciterId: String
     ): String {
         val reciter = AVAILABLE_RECITERS.find { it.id == reciterId } ?: AVAILABLE_RECITERS.first()
-        val sFormatted = String.format("%03d", surahNumber.coerceIn(1, 114))
-        val aFormatted = String.format("%03d", ayahNumber.coerceIn(1, 286))
+        // Locale.US: with an Arabic phone language "%03d" gives Arabic digits and the link breaks
+        val sFormatted = String.format(java.util.Locale.US, "%03d", surahNumber.coerceIn(1, 114))
+        val aFormatted = String.format(java.util.Locale.US, "%03d", ayahNumber.coerceIn(1, 286))
         return "https://everyayah.com/data/${reciter.everyAyahFolder}/${sFormatted}${aFormatted}.mp3"
     }
 

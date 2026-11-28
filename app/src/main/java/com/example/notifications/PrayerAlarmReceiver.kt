@@ -82,7 +82,17 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 /** Re-creates alarms after a reboot, an app update, or a change of clock / time zone. */
 class PrayerRescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action !in RESCHEDULE_ACTIONS) return
         PrayerAlarmScheduler.scheduleAll(context)
         DailyReminderScheduler.scheduleAll(context)
+    }
+
+    private companion object {
+        val RESCHEDULE_ACTIONS = setOf(
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED
+        )
     }
 }

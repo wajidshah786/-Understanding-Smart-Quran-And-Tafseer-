@@ -3486,7 +3486,7 @@ private fun formatAudioMillis(ms: Int): String {
     val totalSeconds = (ms / 1000).coerceAtLeast(0)
     val mins = totalSeconds / 60
     val secs = totalSeconds % 60
-    return String.format("%d:%02d", mins, secs)
+    return String.format(java.util.Locale.US, "%d:%02d", mins, secs)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

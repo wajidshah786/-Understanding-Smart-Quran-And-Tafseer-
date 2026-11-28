@@ -192,7 +192,7 @@ object TafsirJsonStore {
      * or a plain object {"1":"...","2":"..."}.
      */
     fun parseSurahJson(json: String, isEnglish: Boolean): Map<Int, String> {
-        val trimmed = json.trim().removePrefix("﻿")
+        val trimmed = json.trim().removePrefix(Char(0xFEFF).toString()) // byte-order mark at the start of some files
         if (trimmed.isEmpty()) return emptyMap()
         val result = sortedMapOf<Int, String>()
 
