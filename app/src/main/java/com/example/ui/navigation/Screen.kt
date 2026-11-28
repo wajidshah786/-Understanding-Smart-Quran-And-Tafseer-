@@ -24,6 +24,9 @@ sealed class Screen(val route: String, val title: String) {
     object Qibla : Screen("qibla", "Qibla & Prayer Times")
     object HijriCalendar : Screen("hijri_calendar", "Hijri Calendar")
     object Qaza : Screen("qaza", "Qaza Tracker")
+    object TafsirPdf : Screen("tafsir_pdf/{bookKey}/{surahNumber}", "Tafsir Pages") {
+        fun createRoute(bookKey: String, surahNumber: Int) = "tafsir_pdf/$bookKey/${surahNumber.coerceIn(1, 114)}"
+    }
     object SettingsCenter : Screen("settings_center?section={section}", "Settings Center") {
         fun createRoute(section: String? = null) = if (section.isNullOrBlank()) "settings_center" else "settings_center?section=$section"
     }

@@ -29,3 +29,7 @@ play_testers_emails.csv
 
 # Signed release bundles made in Android Studio
 app/release/
+
+# bari PDF files (Zia-ul-Quran): GitHub par nahi
+pdf_source/
+pdf_out/

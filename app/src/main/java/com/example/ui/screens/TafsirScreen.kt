@@ -87,7 +87,8 @@ fun TafsirScreen(
     onNavigateToSurah: (Int, Int) -> Unit,
     onNavigateToAgent: (String) -> Unit,
     onNavigateBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenTafsirPdf: (bookKey: String, surahNumber: Int) -> Unit = { _, _ -> }
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -904,6 +905,24 @@ fun TafsirScreen(
                         onSelectScholar = { quranViewModel.selectScholar(it) },
                         onToggleInfo = { showScholarInfoCard = !showScholarInfoCard }
                     )
+                }
+            }
+
+            // 2b. Scanned book pages (e.g. Zia-ul-Quran): the printed tafsir of this surah, page by page
+            com.example.data.local.TafsirPdfStore.bookFor(selectedScholar)?.let { pdfBook ->
+                item {
+                    OutlinedButton(
+                        onClick = { onOpenTafsirPdf(pdfBook.key, selectedSurahNumber) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = if (isUrdu) "📖 ${pdfBook.titleUrdu}: اس سورت کے اصل صفحات دیکھیں"
+                            else "📖 Open the printed ${pdfBook.titleEnglish} pages of this Surah",
+                            fontFamily = com.example.ui.theme.UrduFontFamily
+                        )
+                    }
                 }
             }
 

@@ -620,6 +620,23 @@ fun QuranAppMain(
                         agentViewModel.askQuestion(query)
                         navController.navigate(Screen.Agent.route)
                     },
+                    onNavigateBack = navigateBackSafe,
+                    onOpenTafsirPdf = { bookKey, surahNum ->
+                        navController.navigate(Screen.TafsirPdf.createRoute(bookKey, surahNum))
+                    }
+                )
+            }
+
+            composable(
+                route = Screen.TafsirPdf.route,
+                arguments = listOf(
+                    navArgument("bookKey") { type = NavType.StringType },
+                    navArgument("surahNumber") { type = NavType.IntType }
+                )
+            ) { backStackEntry ->
+                com.example.ui.screens.TafsirPdfScreen(
+                    bookKey = backStackEntry.arguments?.getString("bookKey") ?: "zia",
+                    surahNumber = backStackEntry.arguments?.getInt("surahNumber") ?: 1,
                     onNavigateBack = navigateBackSafe
                 )
             }

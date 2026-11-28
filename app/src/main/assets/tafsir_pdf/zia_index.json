@@ -1,0 +1,1615 @@
+{
+ "scholar": "zia",
+ "volumes": [
+  "ZiaulQuran_Vol1.pdf",
+  "ZiaulQuran_Vol2.pdf",
+  "ZiaulQuran_Vol3 (1).pdf",
+  "ZiaulQuran_Vol4 (1).pdf",
+  "ZiaulQuran_Vol5 (1).pdf"
+ ],
+ "note": "Zia-ul-Quran: har surah ka shuru ka safha (jild, safha). Tasveeron se haath se check kiya, 2026-11-29. Jild 5 ke safhe 688-702, 674-687 ki dohri copy hain. Surah 113 aur 114 ka taaruf aur tafseer ek saath hai (safha 674-687).",
+ "surahs": {
+  "1": {
+   "file": "zia_001.pdf",
+   "pages": 6,
+   "bytes": 749505,
+   "ayahs": 7,
+   "from": {
+    "jild": 1,
+    "safha": 1
+   },
+   "to": {
+    "jild": 1,
+    "safha": 6
+   }
+  },
+  "2": {
+   "file": "zia_002.pdf",
+   "pages": 178,
+   "bytes": 20276949,
+   "ayahs": 286,
+   "from": {
+    "jild": 1,
+    "safha": 7
+   },
+   "to": {
+    "jild": 1,
+    "safha": 184
+   }
+  },
+  "3": {
+   "file": "zia_003.pdf",
+   "pages": 108,
+   "bytes": 10821959,
+   "ayahs": 200,
+   "from": {
+    "jild": 1,
+    "safha": 185
+   },
+   "to": {
+    "jild": 1,
+    "safha": 292
+   }
+  },
+  "4": {
+   "file": "zia_004.pdf",
+   "pages": 119,
+   "bytes": 12003248,
+   "ayahs": 176,
+   "from": {
+    "jild": 1,
+    "safha": 293
+   },
+   "to": {
+    "jild": 1,
+    "safha": 411
+   }
+  },
+  "5": {
+   "file": "zia_005.pdf",
+   "pages": 98,
+   "bytes": 9811309,
+   "ayahs": 120,
+   "from": {
+    "jild": 1,
+    "safha": 412
+   },
+   "to": {
+    "jild": 1,
+    "safha": 509
+   }
+  },
+  "6": {
+   "file": "zia_006.pdf",
+   "pages": 92,
+   "bytes": 9271094,
+   "ayahs": 165,
+   "from": {
+    "jild": 1,
+    "safha": 510
+   },
+   "to": {
+    "jild": 1,
+    "safha": 601
+   }
+  },
+  "7": {
+   "file": "zia_007.pdf",
+   "pages": 114,
+   "bytes": 9637548,
+   "ayahs": 206,
+   "from": {
+    "jild": 2,
+    "safha": 1
+   },
+   "to": {
+    "jild": 2,
+    "safha": 114
+   }
+  },
+  "8": {
+   "file": "zia_008.pdf",
+   "pages": 51,
+   "bytes": 5748732,
+   "ayahs": 75,
+   "from": {
+    "jild": 2,
+    "safha": 115
+   },
+   "to": {
+    "jild": 2,
+    "safha": 165
+   }
+  },
+  "9": {
+   "file": "zia_009.pdf",
+   "pages": 98,
+   "bytes": 8184189,
+   "ayahs": 129,
+   "from": {
+    "jild": 2,
+    "safha": 166
+   },
+   "to": {
+    "jild": 2,
+    "safha": 263
+   }
+  },
+  "10": {
+   "file": "zia_010.pdf",
+   "pages": 65,
+   "bytes": 5590617,
+   "ayahs": 109,
+   "from": {
+    "jild": 2,
+    "safha": 264
+   },
+   "to": {
+    "jild": 2,
+    "safha": 328
+   }
+  },
+  "11": {
+   "file": "zia_011.pdf",
+   "pages": 65,
+   "bytes": 5471973,
+   "ayahs": 123,
+   "from": {
+    "jild": 2,
+    "safha": 329
+   },
+   "to": {
+    "jild": 2,
+    "safha": 393
+   }
+  },
+  "12": {
+   "file": "zia_012.pdf",
+   "pages": 66,
+   "bytes": 5508071,
+   "ayahs": 111,
+   "from": {
+    "jild": 2,
+    "safha": 394
+   },
+   "to": {
+    "jild": 2,
+    "safha": 459
+   }
+  },
+  "13": {
+   "file": "zia_013.pdf",
+   "pages": 31,
+   "bytes": 2581454,
+   "ayahs": 43,
+   "from": {
+    "jild": 2,
+    "safha": 460
+   },
+   "to": {
+    "jild": 2,
+    "safha": 490
+   }
+  },
+  "14": {
+   "file": "zia_014.pdf",
+   "pages": 26,
+   "bytes": 3530769,
+   "ayahs": 52,
+   "from": {
+    "jild": 2,
+    "safha": 491
+   },
+   "to": {
+    "jild": 2,
+    "safha": 516
+   }
+  },
+  "15": {
+   "file": "zia_015.pdf",
+   "pages": 25,
+   "bytes": 2297001,
+   "ayahs": 99,
+   "from": {
+    "jild": 2,
+    "safha": 517
+   },
+   "to": {
+    "jild": 2,
+    "safha": 541
+   }
+  },
+  "16": {
+   "file": "zia_016.pdf",
+   "pages": 67,
+   "bytes": 7079642,
+   "ayahs": 128,
+   "from": {
+    "jild": 2,
+    "safha": 542
+   },
+   "to": {
+    "jild": 2,
+    "safha": 608
+   }
+  },
+  "17": {
+   "file": "zia_017.pdf",
+   "pages": 73,
+   "bytes": 8747611,
+   "ayahs": 111,
+   "from": {
+    "jild": 2,
+    "safha": 609
+   },
+   "to": {
+    "jild": 2,
+    "safha": 681
+   }
+  },
+  "18": {
+   "file": "zia_018.pdf",
+   "pages": 54,
+   "bytes": 4270196,
+   "ayahs": 110,
+   "from": {
+    "jild": 3,
+    "safha": 1
+   },
+   "to": {
+    "jild": 3,
+    "safha": 54
+   }
+  },
+  "19": {
+   "file": "zia_019.pdf",
+   "pages": 38,
+   "bytes": 3010837,
+   "ayahs": 98,
+   "from": {
+    "jild": 3,
+    "safha": 55
+   },
+   "to": {
+    "jild": 3,
+    "safha": 92
+   }
+  },
+  "20": {
+   "file": "zia_020.pdf",
+   "pages": 48,
+   "bytes": 3784270,
+   "ayahs": 135,
+   "from": {
+    "jild": 3,
+    "safha": 93
+   },
+   "to": {
+    "jild": 3,
+    "safha": 140
+   }
+  },
+  "21": {
+   "file": "zia_021.pdf",
+   "pages": 46,
+   "bytes": 3569947,
+   "ayahs": 112,
+   "from": {
+    "jild": 3,
+    "safha": 141
+   },
+   "to": {
+    "jild": 3,
+    "safha": 186
+   }
+  },
+  "22": {
+   "file": "zia_022.pdf",
+   "pages": 46,
+   "bytes": 3621987,
+   "ayahs": 78,
+   "from": {
+    "jild": 3,
+    "safha": 187
+   },
+   "to": {
+    "jild": 3,
+    "safha": 232
+   }
+  },
+  "23": {
+   "file": "zia_023.pdf",
+   "pages": 39,
+   "bytes": 2996767,
+   "ayahs": 118,
+   "from": {
+    "jild": 3,
+    "safha": 233
+   },
+   "to": {
+    "jild": 3,
+    "safha": 271
+   }
+  },
+  "24": {
+   "file": "zia_024.pdf",
+   "pages": 68,
+   "bytes": 5352279,
+   "ayahs": 64,
+   "from": {
+    "jild": 3,
+    "safha": 272
+   },
+   "to": {
+    "jild": 3,
+    "safha": 339
+   }
+  },
+  "25": {
+   "file": "zia_025.pdf",
+   "pages": 33,
+   "bytes": 2610346,
+   "ayahs": 77,
+   "from": {
+    "jild": 3,
+    "safha": 340
+   },
+   "to": {
+    "jild": 3,
+    "safha": 372
+   }
+  },
+  "26": {
+   "file": "zia_026.pdf",
+   "pages": 44,
+   "bytes": 3496648,
+   "ayahs": 227,
+   "from": {
+    "jild": 3,
+    "safha": 373
+   },
+   "to": {
+    "jild": 3,
+    "safha": 416
+   }
+  },
+  "27": {
+   "file": "zia_027.pdf",
+   "pages": 47,
+   "bytes": 3627086,
+   "ayahs": 93,
+   "from": {
+    "jild": 3,
+    "safha": 417
+   },
+   "to": {
+    "jild": 3,
+    "safha": 463
+   }
+  },
+  "28": {
+   "file": "zia_028.pdf",
+   "pages": 42,
+   "bytes": 3285157,
+   "ayahs": 88,
+   "from": {
+    "jild": 3,
+    "safha": 464
+   },
+   "to": {
+    "jild": 3,
+    "safha": 505
+   }
+  },
+  "29": {
+   "file": "zia_029.pdf",
+   "pages": 35,
+   "bytes": 2722700,
+   "ayahs": 69,
+   "from": {
+    "jild": 3,
+    "safha": 506
+   },
+   "to": {
+    "jild": 3,
+    "safha": 540
+   }
+  },
+  "30": {
+   "file": "zia_030.pdf",
+   "pages": 42,
+   "bytes": 3224785,
+   "ayahs": 60,
+   "from": {
+    "jild": 3,
+    "safha": 541
+   },
+   "to": {
+    "jild": 3,
+    "safha": 582
+   }
+  },
+  "31": {
+   "file": "zia_031.pdf",
+   "pages": 27,
+   "bytes": 2061239,
+   "ayahs": 34,
+   "from": {
+    "jild": 3,
+    "safha": 583
+   },
+   "to": {
+    "jild": 3,
+    "safha": 609
+   }
+  },
+  "32": {
+   "file": "zia_032.pdf",
+   "pages": 16,
+   "bytes": 1257609,
+   "ayahs": 30,
+   "from": {
+    "jild": 3,
+    "safha": 610
+   },
+   "to": {
+    "jild": 3,
+    "safha": 625
+   }
+  },
+  "33": {
+   "file": "zia_033.pdf",
+   "pages": 99,
+   "bytes": 5788938,
+   "ayahs": 73,
+   "from": {
+    "jild": 4,
+    "safha": 1
+   },
+   "to": {
+    "jild": 4,
+    "safha": 99
+   }
+  },
+  "34": {
+   "file": "zia_034.pdf",
+   "pages": 30,
+   "bytes": 2305089,
+   "ayahs": 54,
+   "from": {
+    "jild": 4,
+    "safha": 100
+   },
+   "to": {
+    "jild": 4,
+    "safha": 129
+   }
+  },
+  "35": {
+   "file": "zia_035.pdf",
+   "pages": 27,
+   "bytes": 2026848,
+   "ayahs": 45,
+   "from": {
+    "jild": 4,
+    "safha": 130
+   },
+   "to": {
+    "jild": 4,
+    "safha": 156
+   }
+  },
+  "36": {
+   "file": "zia_036.pdf",
+   "pages": 29,
+   "bytes": 2162686,
+   "ayahs": 83,
+   "from": {
+    "jild": 4,
+    "safha": 157
+   },
+   "to": {
+    "jild": 4,
+    "safha": 185
+   }
+  },
+  "37": {
+   "file": "zia_037.pdf",
+   "pages": 27,
+   "bytes": 2016087,
+   "ayahs": 182,
+   "from": {
+    "jild": 4,
+    "safha": 186
+   },
+   "to": {
+    "jild": 4,
+    "safha": 212
+   }
+  },
+  "38": {
+   "file": "zia_038.pdf",
+   "pages": 32,
+   "bytes": 2445541,
+   "ayahs": 88,
+   "from": {
+    "jild": 4,
+    "safha": 213
+   },
+   "to": {
+    "jild": 4,
+    "safha": 244
+   }
+  },
+  "39": {
+   "file": "zia_039.pdf",
+   "pages": 31,
+   "bytes": 2406550,
+   "ayahs": 75,
+   "from": {
+    "jild": 4,
+    "safha": 245
+   },
+   "to": {
+    "jild": 4,
+    "safha": 275
+   }
+  },
+  "40": {
+   "file": "zia_040.pdf",
+   "pages": 39,
+   "bytes": 3040189,
+   "ayahs": 85,
+   "from": {
+    "jild": 4,
+    "safha": 276
+   },
+   "to": {
+    "jild": 4,
+    "safha": 314
+   }
+  },
+  "41": {
+   "file": "zia_041.pdf",
+   "pages": 31,
+   "bytes": 2384949,
+   "ayahs": 54,
+   "from": {
+    "jild": 4,
+    "safha": 315
+   },
+   "to": {
+    "jild": 4,
+    "safha": 345
+   }
+  },
+  "42": {
+   "file": "zia_042.pdf",
+   "pages": 38,
+   "bytes": 2883768,
+   "ayahs": 53,
+   "from": {
+    "jild": 4,
+    "safha": 346
+   },
+   "to": {
+    "jild": 4,
+    "safha": 383
+   }
+  },
+  "43": {
+   "file": "zia_043.pdf",
+   "pages": 34,
+   "bytes": 2578481,
+   "ayahs": 89,
+   "from": {
+    "jild": 4,
+    "safha": 384
+   },
+   "to": {
+    "jild": 4,
+    "safha": 417
+   }
+  },
+  "44": {
+   "file": "zia_044.pdf",
+   "pages": 16,
+   "bytes": 1209838,
+   "ayahs": 59,
+   "from": {
+    "jild": 4,
+    "safha": 418
+   },
+   "to": {
+    "jild": 4,
+    "safha": 433
+   }
+  },
+  "45": {
+   "file": "zia_045.pdf",
+   "pages": 19,
+   "bytes": 1395222,
+   "ayahs": 37,
+   "from": {
+    "jild": 4,
+    "safha": 434
+   },
+   "to": {
+    "jild": 4,
+    "safha": 452
+   }
+  },
+  "46": {
+   "file": "zia_046.pdf",
+   "pages": 33,
+   "bytes": 2370421,
+   "ayahs": 35,
+   "from": {
+    "jild": 4,
+    "safha": 453
+   },
+   "to": {
+    "jild": 4,
+    "safha": 485
+   }
+  },
+  "47": {
+   "file": "zia_047.pdf",
+   "pages": 23,
+   "bytes": 1716969,
+   "ayahs": 38,
+   "from": {
+    "jild": 4,
+    "safha": 486
+   },
+   "to": {
+    "jild": 4,
+    "safha": 508
+   }
+  },
+  "48": {
+   "file": "zia_048.pdf",
+   "pages": 52,
+   "bytes": 3906954,
+   "ayahs": 29,
+   "from": {
+    "jild": 4,
+    "safha": 509
+   },
+   "to": {
+    "jild": 4,
+    "safha": 560
+   }
+  },
+  "49": {
+   "file": "zia_049.pdf",
+   "pages": 30,
+   "bytes": 2162211,
+   "ayahs": 18,
+   "from": {
+    "jild": 4,
+    "safha": 561
+   },
+   "to": {
+    "jild": 4,
+    "safha": 590
+   }
+  },
+  "50": {
+   "file": "zia_050.pdf",
+   "pages": 18,
+   "bytes": 1318156,
+   "ayahs": 45,
+   "from": {
+    "jild": 4,
+    "safha": 591
+   },
+   "to": {
+    "jild": 4,
+    "safha": 608
+   }
+  },
+  "51": {
+   "file": "zia_051.pdf",
+   "pages": 19,
+   "bytes": 1357325,
+   "ayahs": 60,
+   "from": {
+    "jild": 4,
+    "safha": 609
+   },
+   "to": {
+    "jild": 4,
+    "safha": 627
+   }
+  },
+  "52": {
+   "file": "zia_052.pdf",
+   "pages": 18,
+   "bytes": 1313858,
+   "ayahs": 49,
+   "from": {
+    "jild": 4,
+    "safha": 628
+   },
+   "to": {
+    "jild": 4,
+    "safha": 645
+   }
+  },
+  "53": {
+   "file": "zia_053.pdf",
+   "pages": 39,
+   "bytes": 2923669,
+   "ayahs": 62,
+   "from": {
+    "jild": 5,
+    "safha": 1
+   },
+   "to": {
+    "jild": 5,
+    "safha": 39
+   }
+  },
+  "54": {
+   "file": "zia_054.pdf",
+   "pages": 14,
+   "bytes": 1057968,
+   "ayahs": 55,
+   "from": {
+    "jild": 5,
+    "safha": 40
+   },
+   "to": {
+    "jild": 5,
+    "safha": 53
+   }
+  },
+  "55": {
+   "file": "zia_055.pdf",
+   "pages": 21,
+   "bytes": 1518803,
+   "ayahs": 78,
+   "from": {
+    "jild": 5,
+    "safha": 54
+   },
+   "to": {
+    "jild": 5,
+    "safha": 74
+   }
+  },
+  "56": {
+   "file": "zia_056.pdf",
+   "pages": 20,
+   "bytes": 1444791,
+   "ayahs": 96,
+   "from": {
+    "jild": 5,
+    "safha": 75
+   },
+   "to": {
+    "jild": 5,
+    "safha": 94
+   }
+  },
+  "57": {
+   "file": "zia_057.pdf",
+   "pages": 29,
+   "bytes": 2177554,
+   "ayahs": 29,
+   "from": {
+    "jild": 5,
+    "safha": 95
+   },
+   "to": {
+    "jild": 5,
+    "safha": 123
+   }
+  },
+  "58": {
+   "file": "zia_058.pdf",
+   "pages": 21,
+   "bytes": 1552527,
+   "ayahs": 22,
+   "from": {
+    "jild": 5,
+    "safha": 124
+   },
+   "to": {
+    "jild": 5,
+    "safha": 144
+   }
+  },
+  "59": {
+   "file": "zia_059.pdf",
+   "pages": 33,
+   "bytes": 2417877,
+   "ayahs": 24,
+   "from": {
+    "jild": 5,
+    "safha": 145
+   },
+   "to": {
+    "jild": 5,
+    "safha": 177
+   }
+  },
+  "60": {
+   "file": "zia_060.pdf",
+   "pages": 19,
+   "bytes": 1359572,
+   "ayahs": 13,
+   "from": {
+    "jild": 5,
+    "safha": 178
+   },
+   "to": {
+    "jild": 5,
+    "safha": 196
+   }
+  },
+  "61": {
+   "file": "zia_061.pdf",
+   "pages": 19,
+   "bytes": 1365396,
+   "ayahs": 14,
+   "from": {
+    "jild": 5,
+    "safha": 197
+   },
+   "to": {
+    "jild": 5,
+    "safha": 215
+   }
+  },
+  "62": {
+   "file": "zia_062.pdf",
+   "pages": 15,
+   "bytes": 1039963,
+   "ayahs": 11,
+   "from": {
+    "jild": 5,
+    "safha": 216
+   },
+   "to": {
+    "jild": 5,
+    "safha": 230
+   }
+  },
+  "63": {
+   "file": "zia_063.pdf",
+   "pages": 15,
+   "bytes": 1139492,
+   "ayahs": 11,
+   "from": {
+    "jild": 5,
+    "safha": 231
+   },
+   "to": {
+    "jild": 5,
+    "safha": 245
+   }
+  },
+  "64": {
+   "file": "zia_064.pdf",
+   "pages": 13,
+   "bytes": 952036,
+   "ayahs": 18,
+   "from": {
+    "jild": 5,
+    "safha": 246
+   },
+   "to": {
+    "jild": 5,
+    "safha": 258
+   }
+  },
+  "65": {
+   "file": "zia_065.pdf",
+   "pages": 19,
+   "bytes": 1357820,
+   "ayahs": 12,
+   "from": {
+    "jild": 5,
+    "safha": 259
+   },
+   "to": {
+    "jild": 5,
+    "safha": 277
+   }
+  },
+  "66": {
+   "file": "zia_066.pdf",
+   "pages": 17,
+   "bytes": 1248284,
+   "ayahs": 12,
+   "from": {
+    "jild": 5,
+    "safha": 278
+   },
+   "to": {
+    "jild": 5,
+    "safha": 294
+   }
+  },
+  "67": {
+   "file": "zia_067.pdf",
+   "pages": 18,
+   "bytes": 1292186,
+   "ayahs": 30,
+   "from": {
+    "jild": 5,
+    "safha": 295
+   },
+   "to": {
+    "jild": 5,
+    "safha": 312
+   }
+  },
+  "68": {
+   "file": "zia_068.pdf",
+   "pages": 17,
+   "bytes": 1203830,
+   "ayahs": 52,
+   "from": {
+    "jild": 5,
+    "safha": 313
+   },
+   "to": {
+    "jild": 5,
+    "safha": 329
+   }
+  },
+  "69": {
+   "file": "zia_069.pdf",
+   "pages": 12,
+   "bytes": 863126,
+   "ayahs": 52,
+   "from": {
+    "jild": 5,
+    "safha": 330
+   },
+   "to": {
+    "jild": 5,
+    "safha": 341
+   }
+  },
+  "70": {
+   "file": "zia_070.pdf",
+   "pages": 12,
+   "bytes": 874207,
+   "ayahs": 44,
+   "from": {
+    "jild": 5,
+    "safha": 342
+   },
+   "to": {
+    "jild": 5,
+    "safha": 353
+   }
+  },
+  "71": {
+   "file": "zia_071.pdf",
+   "pages": 12,
+   "bytes": 829616,
+   "ayahs": 28,
+   "from": {
+    "jild": 5,
+    "safha": 354
+   },
+   "to": {
+    "jild": 5,
+    "safha": 365
+   }
+  },
+  "72": {
+   "file": "zia_072.pdf",
+   "pages": 16,
+   "bytes": 1147096,
+   "ayahs": 28,
+   "from": {
+    "jild": 5,
+    "safha": 366
+   },
+   "to": {
+    "jild": 5,
+    "safha": 381
+   }
+  },
+  "73": {
+   "file": "zia_073.pdf",
+   "pages": 14,
+   "bytes": 978568,
+   "ayahs": 20,
+   "from": {
+    "jild": 5,
+    "safha": 382
+   },
+   "to": {
+    "jild": 5,
+    "safha": 395
+   }
+  },
+  "74": {
+   "file": "zia_074.pdf",
+   "pages": 15,
+   "bytes": 1082569,
+   "ayahs": 56,
+   "from": {
+    "jild": 5,
+    "safha": 396
+   },
+   "to": {
+    "jild": 5,
+    "safha": 410
+   }
+  },
+  "75": {
+   "file": "zia_075.pdf",
+   "pages": 6,
+   "bytes": 421582,
+   "ayahs": 40,
+   "from": {
+    "jild": 5,
+    "safha": 411
+   },
+   "to": {
+    "jild": 5,
+    "safha": 416
+   }
+  },
+  "76": {
+   "file": "zia_076.pdf",
+   "pages": 11,
+   "bytes": 823392,
+   "ayahs": 31,
+   "from": {
+    "jild": 5,
+    "safha": 417
+   },
+   "to": {
+    "jild": 5,
+    "safha": 427
+   }
+  },
+  "77": {
+   "file": "zia_077.pdf",
+   "pages": 10,
+   "bytes": 693586,
+   "ayahs": 50,
+   "from": {
+    "jild": 5,
+    "safha": 428
+   },
+   "to": {
+    "jild": 5,
+    "safha": 437
+   }
+  },
+  "78": {
+   "file": "zia_078.pdf",
+   "pages": 14,
+   "bytes": 1010588,
+   "ayahs": 40,
+   "from": {
+    "jild": 5,
+    "safha": 438
+   },
+   "to": {
+    "jild": 5,
+    "safha": 451
+   }
+  },
+  "79": {
+   "file": "zia_079.pdf",
+   "pages": 12,
+   "bytes": 842965,
+   "ayahs": 46,
+   "from": {
+    "jild": 5,
+    "safha": 452
+   },
+   "to": {
+    "jild": 5,
+    "safha": 463
+   }
+  },
+  "80": {
+   "file": "zia_080.pdf",
+   "pages": 9,
+   "bytes": 650396,
+   "ayahs": 42,
+   "from": {
+    "jild": 5,
+    "safha": 464
+   },
+   "to": {
+    "jild": 5,
+    "safha": 472
+   }
+  },
+  "81": {
+   "file": "zia_081.pdf",
+   "pages": 9,
+   "bytes": 628403,
+   "ayahs": 29,
+   "from": {
+    "jild": 5,
+    "safha": 473
+   },
+   "to": {
+    "jild": 5,
+    "safha": 481
+   }
+  },
+  "82": {
+   "file": "zia_082.pdf",
+   "pages": 4,
+   "bytes": 272822,
+   "ayahs": 19,
+   "from": {
+    "jild": 5,
+    "safha": 482
+   },
+   "to": {
+    "jild": 5,
+    "safha": 485
+   }
+  },
+  "83": {
+   "file": "zia_083.pdf",
+   "pages": 9,
+   "bytes": 604073,
+   "ayahs": 36,
+   "from": {
+    "jild": 5,
+    "safha": 486
+   },
+   "to": {
+    "jild": 5,
+    "safha": 494
+   }
+  },
+  "84": {
+   "file": "zia_084.pdf",
+   "pages": 5,
+   "bytes": 349650,
+   "ayahs": 25,
+   "from": {
+    "jild": 5,
+    "safha": 495
+   },
+   "to": {
+    "jild": 5,
+    "safha": 499
+   }
+  },
+  "85": {
+   "file": "zia_085.pdf",
+   "pages": 6,
+   "bytes": 424536,
+   "ayahs": 22,
+   "from": {
+    "jild": 5,
+    "safha": 500
+   },
+   "to": {
+    "jild": 5,
+    "safha": 505
+   }
+  },
+  "86": {
+   "file": "zia_086.pdf",
+   "pages": 5,
+   "bytes": 364260,
+   "ayahs": 17,
+   "from": {
+    "jild": 5,
+    "safha": 506
+   },
+   "to": {
+    "jild": 5,
+    "safha": 510
+   }
+  },
+  "87": {
+   "file": "zia_087.pdf",
+   "pages": 7,
+   "bytes": 454268,
+   "ayahs": 19,
+   "from": {
+    "jild": 5,
+    "safha": 511
+   },
+   "to": {
+    "jild": 5,
+    "safha": 517
+   }
+  },
+  "88": {
+   "file": "zia_088.pdf",
+   "pages": 6,
+   "bytes": 392834,
+   "ayahs": 26,
+   "from": {
+    "jild": 5,
+    "safha": 518
+   },
+   "to": {
+    "jild": 5,
+    "safha": 523
+   }
+  },
+  "89": {
+   "file": "zia_089.pdf",
+   "pages": 10,
+   "bytes": 705504,
+   "ayahs": 30,
+   "from": {
+    "jild": 5,
+    "safha": 524
+   },
+   "to": {
+    "jild": 5,
+    "safha": 533
+   }
+  },
+  "90": {
+   "file": "zia_090.pdf",
+   "pages": 6,
+   "bytes": 436450,
+   "ayahs": 20,
+   "from": {
+    "jild": 5,
+    "safha": 534
+   },
+   "to": {
+    "jild": 5,
+    "safha": 539
+   }
+  },
+  "91": {
+   "file": "zia_091.pdf",
+   "pages": 6,
+   "bytes": 392857,
+   "ayahs": 15,
+   "from": {
+    "jild": 5,
+    "safha": 540
+   },
+   "to": {
+    "jild": 5,
+    "safha": 545
+   }
+  },
+  "92": {
+   "file": "zia_092.pdf",
+   "pages": 7,
+   "bytes": 508500,
+   "ayahs": 21,
+   "from": {
+    "jild": 5,
+    "safha": 546
+   },
+   "to": {
+    "jild": 5,
+    "safha": 552
+   }
+  },
+  "93": {
+   "file": "zia_093.pdf",
+   "pages": 11,
+   "bytes": 766800,
+   "ayahs": 11,
+   "from": {
+    "jild": 5,
+    "safha": 553
+   },
+   "to": {
+    "jild": 5,
+    "safha": 563
+   }
+  },
+  "94": {
+   "file": "zia_094.pdf",
+   "pages": 7,
+   "bytes": 493529,
+   "ayahs": 8,
+   "from": {
+    "jild": 5,
+    "safha": 564
+   },
+   "to": {
+    "jild": 5,
+    "safha": 570
+   }
+  },
+  "95": {
+   "file": "zia_095.pdf",
+   "pages": 5,
+   "bytes": 368120,
+   "ayahs": 8,
+   "from": {
+    "jild": 5,
+    "safha": 571
+   },
+   "to": {
+    "jild": 5,
+    "safha": 575
+   }
+  },
+  "96": {
+   "file": "zia_096.pdf",
+   "pages": 7,
+   "bytes": 488141,
+   "ayahs": 19,
+   "from": {
+    "jild": 5,
+    "safha": 576
+   },
+   "to": {
+    "jild": 5,
+    "safha": 582
+   }
+  },
+  "97": {
+   "file": "zia_097.pdf",
+   "pages": 5,
+   "bytes": 334396,
+   "ayahs": 5,
+   "from": {
+    "jild": 5,
+    "safha": 583
+   },
+   "to": {
+    "jild": 5,
+    "safha": 587
+   }
+  },
+  "98": {
+   "file": "zia_098.pdf",
+   "pages": 6,
+   "bytes": 442982,
+   "ayahs": 8,
+   "from": {
+    "jild": 5,
+    "safha": 588
+   },
+   "to": {
+    "jild": 5,
+    "safha": 593
+   }
+  },
+  "99": {
+   "file": "zia_099.pdf",
+   "pages": 6,
+   "bytes": 386662,
+   "ayahs": 8,
+   "from": {
+    "jild": 5,
+    "safha": 594
+   },
+   "to": {
+    "jild": 5,
+    "safha": 599
+   }
+  },
+  "100": {
+   "file": "zia_100.pdf",
+   "pages": 5,
+   "bytes": 321398,
+   "ayahs": 11,
+   "from": {
+    "jild": 5,
+    "safha": 600
+   },
+   "to": {
+    "jild": 5,
+    "safha": 604
+   }
+  },
+  "101": {
+   "file": "zia_101.pdf",
+   "pages": 4,
+   "bytes": 234251,
+   "ayahs": 11,
+   "from": {
+    "jild": 5,
+    "safha": 605
+   },
+   "to": {
+    "jild": 5,
+    "safha": 608
+   }
+  },
+  "102": {
+   "file": "zia_102.pdf",
+   "pages": 4,
+   "bytes": 291207,
+   "ayahs": 8,
+   "from": {
+    "jild": 5,
+    "safha": 609
+   },
+   "to": {
+    "jild": 5,
+    "safha": 612
+   }
+  },
+  "103": {
+   "file": "zia_103.pdf",
+   "pages": 5,
+   "bytes": 321190,
+   "ayahs": 3,
+   "from": {
+    "jild": 5,
+    "safha": 613
+   },
+   "to": {
+    "jild": 5,
+    "safha": 617
+   }
+  },
+  "104": {
+   "file": "zia_104.pdf",
+   "pages": 4,
+   "bytes": 245086,
+   "ayahs": 9,
+   "from": {
+    "jild": 5,
+    "safha": 618
+   },
+   "to": {
+    "jild": 5,
+    "safha": 621
+   }
+  },
+  "105": {
+   "file": "zia_105.pdf",
+   "pages": 10,
+   "bytes": 737763,
+   "ayahs": 5,
+   "from": {
+    "jild": 5,
+    "safha": 622
+   },
+   "to": {
+    "jild": 5,
+    "safha": 631
+   }
+  },
+  "106": {
+   "file": "zia_106.pdf",
+   "pages": 6,
+   "bytes": 399992,
+   "ayahs": 4,
+   "from": {
+    "jild": 5,
+    "safha": 632
+   },
+   "to": {
+    "jild": 5,
+    "safha": 637
+   }
+  },
+  "107": {
+   "file": "zia_107.pdf",
+   "pages": 4,
+   "bytes": 271072,
+   "ayahs": 7,
+   "from": {
+    "jild": 5,
+    "safha": 638
+   },
+   "to": {
+    "jild": 5,
+    "safha": 641
+   }
+  },
+  "108": {
+   "file": "zia_108.pdf",
+   "pages": 8,
+   "bytes": 537551,
+   "ayahs": 3,
+   "from": {
+    "jild": 5,
+    "safha": 642
+   },
+   "to": {
+    "jild": 5,
+    "safha": 649
+   }
+  },
+  "109": {
+   "file": "zia_109.pdf",
+   "pages": 5,
+   "bytes": 334874,
+   "ayahs": 6,
+   "from": {
+    "jild": 5,
+    "safha": 650
+   },
+   "to": {
+    "jild": 5,
+    "safha": 654
+   }
+  },
+  "110": {
+   "file": "zia_110.pdf",
+   "pages": 4,
+   "bytes": 284849,
+   "ayahs": 3,
+   "from": {
+    "jild": 5,
+    "safha": 655
+   },
+   "to": {
+    "jild": 5,
+    "safha": 658
+   }
+  },
+  "111": {
+   "file": "zia_111.pdf",
+   "pages": 7,
+   "bytes": 475694,
+   "ayahs": 5,
+   "from": {
+    "jild": 5,
+    "safha": 659
+   },
+   "to": {
+    "jild": 5,
+    "safha": 665
+   }
+  },
+  "112": {
+   "file": "zia_112.pdf",
+   "pages": 8,
+   "bytes": 555390,
+   "ayahs": 4,
+   "from": {
+    "jild": 5,
+    "safha": 666
+   },
+   "to": {
+    "jild": 5,
+    "safha": 673
+   }
+  },
+  "113": {
+   "file": "zia_113.pdf",
+   "pages": 14,
+   "bytes": 1022082,
+   "ayahs": 5,
+   "from": {
+    "jild": 5,
+    "safha": 674
+   },
+   "to": {
+    "jild": 5,
+    "safha": 687
+   },
+   "shared_with": [
+    114
+   ]
+  },
+  "114": {
+   "file": "zia_114.pdf",
+   "pages": 14,
+   "bytes": 1022082,
+   "ayahs": 6,
+   "from": {
+    "jild": 5,
+    "safha": 674
+   },
+   "to": {
+    "jild": 5,
+    "safha": 687
+   },
+   "shared_with": [
+    113
+   ]
+  }
+ }
+}
