@@ -37,7 +37,7 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 | 10 | Lafz chhupao (Hide & Test) | ⚠️ |
 | 11 | Tajweed qaide lafz cards par + Urdu wazahat (Quran.com data) | ⚠️ |
 | 12 | A–B loop (ayat ka hissa baar baar) | ⚠️ |
-| 13 | Lafz ka maddah (root) aur grammar — code tayyar; corpus file baad mein (docs/QURANIC_CORPUS_SETUP.md), tab tak feature chhupa hai | ⏸️ |
+| 13 | Lafz ka maddah (root) aur grammar — Quranic Arabic Corpus v0.4 (bilkul asal file, bundled); 6012/6236 ayaat par chips (baqi par lafz ki ginti alag, isliye chhupe) | ⚠️ |
 | 14 | "Yeh lafz Quran mein aur kahan?" (bilkul yahi lafz) | ⚠️ |
 | 15 | Mushkil alfaaz ki list (flashcards + dohrai) | ⚠️ |
 

@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.clickable
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -1610,7 +1611,18 @@ fun WordByWordAudioStudioDialog(
                     Text("قسم: ${m.posUrdu}", fontSize = 14.sp)
                     if (m.detailsUrdu.isNotEmpty()) Text(m.detailsUrdu.joinToString(" • "), fontSize = 13.sp, textAlign = TextAlign.Right)
                     Spacer(modifier = Modifier.height(10.dp))
-                    Text(com.example.util.QuranMorphology.ATTRIBUTION, fontSize = 11.sp, color = Color(0xFF6B7280), textAlign = TextAlign.Right)
+                    // The corpus terms ask for the source and a link to corpus.quran.com
+                    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+                    Text(
+                        com.example.util.QuranMorphology.ATTRIBUTION + " ↗",
+                        fontSize = 11.sp,
+                        color = Color(0xFF1D4ED8),
+                        textAlign = TextAlign.Right,
+                        textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+                        modifier = Modifier
+                            .clickable { runCatching { uriHandler.openUri("https://corpus.quran.com") } }
+                            .testTag("morph_source_link")
+                    )
                 }
             }
         )
