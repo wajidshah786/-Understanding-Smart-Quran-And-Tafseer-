@@ -591,6 +591,7 @@ fun QuranAppTheme(
     autoNightMode: Boolean = false,
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
+    textScale: Float = 1.0f,
     content: @Composable () -> Unit,
 ) {
     // Re-checked every minute, so the theme switches at 19:00 / 06:00 even if the app stays open
@@ -629,9 +630,16 @@ fun QuranAppTheme(
         else -> colorSchemeForThemeName(activeTheme)
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    // Feature #30 "large text": scales every sp text in the app (on top of the phone's own setting)
+    val baseDensity = androidx.compose.ui.platform.LocalDensity.current
+    val scaledDensity = androidx.compose.runtime.remember(baseDensity, textScale) {
+        androidx.compose.ui.unit.Density(baseDensity.density, baseDensity.fontScale * textScale)
+    }
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides scaledDensity) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }

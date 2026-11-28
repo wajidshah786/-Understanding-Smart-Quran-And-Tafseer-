@@ -32,7 +32,9 @@ data class AppSettings(
     val geminiApiKey: String = "",
     val geminiModel: String = "gemini-3.5-flash",
     val navBarStyle: String = "LiquidGlass",
-    val navBarPalette: String = "EmeraldCrystal"
+    val navBarPalette: String = "EmeraldCrystal",
+    /** Feature #30: whole-app text size (1.0 normal, 1.12 large, 1.25 extra large). */
+    val textScale: Float = 1.0f
 )
 
 class AppSettingsManager(context: Context) {
@@ -152,7 +154,8 @@ class AppSettingsManager(context: Context) {
                 geminiApiKey = prefs.getString("gemini_api_key", "") ?: "",
                 geminiModel = prefs.getString("gemini_model", "gemini-3.5-flash") ?: "gemini-3.5-flash",
                 navBarStyle = prefs.getString("nav_bar_style_v3", "LiquidGlass") ?: "LiquidGlass",
-                navBarPalette = prefs.getString("nav_bar_palette_v3", "EmeraldCrystal") ?: "EmeraldCrystal"
+                navBarPalette = prefs.getString("nav_bar_palette_v3", "EmeraldCrystal") ?: "EmeraldCrystal",
+                textScale = prefs.getFloat("text_scale", 1.0f).coerceIn(1.0f, 1.3f)
             )
         }
     }
@@ -307,6 +310,12 @@ class AppSettingsManager(context: Context) {
     fun setGeminiModel(model: String) {
         prefs.edit().putString("gemini_model", model.trim()).apply()
         _settings.value = _settings.value.copy(geminiModel = model.trim())
+    }
+
+    fun setTextScale(scale: Float) {
+        val s = scale.coerceIn(1.0f, 1.3f)
+        prefs.edit().putFloat("text_scale", s).apply()
+        _settings.value = _settings.value.copy(textScale = s)
     }
 
     fun setNavBarStyle(style: String) {

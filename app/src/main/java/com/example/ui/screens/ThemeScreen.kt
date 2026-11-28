@@ -401,6 +401,13 @@ fun ThemeScreen(
                 }
             }
 
+            // 2b. Whole-app text size (feature #30)
+            TextSizeCard(
+                current = settings.textScale,
+                preset = activePreset,
+                onSelect = { settingsManager.setTextScale(it) }
+            )
+
             // 3. Category Filter Tabs: All (15) | Day (10) | Night (5)
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -825,6 +832,65 @@ fun ThemePresetCardItem(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+        }
+    }
+}
+
+/** Feature #30: one tap makes every text in the app larger (for elderly readers / weak eyesight). */
+internal val TEXT_SCALE_OPTIONS = listOf(1.0f to "عام", 1.12f to "بڑا", 1.25f to "بہت بڑا")
+
+@Composable
+private fun TextSizeCard(current: Float, preset: AppThemePreset, onSelect: (Float) -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = if (preset.isDark) preset.cardSurfaceColor else Color(0xFFFFFDF8),
+        border = BorderStroke(1.2.dp, Color(0xFFD4AF37).copy(alpha = 0.65f)),
+        shadowElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth().testTag("text_size_card")
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp), horizontalAlignment = Alignment.End) {
+            Text(
+                text = "لکھائی کا سائز • Text size",
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontFamily = JameelNooriNastaleeqFontFamily,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                ),
+                color = preset.textPrimaryColor
+            )
+            Text(
+                text = "پوری ایپ کی لکھائی بڑی کریں — آنکھوں پر آسان",
+                style = MaterialTheme.typography.bodySmall.copy(fontFamily = JameelNooriNastaleeqFontFamily, fontSize = 13.sp),
+                color = preset.textPrimaryColor.copy(alpha = 0.76f)
+            )
+            Spacer(Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                TEXT_SCALE_OPTIONS.forEach { (scale, label) ->
+                    val selected = kotlin.math.abs(current - scale) < 0.01f
+                    Surface(
+                        onClick = { onSelect(scale) },
+                        shape = RoundedCornerShape(10.dp),
+                        color = if (selected) preset.headerColor else Color.Transparent,
+                        border = BorderStroke(1.dp, Color(0xFFD4AF37)),
+                        modifier = Modifier.weight(1f).testTag("text_scale_$label")
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 4.dp)) {
+                            Text(
+                                "آ",
+                                fontSize = (16 * scale).sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (selected) Color(0xFFFFE082) else preset.textPrimaryColor
+                            )
+                            Text(
+                                label,
+                                fontFamily = JameelNooriNastaleeqFontFamily,
+                                fontSize = 13.sp,
+                                color = if (selected) Color(0xFFFFE082) else preset.textPrimaryColor
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }

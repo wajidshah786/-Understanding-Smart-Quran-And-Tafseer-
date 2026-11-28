@@ -30,6 +30,8 @@ class QuranApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Must run before the settings are first loaded (it tells a fresh install from an update)
+        com.example.data.local.OnboardingState.init(this)
         // Pre-initialize offline Quran dataset for instant access across the entire app
         QuranOfflineDataLoader.init(this)
         QuranWordByWordEngine.init(this)

@@ -31,6 +31,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -91,14 +93,27 @@ class MainActivity : ComponentActivity() {
 
             QuranAppTheme(
                 themeName = settings.selectedTheme,
-                autoNightMode = settings.autoNightMode
+                autoNightMode = settings.autoNightMode,
+                textScale = settings.textScale
             ) {
-                QuranAppMain(
-                    quranViewModel = quranViewModel,
-                    studyViewModel = studyViewModel,
-                    agentViewModel = agentViewModel,
-                    settingsManager = settingsManager
-                )
+                // Feature #27: first-launch setup (fresh installs only)
+                var showOnboarding by remember {
+                    mutableStateOf(!com.example.data.local.OnboardingState.isDone(context))
+                }
+                if (showOnboarding) {
+                    OnboardingScreen(
+                        settingsManager = settingsManager,
+                        player = quranViewModel.audioPlayer,
+                        onFinished = { showOnboarding = false }
+                    )
+                } else {
+                    QuranAppMain(
+                        quranViewModel = quranViewModel,
+                        studyViewModel = studyViewModel,
+                        agentViewModel = agentViewModel,
+                        settingsManager = settingsManager
+                    )
+                }
             }
         }
     }
