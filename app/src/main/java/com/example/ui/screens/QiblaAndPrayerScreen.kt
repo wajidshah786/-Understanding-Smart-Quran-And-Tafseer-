@@ -616,7 +616,7 @@ fun QiblaAndPrayerScreen(
     }
 
     val hijriDateUrdu = remember(currentTickMillis / 60000L, city.timeZoneOffsetHours) {
-        getApproximateHijriDateUrdu(city.timeZoneOffsetHours, currentTickMillis)
+        getApproximateHijriDateUrdu(context, city.timeZoneOffsetHours, currentTickMillis)
     }
     val gregorianDateStr = remember(currentTickMillis / 60000L, city.timeZoneOffsetHours) {
         val locCal = getLocationCalendar(city.timeZoneOffsetHours, currentTickMillis)
@@ -3262,33 +3262,21 @@ internal fun getLocationCalendar(
 }
 
 /**
- * Approximate Hijri Date formatter in Urdu script using the target location's timezone.
+ * Hijri date at the selected location (its own time zone), from the app-wide [com.example.util.HijriDates]
+ * source, so Home, this screen and the Hijri calendar always show the same date.
  */
 private fun getApproximateHijriDateUrdu(
+    context: android.content.Context,
     timeZoneOffsetHours: Double = 5.0,
     currentMillis: Long = System.currentTimeMillis()
 ): String {
     return try {
         val localMillis = currentMillis + (timeZoneOffsetHours * 3600000.0).toLong()
-        // Reference epoch calculation for Islamic lunar calendar
-        val jd = (localMillis / 86400000L) + 2440588L
-        val l = jd - 1948440L + 10632L
-        val n = (l - 1L) / 10631L
-        val l2 = l - 10631L * n + 354L
-        val j = ((10985L - l2) / 5316L) * ((50L * l2) / 17719L) + (l2 / 5670L) * ((43L * l2) / 15238L)
-        val l3 = l2 - ((30L - j) / 15L) * ((17719L * j) / 50L) - (j / 16L) * ((15238L * j) / 43L) + 29L
-        val month = ((24L * l3) / 709L).toInt().coerceIn(1, 12)
-        val day = (l3 - (709L * month) / 24L).toInt().coerceIn(1, 30)
-        val year = (30L * n + j - 30L).toInt()
-
-        val hijriMonthsUrdu = listOf(
-            "محرم الحرام", "صفر المظفر", "ربیع الاول", "ربیع الثانی",
-            "جمادی الاولیٰ", "جمادی الاخریٰ", "رجب المرجب", "شعبان المعظم",
-            "رمضان المبارک", "شوال المکرم", "ذوالقعدہ", "ذوالحجۃ"
-        )
-        "$day ${hijriMonthsUrdu[month - 1]} ${year}ھ"
+        val epochDay = Math.floorDiv(localMillis, 86_400_000L)
+        val h = com.example.util.HijriDates.fromEpochDay(epochDay, com.example.util.HijriDates.adjustment(context))
+        com.example.util.HijriDates.format(h)
     } catch (e: Exception) {
-        "۱۴۴۷ ہجری"
+        "۱۴۴۸ ہجری"
     }
 }
 

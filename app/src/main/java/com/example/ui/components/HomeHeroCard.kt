@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -55,6 +56,7 @@ fun HomeHeroCard(
     gregorianDate: String,
     onOpenPrayerTimes: () -> Unit,
     onOpenMushaf: () -> Unit,
+    onOpenCalendar: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -132,11 +134,21 @@ fun HomeHeroCard(
                     color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp,
                     textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()
                 )
-                Text(
-                    "$hijriDate • $gregorianDate",
-                    color = HeroGoldSoft.copy(alpha = 0.9f), fontSize = 12.5.sp,
-                    textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()
-                )
+                // Tap the date → Hijri calendar (feature #21)
+                // (Urdu and English dates are separate Texts so the bidi algorithm cannot mix them up)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onOpenCalendar)
+                        .testTag("home_hijri_date"),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(gregorianDate, color = HeroGoldSoft.copy(alpha = 0.9f), fontSize = 12.5.sp)
+                    Text("  •  ", color = HeroGoldSoft.copy(alpha = 0.6f), fontSize = 12.5.sp)
+                    Text(hijriDate, color = HeroGoldSoft.copy(alpha = 0.9f), fontSize = 12.5.sp)
+                    Text(" 📅", fontSize = 12.sp)
+                }
 
                 Spacer(Modifier.height(12.dp))
 

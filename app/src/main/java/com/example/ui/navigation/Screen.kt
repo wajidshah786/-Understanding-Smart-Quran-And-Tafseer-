@@ -22,4 +22,5 @@ sealed class Screen(val route: String, val title: String) {
     object Tasbeeh : Screen("tasbeeh", "Digital Tasbeeh")
     object Duas : Screen("duas", "40 Rabbana Duas")
     object Qibla : Screen("qibla", "Qibla & Prayer Times")
+    object HijriCalendar : Screen("hijri_calendar", "Hijri Calendar")
 }

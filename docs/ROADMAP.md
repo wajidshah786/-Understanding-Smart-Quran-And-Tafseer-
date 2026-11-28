@@ -53,7 +53,7 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 |---|---|---|
 | 19 | Qaza namaz ka hisaab | ⏳ |
 | 20 | Roza / Sehri-Iftar auqaat + Ramadan mode | ⏳ |
-| 21 | Islami (Hijri) calendar + aham din | ⏳ |
+| 21 | Islami (Hijri) calendar + aham din, chaand ke mutabiq ±2 din, Home/namaz screen par ek hi tareekh | ✅ |
 | 22 | Tasbeeh ki history aur graph | ⏳ |
 
 ## Batch 6 — Seekhna aur AI

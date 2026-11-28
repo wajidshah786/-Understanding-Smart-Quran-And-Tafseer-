@@ -221,6 +221,7 @@ fun HomeScreen(
     onNavigateToQibla: () -> Unit = {},
     onNavigateToParas: () -> Unit = {},
     onNavigateToMushafPage: (Int) -> Unit = {},
+    onNavigateToRoute: (String) -> Unit = {},
     modifier: Modifier = Modifier,
     onOpenDrawer: () -> Unit = {}
 ) {
@@ -288,19 +289,8 @@ fun HomeScreen(
             "Sun, 25 Oct"
         }
     }
-    val hijriDate = remember {
-        try {
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                val hijrah = java.time.chrono.HijrahDate.now()
-                val formatter = java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy AH", Locale.ENGLISH)
-                hijrah.format(formatter)
-            } else {
-                "1448 AH"
-            }
-        } catch (_: Exception) {
-            "1448 AH"
-        }
-    }
+    // Same Hijri source (and moon-sighting adjustment) as the calendar and prayer screens
+    val hijriDate = remember { com.example.util.HijriDates.formatToday(context) }
 
     if (isJuzSheetOpen) {
         JuzSelectionBottomSheet(
@@ -552,6 +542,7 @@ fun HomeScreen(
                     hijriDate = hijriDate,
                     gregorianDate = gregorianDate,
                     onOpenPrayerTimes = onNavigateToQibla,
+                    onOpenCalendar = { onNavigateToRoute(com.example.ui.navigation.Screen.HijriCalendar.route) },
                     // Resume at the last Mushaf page read (feature #6)
                     onOpenMushaf = { onNavigateToMushafPage(com.example.data.local.MushafProgressStore.lastPage(context)) }
                 )

@@ -237,6 +237,9 @@ fun QuranAppMain(
                     onNavigateToThemes = {
                         navController.navigate(Screen.Theme.route)
                     },
+                    onNavigateToRoute = { route ->
+                        navController.navigate(route) { launchSingleTop = true }
+                    },
                     onCloseDrawer = {
                         coroutineScope.launch { drawerState.close() }
                     }
@@ -413,6 +416,9 @@ fun QuranAppMain(
                     },
                     onNavigateToMushafPage = { pageNum ->
                         navController.navigate(Screen.MushafPage.createRoute(pageNum))
+                    },
+                    onNavigateToRoute = { route ->
+                        navController.navigate(route) { launchSingleTop = true }
                     },
                     onNavigateToAgent = { query ->
                         if (!query.isNullOrBlank()) {
@@ -625,6 +631,10 @@ fun QuranAppMain(
                 QiblaAndPrayerScreen(
                     onNavigateBack = navigateBackSafe
                 )
+            }
+
+            composable(Screen.HijriCalendar.route) {
+                com.example.ui.screens.HijriCalendarScreen(onNavigateBack = navigateBackSafe)
             }
         }
     }

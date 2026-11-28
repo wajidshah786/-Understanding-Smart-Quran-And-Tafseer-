@@ -124,6 +124,7 @@ fun AppDrawer(
     onNavigateToSaved: () -> Unit = {},
     onNavigateToStats: () -> Unit = {},
     onNavigateToThemes: () -> Unit = {},
+    onNavigateToRoute: (String) -> Unit = {},
     onCloseDrawer: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -981,6 +982,16 @@ fun AppDrawer(
                                         bgColor = Color(0xFFF3E8FF),
                                         borderColor = Color(0xFFA855F7),
                                         onClick = { showSajdahDialog = true }
+                                    ),
+                                    QuickGridTool(
+                                        id = "hijri_calendar",
+                                        titleEn = "Hijri Calendar",
+                                        titleUr = "اسلامی کیلنڈر",
+                                        icon = Icons.Filled.CalendarMonth,
+                                        tint = Color(0xFF0E7490),
+                                        bgColor = Color(0xFFCFFAFE),
+                                        borderColor = Color(0xFF06B6D4),
+                                        onClick = { onCloseDrawer(); onNavigateToRoute(com.example.ui.navigation.Screen.HijriCalendar.route) }
                                     )
                                 )
                             }
@@ -1057,6 +1068,8 @@ fun AppDrawer(
                                                 }
                                             }
                                         }
+                                        // keep the last row's tiles the same width as the others
+                                        repeat(4 - rowTools.size) { Spacer(Modifier.weight(1f)) }
                                     }
                                 }
                             }
