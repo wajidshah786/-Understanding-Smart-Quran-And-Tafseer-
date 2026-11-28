@@ -56,7 +56,7 @@ class RecitationPlaybackService : Service() {
                 // above ~5/s, which once lost the final "paused" update. Only re-post when what the
                 // notification SHOWS changes.
                 player.playbackState
-                    .map { st -> NotiKey(st.currentSurah, st.currentAyah, st.isPlaying, st.isPaused, st.isBuffering, st.reciterId) to st }
+                    .map { st -> NotiKey(st.currentSurah, st.currentAyah, st.isPlaying, st.isPaused, st.isBuffering, st.reciterId, st.isPlayingTranslation) to st }
                     .distinctUntilChangedBy { it.first }
                     .collect { (_, st) ->
                         if (!st.isPlaying && !st.isPaused && !st.isBuffering) {
@@ -106,8 +106,12 @@ class RecitationPlaybackService : Service() {
             .setSmallIcon(R.drawable.ic_stat_mosque)
             .setContentTitle(title)
             .setContentText(
-                if (com.example.ui.i18n.UiLang.isEnglish(this)) st.reciterName.ifBlank { st.reciterNameUrdu }
-                else st.reciterNameUrdu.ifBlank { st.reciterName }
+                when {
+                    st.isPlayingTranslation && com.example.ui.i18n.UiLang.isEnglish(this) -> "Urdu translation — Shamshad Ali Khan"
+                    st.isPlayingTranslation -> "اردو ترجمہ — شمشاد علی خان"
+                    com.example.ui.i18n.UiLang.isEnglish(this) -> st.reciterName.ifBlank { st.reciterNameUrdu }
+                    else -> st.reciterNameUrdu.ifBlank { st.reciterName }
+                }
             )
             .setContentIntent(open)
             .setDeleteIntent(action(ACTION_STOP, 5)) // swiping it away (when paused) stops recitation
@@ -129,7 +133,8 @@ class RecitationPlaybackService : Service() {
     }
 
     private data class NotiKey(
-        val surah: Int, val ayah: Int, val playing: Boolean, val paused: Boolean, val buffering: Boolean, val reciter: String
+        val surah: Int, val ayah: Int, val playing: Boolean, val paused: Boolean, val buffering: Boolean, val reciter: String,
+        val translation: Boolean
     )
 
     override fun onDestroy() {

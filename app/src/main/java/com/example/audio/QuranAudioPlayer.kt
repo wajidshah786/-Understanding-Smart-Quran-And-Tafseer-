@@ -301,8 +301,18 @@ data class AudioPlaybackState(
     val progressFraction: Float = 0f,
     val rangeStartAyah: Int? = null,
     val rangeEndAyah: Int? = null,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    /** After each Arabic ayah, play its Urdu translation (Shamshad Ali Khan) before moving on. */
+    val urduAfterArabic: Boolean = false,
+    /** True while the Urdu translation of the current ayah is playing (the qari stays selected). */
+    val isPlayingTranslation: Boolean = false
 )
+
+/** Voice used for the "Arabic + Urdu" mode. */
+const val URDU_TRANSLATION_RECITER_ID = "ur.khan"
+
+/** Urdu translation "reciters" — the Arabic + Urdu mode is not applied on top of these. */
+fun isUrduTranslationReciter(reciterId: String): Boolean = reciterId.startsWith("ur.")
 
 class QuranAudioPlayer(context: Context) {
 
@@ -328,7 +338,8 @@ class QuranAudioPlayer(context: Context) {
             reciterStyleBadge = initialReciter.styleBadge,
             repeatMode = initialRepeatMode,
             playbackSpeed = initialSpeed,
-            autoAdvance = initialAutoAdvance
+            autoAdvance = initialAutoAdvance,
+            urduAfterArabic = prefs.getBoolean("urdu_after_arabic", false)
         )
     )
     val playbackState: StateFlow<AudioPlaybackState> = _playbackState.asStateFlow()
@@ -434,6 +445,16 @@ class QuranAudioPlayer(context: Context) {
 
     fun toggleAutoAdvance() {
         setAutoAdvance(!_playbackState.value.autoAdvance)
+    }
+
+    /** Arabic + Urdu mode: every Arabic ayah is followed by Shamshad Ali Khan's Urdu translation of it. */
+    fun setUrduAfterArabic(enabled: Boolean) {
+        prefs.edit().putBoolean("urdu_after_arabic", enabled).apply()
+        _playbackState.value = _playbackState.value.copy(urduAfterArabic = enabled)
+    }
+
+    fun toggleUrduAfterArabic() {
+        setUrduAfterArabic(!_playbackState.value.urduAfterArabic)
     }
 
     fun setHifzRange(startAyah: Int?, endAyah: Int?) {
@@ -557,7 +578,8 @@ class QuranAudioPlayer(context: Context) {
         ayahNumber: Int,
         audioUrl: String = "",
         reciterIdOverride: String? = null,
-        forceEveryAyahFallback: Boolean = false
+        forceEveryAyahFallback: Boolean = false,
+        translationPhase: Boolean = false
     ) {
         val safeSurah = surahNumber.coerceIn(1, 114)
         val totalAyahs = getVerseCountForSurah(safeSurah)
@@ -579,6 +601,8 @@ class QuranAudioPlayer(context: Context) {
         }
 
         val reciterChanged = reciterIdOverride != null && reciterIdOverride != currentState.reciterId
+        // The Arabic qari chosen by the user (kept while the Urdu translation plays)
+        val arabicReciterId = if (translationPhase) currentState.reciterId else (reciterIdOverride ?: currentState.reciterId)
         lastSurahNumber = safeSurah
         lastAyahNumber = safeAyah
         lastAudioUrl = audioUrl
@@ -605,10 +629,11 @@ class QuranAudioPlayer(context: Context) {
             currentSurahNameAr = getSurahNameAr(safeSurah),
             surahProgressFraction = surahFraction,
             isBuffering = true,
-            reciterId = reciter.id,
-            reciterName = reciter.nameEnglish,
-            reciterNameUrdu = reciter.nameUrdu,
-            reciterStyleBadge = reciter.styleBadge,
+            reciterId = if (translationPhase) currentState.reciterId else reciter.id,
+            reciterName = if (translationPhase) currentState.reciterName else reciter.nameEnglish,
+            reciterNameUrdu = if (translationPhase) currentState.reciterNameUrdu else reciter.nameUrdu,
+            reciterStyleBadge = if (translationPhase) currentState.reciterStyleBadge else reciter.styleBadge,
+            isPlayingTranslation = translationPhase,
             currentPositionMs = 0,
             durationMs = 0,
             progressFraction = 0f,
@@ -632,11 +657,16 @@ class QuranAudioPlayer(context: Context) {
                 // Feature #18: keep the CPU awake while reciting with the screen off
                 setWakeMode(appContext, android.os.PowerManager.PARTIAL_WAKE_LOCK)
                 setOnPreparedListener { mp ->
-                    // Continuous play: fetch the next ayah now so it starts instantly and offline
+                    // Continuous play: fetch what comes next now so it starts instantly and offline
+                    val wantsUrdu = _playbackState.value.urduAfterArabic && !translationPhase &&
+                        !isUrduTranslationReciter(activeReciterId)
+                    if (wantsUrdu) {
+                        AudioCache.prefetch(resolvePrimaryUrl(safeSurah, safeAyah, "", URDU_TRANSLATION_RECITER_ID))
+                    }
                     if (_playbackState.value.autoAdvance && safeAyah < totalAyahs) {
                         AudioCache.prefetch(
-                            if (usedFallbackUrl) resolveEveryAyahUrl(safeSurah, safeAyah + 1, activeReciterId)
-                            else resolvePrimaryUrl(safeSurah, safeAyah + 1, "", activeReciterId)
+                            if (usedFallbackUrl && !translationPhase) resolveEveryAyahUrl(safeSurah, safeAyah + 1, arabicReciterId)
+                            else resolvePrimaryUrl(safeSurah, safeAyah + 1, "", arabicReciterId)
                         )
                     }
                     val dur = try { mp.duration.coerceAtLeast(0) } catch (_: Exception) { 0 }
@@ -660,8 +690,21 @@ class QuranAudioPlayer(context: Context) {
                     val st = _playbackState.value
                     val mode = st.repeatMode
                     val nextCount = st.currentRepeatCount + 1
+                    val wantsUrdu = st.urduAfterArabic && !isUrduTranslationReciter(activeReciterId)
 
-                    if (mode == -1) {
+                    if (translationPhase) {
+                        // The Urdu translation of this ayah has finished: go on with the Arabic qari
+                        _playbackState.value = st.copy(isPlayingTranslation = false, currentRepeatCount = 0, progressFraction = 1f)
+                        if (mode == -1) {
+                            playAyah(safeSurah, safeAyah, "", arabicReciterId, false)
+                        } else {
+                            continueAfterAyah(safeSurah, safeAyah, totalAyahs, arabicReciterId, false)
+                        }
+                    } else if (wantsUrdu && (mode == -1 || nextCount >= mode)) {
+                        // Arabic (and its repeats) done: now the same ayah in Urdu
+                        _playbackState.value = st.copy(currentRepeatCount = 0)
+                        playAyah(safeSurah, safeAyah, "", URDU_TRANSLATION_RECITER_ID, false, translationPhase = true)
+                    } else if (mode == -1) {
                         // Infinite Hifz Loop for this Ayah
                         playAyah(safeSurah, safeAyah, audioUrl, activeReciterId, usedFallbackUrl)
                     } else if (nextCount < mode) {
@@ -672,46 +715,18 @@ class QuranAudioPlayer(context: Context) {
                             currentRepeatCount = 0,
                             progressFraction = 1f
                         )
-                        if (st.autoAdvance) {
-                            // Check if Hifz A-B Range is active
-                            val rStart = st.rangeStartAyah
-                            val rEnd = st.rangeEndAyah
-                            if (rStart != null && rEnd != null && rEnd >= rStart) {
-                                val nextInRange = if (safeAyah < rEnd) safeAyah + 1 else rStart
-                                playAyah(safeSurah, nextInRange.coerceIn(1, totalAyahs), "", activeReciterId, usedFallbackUrl)
-                            } else if (safeAyah < totalAyahs) {
-                                // Advance seamlessly to the next Ayah of the Surah without unmounting the UI
-                                onAyahCompletedListener?.invoke(safeSurah, safeAyah)
-                                playAyah(safeSurah, safeAyah + 1, "", activeReciterId, usedFallbackUrl)
-                            } else {
-                                // Completed the entire Surah! Continue to next Surah if < 114
-                                onAyahCompletedListener?.invoke(safeSurah, safeAyah)
-                                if (safeSurah < 114) {
-                                    playAyah(safeSurah + 1, 1, "", activeReciterId, usedFallbackUrl)
-                                } else {
-                                    _playbackState.value = _playbackState.value.copy(
-                                        isPlaying = false,
-                                        isPaused = false,
-                                        isBuffering = false,
-                                        progressFraction = 1f
-                                    )
-                                }
-                            }
-                        } else {
-                            onAyahCompletedListener?.invoke(safeSurah, safeAyah)
-                            _playbackState.value = _playbackState.value.copy(
-                                isPlaying = false,
-                                isPaused = false,
-                                isBuffering = false,
-                                progressFraction = 1f
-                            )
-                        }
+                        continueAfterAyah(safeSurah, safeAyah, totalAyahs, activeReciterId, usedFallbackUrl)
                     }
                 }
                 setOnErrorListener { _, what, extra ->
                     Log.e("QuranAudioPlayer", "MediaPlayer error: what=$what extra=$extra url=$resolvedUrl")
                     stopProgressTracker()
-                    if (playingFromDevice) {
+                    if (translationPhase) {
+                        // Urdu audio of this ayah could not be played: carry on with the Arabic
+                        if (playingFromDevice) AudioCache.evict(resolvedUrl)
+                        _playbackState.value = _playbackState.value.copy(isPlayingTranslation = false)
+                        continueAfterAyah(safeSurah, safeAyah, totalAyahs, arabicReciterId, false)
+                    } else if (playingFromDevice) {
                         // The saved file is damaged: delete it and play the same ayah online again
                         AudioCache.evict(resolvedUrl)
                         playAyah(safeSurah, safeAyah, audioUrl, activeReciterId, usedFallbackUrl)
@@ -747,7 +762,11 @@ class QuranAudioPlayer(context: Context) {
             }
         } catch (e: Exception) {
             Log.e("QuranAudioPlayer", "Exception in playAyah", e)
-            if (!usedFallbackUrl) {
+            if (translationPhase) {
+                // Never let the Urdu step replace the selected qari: skip it and carry on
+                _playbackState.value = _playbackState.value.copy(isPlayingTranslation = false)
+                continueAfterAyah(safeSurah, safeAyah, totalAyahs, arabicReciterId, false)
+            } else if (!usedFallbackUrl) {
                 playAyah(
                     surahNumber = safeSurah,
                     ayahNumber = safeAyah,
@@ -763,6 +782,45 @@ class QuranAudioPlayer(context: Context) {
                     errorMessage = "Unable to play audio stream."
                 )
             }
+        }
+    }
+
+    /** After an ayah (and its Urdu translation, if on): next ayah, A–B range, next surah, or stop. */
+    private fun continueAfterAyah(surah: Int, ayah: Int, totalAyahs: Int, reciterId: String, fallback: Boolean) {
+        val st = _playbackState.value
+        if (st.autoAdvance) {
+            // Check if Hifz A-B Range is active
+            val rStart = st.rangeStartAyah
+            val rEnd = st.rangeEndAyah
+            if (rStart != null && rEnd != null && rEnd >= rStart) {
+                val nextInRange = if (ayah < rEnd) ayah + 1 else rStart
+                playAyah(surah, nextInRange.coerceIn(1, totalAyahs), "", reciterId, fallback)
+            } else if (ayah < totalAyahs) {
+                // Advance seamlessly to the next Ayah of the Surah without unmounting the UI
+                onAyahCompletedListener?.invoke(surah, ayah)
+                playAyah(surah, ayah + 1, "", reciterId, fallback)
+            } else {
+                // Completed the entire Surah! Continue to next Surah if < 114
+                onAyahCompletedListener?.invoke(surah, ayah)
+                if (surah < 114) {
+                    playAyah(surah + 1, 1, "", reciterId, fallback)
+                } else {
+                    _playbackState.value = _playbackState.value.copy(
+                        isPlaying = false,
+                        isPaused = false,
+                        isBuffering = false,
+                        progressFraction = 1f
+                    )
+                }
+            }
+        } else {
+            onAyahCompletedListener?.invoke(surah, ayah)
+            _playbackState.value = _playbackState.value.copy(
+                isPlaying = false,
+                isPaused = false,
+                isBuffering = false,
+                progressFraction = 1f
+            )
         }
     }
 

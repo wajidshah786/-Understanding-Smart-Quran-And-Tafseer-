@@ -18,6 +18,7 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 | Word-by-Word: Urdu awaaz (404) theek, Ghamdi ID theek, Farhat Hashmi naya qari | ✅ |
 | Word-by-Word: 10 qurra par asal lafz-ba-lafz timing ("⏱ ہم آہنگ") | ✅ |
 | Word-by-Word: qari picker bara aur aasan | ⚠️ ungli se test baqi |
+| Audio: "+ اردو ترجمہ" — har aayat arabi (chuna hua qari) phir Urdu tarjuma (Shamshad Ali Khan), phir agli aayat | ⚠️ phone test baqi |
 | Home: naya hero card (salam, Hijri tareekh, agli namaz countdown) | ✅ |
 | Alarm dohre lagne ki ghalti | ✅ |
 

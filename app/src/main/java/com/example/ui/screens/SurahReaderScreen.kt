@@ -995,6 +995,7 @@ fun SurahReaderScreen(
                             quranViewModel.audioPlayer.cycleRepeatMode()
                             appSettingsManager.setRepeatMode(quranViewModel.audioPlayer.playbackState.value.repeatMode)
                         },
+                        onToggleUrdu = { quranViewModel.audioPlayer.toggleUrduAfterArabic() },
                         onToggleAutoAdvance = {
                             quranViewModel.audioPlayer.toggleAutoAdvance()
                             appSettingsManager.setAutoAdvance(quranViewModel.audioPlayer.playbackState.value.autoAdvance)
@@ -1322,6 +1323,9 @@ fun SurahReaderScreen(
                                             )
                                         }
                                     }
+
+                                    // Arabic + Urdu: after each Arabic ayah, its Urdu translation (Shamshad Ali Khan)
+                                    com.example.ui.components.UrduTranslationPill(player = quranViewModel.audioPlayer)
 
                                     // Feature #17: save this surah for offline listening (selected reciter)
                                     com.example.ui.components.SurahDownloadPill(

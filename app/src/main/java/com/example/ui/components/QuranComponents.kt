@@ -3499,7 +3499,8 @@ fun AudioPlayerFloatingBar(
     onCycleSpeed: () -> Unit = {},
     onCycleRepeat: () -> Unit = {},
     onToggleAutoAdvance: () -> Unit = {},
-    onPlayFullSurah: () -> Unit = {}
+    onPlayFullSurah: () -> Unit = {},
+    onToggleUrdu: () -> Unit = {}
 ) {
     var isStudioExpanded by remember { mutableStateOf(false) }
 
@@ -3899,6 +3900,32 @@ fun AudioPlayerFloatingBar(
                                 softWrap = false
                             )
                         }
+                    }
+
+                    // Arabic + Urdu: after each ayah, its Urdu translation (Shamshad Ali Khan)
+                    Surface(
+                        onClick = onToggleUrdu,
+                        shape = RoundedCornerShape(7.dp),
+                        color = if (playbackState.urduAfterArabic) Color(0xFFB45309) else Color.White.copy(alpha = 0.12f),
+                        border = androidx.compose.foundation.BorderStroke(
+                            0.7.dp,
+                            if (playbackState.urduAfterArabic) Color(0xFFFFE082) else Gold400.copy(alpha = 0.55f)
+                        ),
+                        modifier = Modifier.testTag("bar_urdu_toggle")
+                    ) {
+                        Text(
+                            text = if (playbackState.isPlayingTranslation) "🔊 اردو" else "+ اردو",
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontFamily = JameelNooriNastaleeqFontFamily,
+                                fontSize = 11.sp,
+                                lineHeight = 14.sp,
+                                fontWeight = FontWeight.Bold
+                            ),
+                            color = Color(0xFFFFE082),
+                            maxLines = 1,
+                            softWrap = false
+                        )
                     }
                 }
 
