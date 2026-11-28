@@ -1600,7 +1600,16 @@ fun WordByWordAudioStudioDialog(
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { morphInfo = null },
             confirmButton = { androidx.compose.material3.TextButton(onClick = { morphInfo = null }) { Text("ٹھیک ہے") } },
-            title = { Text("«$word» • صرف و نحو", fontWeight = FontWeight.Bold, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()) },
+            // Starts with Urdu and is forced right-to-left: a leading "«" made the line lay out left-to-right
+            title = {
+                Text(
+                    "صرف و نحو: $word",
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Right,
+                    style = androidx.compose.ui.text.TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Rtl),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            },
             text = {
                 Column(horizontalAlignment = Alignment.End, modifier = Modifier.fillMaxWidth().testTag("morph_dialog")) {
                     m.rootArabic?.let {
