@@ -21,6 +21,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.lang.ref.WeakReference
 
@@ -50,13 +52,19 @@ class RecitationPlaybackService : Service() {
         startInForeground(buildNotification(player.playbackState.value))
         if (watchJob == null) {
             watchJob = scope.launch {
-                player.playbackState.collect { st ->
-                    if (!st.isPlaying && !st.isPaused && !st.isBuffering) {
-                        stopSelf() // stopped / finished
-                    } else {
-                        notify(buildNotification(st))
+                // The player updates its position ~10x per second; Android drops notification updates
+                // above ~5/s, which once lost the final "paused" update. Only re-post when what the
+                // notification SHOWS changes.
+                player.playbackState
+                    .map { st -> NotiKey(st.currentSurah, st.currentAyah, st.isPlaying, st.isPaused, st.isBuffering, st.reciterId) to st }
+                    .distinctUntilChangedBy { it.first }
+                    .collect { (_, st) ->
+                        if (!st.isPlaying && !st.isPaused && !st.isBuffering) {
+                            stopSelf() // stopped / finished
+                        } else {
+                            notify(buildNotification(st))
+                        }
                     }
-                }
             }
         }
         return START_NOT_STICKY
@@ -99,6 +107,7 @@ class RecitationPlaybackService : Service() {
             .setContentTitle(title)
             .setContentText(st.reciterNameUrdu.ifBlank { st.reciterName })
             .setContentIntent(open)
+            .setDeleteIntent(action(ACTION_STOP, 5)) // swiping it away (when paused) stops recitation
             .setOngoing(st.isPlaying || st.isBuffering)
             .setOnlyAlertOnce(true)
             .setSilent(true)
@@ -111,13 +120,20 @@ class RecitationPlaybackService : Service() {
             .build()
     }
 
+    private data class NotiKey(
+        val surah: Int, val ayah: Int, val playing: Boolean, val paused: Boolean, val buffering: Boolean, val reciter: String
+    )
+
     override fun onDestroy() {
         scope.cancel()
         super.onDestroy()
     }
 
     companion object {
-        private const val CHANNEL = "recitation_playback"
+        // v2: IMPORTANCE_DEFAULT (still silent). Some phones (e.g. TECNO HiOS) fold IMPORTANCE_LOW
+        // notifications into a collapsed "silent" row where the ⏯ controls are not visible.
+        private const val CHANNEL = "recitation_playback_v2"
+        private const val OLD_CHANNEL = "recitation_playback"
         private const val NOTIFICATION_ID = 5100
         private const val ACTION_TOGGLE = "toggle"
         private const val ACTION_NEXT = "next"
@@ -128,9 +144,13 @@ class RecitationPlaybackService : Service() {
 
         fun createChannel(context: Context) {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-            context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
-                NotificationChannel(CHANNEL, "تلاوت • Recitation", NotificationManager.IMPORTANCE_LOW).apply {
+            val nm = context.getSystemService(NotificationManager::class.java) ?: return
+            nm.deleteNotificationChannel(OLD_CHANNEL)
+            nm.createNotificationChannel(
+                NotificationChannel(CHANNEL, "تلاوت • Recitation", NotificationManager.IMPORTANCE_DEFAULT).apply {
                     description = "جاری تلاوت کے کنٹرول"
+                    setSound(null, null)       // never makes a sound of its own
+                    enableVibration(false)
                     setShowBadge(false)
                 }
             )

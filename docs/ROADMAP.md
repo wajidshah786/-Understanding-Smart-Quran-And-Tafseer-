@@ -46,7 +46,7 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 |---|---|---|
 | 16 | Mazeed "⏱ ہم آہنگ" qurra (Hani ar-Rifai, Minshawi Mujawwad, Tablawi) | ⚠️ |
 | 17 | Poori surah ki tilawat offline download (progress ke saath) | ⚠️ |
-| 18 | Background play (screen band ho tab bhi, notification controls) | ⚠️ |
+| 18 | Background play (screen band ho tab bhi, notification controls: ⏮ ⏯ ⏭, swipe = band) | ✅ |
 
 ## Batch 5 — Ibadat
 | # | Feature | Haalat |
