@@ -992,6 +992,16 @@ fun AppDrawer(
                                         bgColor = Color(0xFFCFFAFE),
                                         borderColor = Color(0xFF06B6D4),
                                         onClick = { onCloseDrawer(); onNavigateToRoute(com.example.ui.navigation.Screen.HijriCalendar.route) }
+                                    ),
+                                    QuickGridTool(
+                                        id = "qaza",
+                                        titleEn = "Qaza Tracker",
+                                        titleUr = "قضا نمازیں",
+                                        icon = Icons.Filled.EventRepeat,
+                                        tint = Color(0xFF9F1239),
+                                        bgColor = Color(0xFFFFE4E6),
+                                        borderColor = Color(0xFFFB7185),
+                                        onClick = { onCloseDrawer(); onNavigateToRoute(com.example.ui.navigation.Screen.Qaza.route) }
                                     )
                                 )
                             }

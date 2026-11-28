@@ -636,6 +636,10 @@ fun QuranAppMain(
             composable(Screen.HijriCalendar.route) {
                 com.example.ui.screens.HijriCalendarScreen(onNavigateBack = navigateBackSafe)
             }
+
+            composable(Screen.Qaza.route) {
+                com.example.ui.screens.QazaScreen(onNavigateBack = navigateBackSafe)
+            }
         }
     }
 }

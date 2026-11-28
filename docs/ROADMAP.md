@@ -51,7 +51,7 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 ## Batch 5 — Ibadat
 | # | Feature | Haalat |
 |---|---|---|
-| 19 | Qaza namaz ka hisaab | ⏳ |
+| 19 | Qaza namaz ka hisaab: har namaz (+ witr Hanafi) aur roze, "ادا کی", calculator, rozana hadaf | ✅ |
 | 20 | Ramadan mode: Home card (roza number, sehri/iftar + countdown, duas), sehri/iftar notifications, roza record | ✅ |
 | 21 | Islami (Hijri) calendar + aham din, chaand ke mutabiq ±2 din, Home/namaz screen par ek hi tareekh | ✅ |
 | 22 | Tasbeeh ki history aur graph | ⏳ |
