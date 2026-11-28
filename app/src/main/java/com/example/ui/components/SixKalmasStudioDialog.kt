@@ -929,7 +929,8 @@ fun SixKalmasStudioDialog(
                                         style = kalmaUrduCompactStyle(10f, FontWeight.Bold),
                                         color = if (showMuftiQariPicker) KalmaEmeraldDeep else Color.White,
                                         maxLines = 1,
-                                        softWrap = false
+                                        softWrap = false,
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                     Icon(
                                         imageVector = if (showMuftiQariPicker) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
@@ -951,7 +952,8 @@ fun SixKalmasStudioDialog(
                                     color = Color.White,
                                     maxLines = 1,
                                     softWrap = false,
-                                    overflow = TextOverflow.Ellipsis
+                                    overflow = TextOverflow.Ellipsis,
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                         }
@@ -1161,14 +1163,16 @@ fun SixKalmasStudioDialog(
                                     color = Color(0xFFA7F3D0),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = "🎙️ لفظ بہ لفظ اور مکمل تلاوت قراء الگ الگ:",
                                     style = kalmaUrduCompactStyle(10.5f, FontWeight.Bold),
                                     color = KalmaGoldBright,
-                                    maxLines = 1
+                                    maxLines = 1,
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
 
@@ -1195,7 +1199,8 @@ fun SixKalmasStudioDialog(
                                             style = kalmaUrduCompactStyle(9.5f, FontWeight.Bold),
                                             color = if (kalmaReciterFilter == 2) KalmaGoldBright else Color(0xFFBAE6FD),
                                             maxLines = 1,
-                                            softWrap = false
+                                            softWrap = false,
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                     }
                                 }
@@ -1218,7 +1223,8 @@ fun SixKalmasStudioDialog(
                                             style = kalmaUrduCompactStyle(9.5f, FontWeight.Bold),
                                             color = if (kalmaReciterFilter == 1) KalmaGoldBright else Color(0xFFA7F3D0),
                                             maxLines = 1,
-                                            softWrap = false
+                                            softWrap = false,
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                     }
                                 }
@@ -1271,7 +1277,8 @@ fun SixKalmasStudioDialog(
                                                 text = "🔤 حصہ اول: لفظ بہ لفظ تلاوت و تفہیم کرنے والے قراء (${JuzDataset.toArabicNumerals(WBW_WORD_BY_WORD_VOICES.size)})",
                                                 style = kalmaUrduCompactStyle(10f, FontWeight.Bold),
                                                 color = Color(0xFF6EE7B7),
-                                                maxLines = 1
+                                                maxLines = 1,
+                                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                             )
                                             WBW_WORD_BY_WORD_VOICES.chunked(2).forEach { pair ->
                                                 Row(
@@ -1329,7 +1336,8 @@ fun SixKalmasStudioDialog(
                                                                             color = KalmaGoldBright,
                                                                             maxLines = 1,
                                                                             softWrap = false,
-                                                                            modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 0.5.dp)
+                                                                            modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 0.5.dp),
+                                                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                                         )
                                                                     }
                                                                 }
@@ -1340,7 +1348,8 @@ fun SixKalmasStudioDialog(
                                                                     color = if (isSelected) KalmaEmeraldDeep else Color.White,
                                                                     maxLines = 1,
                                                                     softWrap = false,
-                                                                    overflow = TextOverflow.Ellipsis
+                                                                    overflow = TextOverflow.Ellipsis,
+                                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                                 )
                                                             }
                                                         }
@@ -1368,7 +1377,8 @@ fun SixKalmasStudioDialog(
                                                 text = "📖 حصہ دوم: مکمل تلاوت کرنے والے قراء (${JuzDataset.toArabicNumerals(WBW_FULL_AYAH_SURAH_VOICES.size)})",
                                                 style = kalmaUrduCompactStyle(10f, FontWeight.Bold),
                                                 color = KalmaGoldBright,
-                                                maxLines = 1
+                                                maxLines = 1,
+                                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                             )
                                             WBW_FULL_AYAH_SURAH_VOICES.chunked(2).forEach { pair ->
                                                 Row(
@@ -1424,7 +1434,8 @@ fun SixKalmasStudioDialog(
                                                                             color = KalmaGoldBright,
                                                                             maxLines = 1,
                                                                             softWrap = false,
-                                                                            modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 0.5.dp)
+                                                                            modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 0.5.dp),
+                                                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                                         )
                                                                     }
                                                                 }
@@ -1435,7 +1446,8 @@ fun SixKalmasStudioDialog(
                                                                     color = if (isSelected) KalmaEmeraldDeep else Color.White,
                                                                     maxLines = 1,
                                                                     softWrap = false,
-                                                                    overflow = TextOverflow.Ellipsis
+                                                                    overflow = TextOverflow.Ellipsis,
+                                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                                 )
                                                             }
                                                         }
@@ -1821,7 +1833,8 @@ fun SixKalmasStudioDialog(
                                 Text(
                                     text = "بند کریں • Done",
                                     style = kalmaUrduCompactStyle(11.5f, FontWeight.Bold),
-                                    color = Color(0xFFFFF8DC)
+                                    color = Color(0xFFFFF8DC),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                         }
@@ -2124,7 +2137,8 @@ fun SixKalmaInteractiveCard(
                             color = KalmaGoldBright,
                             maxLines = 1,
                             softWrap = false,
-                            textAlign = TextAlign.Right
+                            textAlign = TextAlign.Right,
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
 
@@ -2160,7 +2174,8 @@ fun SixKalmaInteractiveCard(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             textAlign = TextAlign.Right,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier.weight(1f),
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
                 }
@@ -2465,7 +2480,8 @@ fun SixKalmaInteractiveCard(
                                                 Text(
                                                     text = "◀ پچھلا لفظ",
                                                     style = kalmaUrduCompactStyle(9f, FontWeight.Bold),
-                                                    color = if (safeFocusedIdx > 0) KalmaEmeraldMid else Color.Gray
+                                                    color = if (safeFocusedIdx > 0) KalmaEmeraldMid else Color.Gray,
+                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                 )
                                             }
                                         }
@@ -2512,7 +2528,8 @@ fun SixKalmaInteractiveCard(
                                                 Text(
                                                     text = "اگلا لفظ ▶",
                                                     style = kalmaUrduCompactStyle(9f, FontWeight.Bold),
-                                                    color = if (safeFocusedIdx < wordBreakdownList.size - 1) KalmaEmeraldMid else Color.Gray
+                                                    color = if (safeFocusedIdx < wordBreakdownList.size - 1) KalmaEmeraldMid else Color.Gray,
+                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                 )
                                             }
                                         }
@@ -2542,14 +2559,16 @@ fun SixKalmaInteractiveCard(
                                                 text = "معنی: ${spotlightPhrase.urdu} (${spotlightPhrase.english})",
                                                 style = kalmaUrduCompactStyle(12.5f, FontWeight.Bold),
                                                 color = Color(0xFF064E3B),
-                                                textAlign = TextAlign.Right
+                                                textAlign = TextAlign.Right,
+                                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                             )
                                             if (spotlightPhrase.muftiNoteUrdu.isNotBlank()) {
                                                 Text(
                                                     text = "🎙️ نکتہ: ${spotlightPhrase.muftiNoteUrdu}",
                                                     style = kalmaUrduCompactStyle(10.5f, FontWeight.Normal),
                                                     color = Color(0xFF92400E),
-                                                    textAlign = TextAlign.Right
+                                                    textAlign = TextAlign.Right,
+                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                 )
                                             }
                                         }
@@ -2595,12 +2614,14 @@ fun SixKalmaInteractiveCard(
                         Text(
                             text = "ہر لفظ پر ٹیپ کر کے $selectedMuftiBadge کی آواز اور معنی سنیں",
                             style = kalmaUrduCompactStyle(10.5f, FontWeight.Bold),
-                            color = KalmaEmeraldMid
+                            color = KalmaEmeraldMid,
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                         Text(
                             text = "کل الفاظ: ${JuzDataset.toArabicNumerals(wordBreakdownList.size)}",
                             style = kalmaUrduCompactStyle(10.5f, FontWeight.Bold),
-                            color = Color(0xFF064E3B)
+                            color = Color(0xFF064E3B),
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
 
@@ -2822,7 +2843,8 @@ fun SixKalmaInteractiveCard(
                                         Text(
                                             text = "درست الفاظ: ${JuzDataset.toArabicNumerals(matchedCount)}/${JuzDataset.toArabicNumerals(totalCount)} • باقی: ${JuzDataset.toArabicNumerals(missedIndices.size)}",
                                             style = kalmaUrduCompactStyle(10f, FontWeight.Bold),
-                                            color = Color(0xFF065F46)
+                                            color = Color(0xFF065F46),
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                         if (recognizedTranscript.isNotBlank()) {
                                             Text(
@@ -2848,7 +2870,8 @@ fun SixKalmaInteractiveCard(
                                             style = kalmaUrduCompactStyle(9.5f, FontWeight.Bold),
                                             color = Color(0xFF9F1239),
                                             modifier = Modifier.fillMaxWidth(),
-                                            textAlign = TextAlign.Right
+                                            textAlign = TextAlign.Right,
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                             LazyRow(
@@ -2954,7 +2977,8 @@ fun SixKalmaInteractiveCard(
                         Text(
                             text = "بامحاورہ اردو ترجمہ تشریح:",
                             style = kalmaUrduCompactStyle(11f, FontWeight.Bold),
-                            color = KalmaEmeraldMid
+                            color = KalmaEmeraldMid,
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
 
@@ -3107,7 +3131,8 @@ fun SixKalmaInteractiveCard(
                                 style = kalmaUrduCompactStyle(10.5f, FontWeight.Bold),
                                 color = KalmaEmeraldMid,
                                 maxLines = 1,
-                                softWrap = false
+                                softWrap = false,
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }
@@ -3157,7 +3182,8 @@ fun SixKalmaInteractiveCard(
                             Text(
                                 text = "کاپی",
                                 style = kalmaUrduCompactStyle(9.5f, FontWeight.Bold),
-                                color = Color(0xFF334155)
+                                color = Color(0xFF334155),
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }
@@ -3184,7 +3210,8 @@ fun SixKalmaInteractiveCard(
                             Text(
                                 text = "شیئر",
                                 style = kalmaUrduCompactStyle(9.5f, FontWeight.Bold),
-                                color = KalmaEmeraldMid
+                                color = KalmaEmeraldMid,
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }
@@ -3219,7 +3246,8 @@ private fun KalmaToggleMiniChip(
                 style = kalmaUrduCompactStyle(9.5f, FontWeight.Bold),
                 color = if (active) KalmaEmeraldMid else Color(0xFF475569),
                 maxLines = 1,
-                softWrap = false
+                softWrap = false,
+                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
             )
         }
     }

@@ -1117,14 +1117,16 @@ fun StatsScreen(
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = StatsGoldLight,
-                                        maxLines = 1
+                                        maxLines = 1,
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                     Text(
                                         text = "📖 صفحہ $estimatedMushafPages / 604 • باقی: $remainingVerses آیات",
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         color = Color.White.copy(alpha = 0.90f),
-                                        maxLines = 1
+                                        maxLines = 1,
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                 }
                             }
@@ -1285,7 +1287,8 @@ fun StatsScreen(
                                     text = "$completedParas/30 مکمل",
                                     fontSize = 9.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = StatsGoldBright
+                                    color = StatsGoldBright,
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
 

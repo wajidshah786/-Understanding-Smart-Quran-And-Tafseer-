@@ -89,7 +89,8 @@ fun ReminderSettingsCard(modifier: Modifier = Modifier) {
             Text(
                 com.example.ui.i18n.tr("🔔 یاد دہانیاں (نماز، آج کی آیت، اذکار)", "🔔 Reminders (prayers, ayah of the day, adhkar)"),
                 fontWeight = FontWeight.Bold, fontSize = 15.sp, color = green,
-                textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()
+                textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth(),
+                fontFamily = com.example.ui.i18n.urduFont()
             )
 
             if (!canNotify) {
@@ -100,7 +101,7 @@ fun ReminderSettingsCard(modifier: Modifier = Modifier) {
                         }
                     },
                     modifier = Modifier.fillMaxWidth().testTag("allow_notifications_button")
-                ) { Text(com.example.ui.i18n.tr("⚠️ اطلاعات بند ہیں — اجازت دیں", "⚠️ Notifications are off — allow them"), color = Color(0xFFB45309), fontWeight = FontWeight.Bold) }
+                ) { Text(com.example.ui.i18n.tr("⚠️ اطلاعات بند ہیں — اجازت دیں", "⚠️ Notifications are off — allow them"), color = Color(0xFFB45309), fontWeight = FontWeight.Bold, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) }
             }
 
             if (!exactOk && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -119,7 +120,8 @@ fun ReminderSettingsCard(modifier: Modifier = Modifier) {
                 ) {
                     Text(
                         com.example.ui.i18n.tr("⏰ نماز کی اطلاع بالکل وقت پر چاہیے؟ اجازت دیں", "⏰ Want prayer alerts on the exact minute? Allow it"),
-                        color = green, fontSize = 13.sp, textAlign = TextAlign.Center
+                        color = green, fontSize = 13.sp, textAlign = TextAlign.Center,
+                        fontFamily = com.example.ui.i18n.urduFont()
                     )
                 }
             }
@@ -160,7 +162,7 @@ fun ReminderSettingsCard(modifier: Modifier = Modifier) {
                     }
                 },
                 modifier = Modifier.fillMaxWidth().testTag("test_notification_button")
-            ) { Text(com.example.ui.i18n.tr("🔔 آزمائشی اطلاع بھیجیں", "🔔 Send a test notification"), color = green) }
+            ) { Text(com.example.ui.i18n.tr("🔔 آزمائشی اطلاع بھیجیں", "🔔 Send a test notification"), color = green, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) }
         }
     }
 }

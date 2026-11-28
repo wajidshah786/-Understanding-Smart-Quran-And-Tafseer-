@@ -114,8 +114,8 @@ fun HifzStudioDialog(
                     }
                     Spacer(Modifier.weight(1f))
                     Column(horizontalAlignment = Alignment.End) {
-                        Text("🧠 حفظ اسٹوڈیو", color = HzGold, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                        Text("سورۃ $surah • آیت $ayahFrom" + if (ayahTo != ayahFrom) "–$ayahTo" else "", color = Color.White, fontSize = 12.sp)
+                        Text("🧠 حفظ اسٹوڈیو", color = HzGold, fontWeight = FontWeight.Bold, fontSize = 18.sp, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
+                        Text("سورۃ $surah • آیت $ayahFrom" + if (ayahTo != ayahFrom) "–$ayahTo" else "", color = Color.White, fontSize = 12.sp, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
                     }
                 }
                 // Tabs
@@ -228,7 +228,7 @@ private fun LoopTab(
     var times by remember { mutableIntStateOf(5) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         StepperRow("آیت", ayah, 1, ayahCount, onAyah)
-        Text("پہلے شروع کا لفظ (A) دبائیں، پھر آخری لفظ (B)", color = HzGreen, fontSize = 13.sp, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth())
+        Text("پہلے شروع کا لفظ (A) دبائیں، پھر آخری لفظ (B)", color = HzGreen, fontSize = 13.sp, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth(), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             words.forEachIndexed { i, w ->
                 val inRange = a >= 0 && b >= 0 && i in minOf(a, b)..maxOf(a, b)
@@ -268,7 +268,7 @@ private fun TestTab(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         StepperRow("آیت", ayah, 1, ayahCount, onAyah)
         Text("ہر لفظ دل میں یاد کریں، پھر دبا کر دیکھیں اور بتائیں یاد تھا یا نہیں", color = HzGreen, fontSize = 13.sp,
-            textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth())
+            textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth(), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             words.forEachIndexed { i, w ->
                 val shown = i in revealed
@@ -304,7 +304,7 @@ private fun TestTab(
         if (words.isNotEmpty() && done == words.size) {
             val ok = marks.count { it == true }
             Text("نتیجہ: ${words.size} میں سے $ok یاد • ${words.size - ok} مشکل الفاظ کی فہرست میں",
-                color = HzGreen, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("test_result"))
+                color = HzGreen, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("test_result"), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
             BigButton("🔄 دوبارہ آزمائیں", "test_again") { marks = List(words.size) { null }; revealed = emptySet() }
         }
     }
@@ -316,7 +316,7 @@ private fun HardWordsTab(onPlay: (DifficultWordsStore.Entry) -> Unit) {
     var list by remember { mutableStateOf(DifficultWordsStore.all(context)) }
     if (list.isEmpty()) {
         Text("ابھی کوئی مشکل لفظ نہیں۔ \"چھپاؤ\" ٹیسٹ میں جو لفظ بھول جائیں وہ یہاں آئیں گے۔",
-            color = HzGreen, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(24.dp).testTag("hard_empty"))
+            color = HzGreen, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(24.dp).testTag("hard_empty"), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
         return
     }
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -331,7 +331,7 @@ private fun HardWordsTab(onPlay: (DifficultWordsStore.Entry) -> Unit) {
                         Text(e.arabic, style = TextStyle(fontFamily = AlQuranIndoPakFontFamily, fontSize = 24.sp, textDirection = TextDirection.Rtl), color = HzDeep)
                         Text(e.meaning, color = HzGreen, fontSize = 13.sp)
                         Text("${e.surah}:${e.ayah} • لفظ ${e.position} • ${e.misses} بار بھولا • ${e.streak}/${DifficultWordsStore.CLEAR_AFTER}",
-                            color = Color(0xFF6B7280), fontSize = 11.sp)
+                            color = Color(0xFF6B7280), fontSize = 11.sp, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
                     }
                 }
             }

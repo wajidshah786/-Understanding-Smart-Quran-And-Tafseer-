@@ -213,33 +213,9 @@ suspend fun openBundledMadinahPdf(
             File(context.filesDir, "quran_mushaf_classic_v1.pdf").delete()
             File(context.filesDir, "quran_mushaf_classic_v1.pdf.tmp").delete()
 
-            val outFile = File(context.filesDir, edition.cacheFileName)
-            if (!outFile.exists() || outFile.length() < edition.minExpectedBytes) {
-                val tempFile = File(context.filesDir, "${edition.cacheFileName}.tmp")
-                try {
-                    context.assets.open(edition.assetFileName).use { input ->
-                        tempFile.outputStream().use { output ->
-                            input.copyTo(output, bufferSize = 256 * 1024)
-                        }
-                    }
-                } catch (_: Exception) {
-                    val remoteUrl = java.net.URL("https://archive.org/download/DOC20161125WA0000/DOC-20161125-WA0000.pdf")
-                    val conn = (remoteUrl.openConnection() as java.net.HttpURLConnection).apply {
-                        connectTimeout = 20_000
-                        readTimeout = 60_000
-                        instanceFollowRedirects = true
-                    }
-                    conn.inputStream.use { input ->
-                        tempFile.outputStream().use { output ->
-                            input.copyTo(output, bufferSize = 256 * 1024)
-                        }
-                    }
-                }
-                if (tempFile.exists() && tempFile.length() >= edition.minExpectedBytes) {
-                    if (outFile.exists()) outFile.delete()
-                    tempFile.renameTo(outFile)
-                }
-            }
+            // Feature #33: the PDF is not bundled any more — downloaded once and kept (verified)
+            val outFile = com.example.data.local.MushafPdfStore.file(context)
+            if (!com.example.data.local.MushafPdfStore.ensureDownloaded(context)) return@withLock null
             val pfd = ParcelFileDescriptor.open(outFile, ParcelFileDescriptor.MODE_READ_ONLY)
             val renderer = PdfRenderer(pfd)
             val controller = MadinahPdfController(edition, pfd, renderer)
@@ -653,12 +629,25 @@ fun OriginalMadinahPdfMushafViewer(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                val dl by com.example.data.local.MushafPdfStore.progress.collectAsState()
                 CircularProgressIndicator(color = ClassicGoldFoil)
                 Text(
-                    text = "${activePdfEdition.titleUrdu} لوڈ ہو رہا ہے...",
+                    text = if (dl.running) "مصحف PDF ڈاؤن لوڈ ہو رہا ہے: ${dl.percent}%" else "${activePdfEdition.titleUrdu} لوڈ ہو رہا ہے...",
                     style = gridUrduStyle(14f, FontWeight.Bold),
                     color = if (nightMode) Color.White else Color(0xFF072B19)
                 )
+                if (dl.running) {
+                    androidx.compose.material3.LinearProgressIndicator(
+                        progress = { dl.percent / 100f },
+                        color = ClassicGoldFoil,
+                        modifier = Modifier.width(220.dp)
+                    )
+                    Text(
+                        text = "%.1f / %.1f MB — صرف ایک بار، پھر بغیر انٹرنیٹ".format(dl.done / 1_000_000f, dl.total / 1_000_000f),
+                        style = gridUrduStyle(12f),
+                        color = if (nightMode) Color.White.copy(alpha = 0.8f) else Color(0xFF4B5563)
+                    )
+                }
             }
         } else if (pdfController == null) {
             Column(
@@ -671,6 +660,19 @@ fun OriginalMadinahPdfMushafViewer(
                     style = gridUrduStyle(15f, FontWeight.Bold),
                     color = Color(0xFF072B19)
                 )
+                // Feature #33: the PDF needs one download (15 MB); offline the text Mushaf is used
+                Text(
+                    text = "اصل مصحف PDF کے لیے ایک بار انٹرنیٹ درکار ہے (15 MB)",
+                    style = gridUrduStyle(13f),
+                    color = Color(0xFF6B7280)
+                )
+                Button(
+                    onClick = { com.example.data.local.MushafPdfStore.retry() },
+                    colors = ButtonDefaults.buttonColors(containerColor = ClassicGoldFoil),
+                    modifier = Modifier.testTag("mushaf_pdf_retry")
+                ) {
+                    Text("⬇ مصحف PDF ڈاؤن لوڈ کریں", style = gridUrduStyle(12f), color = Color(0xFF072B19))
+                }
                 Button(
                     onClick = onFallbackToInteractiveMushaf,
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF072B19))

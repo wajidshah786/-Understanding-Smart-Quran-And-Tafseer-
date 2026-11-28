@@ -217,7 +217,7 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
             item(key = "reset") {
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     TextButton(onClick = { showReset = true }, modifier = Modifier.testTag("qaza_reset")) {
-                        Text(com.example.ui.i18n.tr("سب صفر کریں", "Reset all"), color = Color(0xFFB91C1C))
+                        Text(com.example.ui.i18n.tr("سب صفر کریں", "Reset all"), color = Color(0xFFB91C1C), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
                     }
                 }
             }
@@ -244,9 +244,9 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                 TextButton(onClick = {
                     QazaStore.setRemaining(context, id, text.toIntOrNull() ?: 0)
                     editId = null; version++
-                }) { Text(com.example.ui.i18n.tr("محفوظ کریں", "Save")) }
+                }) { Text(com.example.ui.i18n.tr("محفوظ کریں", "Save"), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) }
             },
-            dismissButton = { TextButton(onClick = { editId = null }) { Text(com.example.ui.i18n.tr("واپس", "Back")) } }
+            dismissButton = { TextButton(onClick = { editId = null }) { Text(com.example.ui.i18n.tr("واپس", "Back"), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) } }
         )
     }
 
@@ -271,9 +271,9 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                 TextButton(onClick = {
                     QazaStore.addPeriod(context, calcYears, calcMonths, calcFasts)
                     calcYears = 0; calcMonths = 0; confirmCalc = false; version++
-                }, modifier = Modifier.testTag("calc_confirm")) { Text(com.example.ui.i18n.tr("شامل کریں", "Add")) }
+                }, modifier = Modifier.testTag("calc_confirm")) { Text(com.example.ui.i18n.tr("شامل کریں", "Add"), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) }
             },
-            dismissButton = { TextButton(onClick = { confirmCalc = false }) { Text(com.example.ui.i18n.tr("واپس", "Back")) } }
+            dismissButton = { TextButton(onClick = { confirmCalc = false }) { Text(com.example.ui.i18n.tr("واپس", "Back"), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) } }
         )
     }
 
@@ -286,9 +286,9 @@ fun QazaScreen(onNavigateBack: () -> Unit) {
                 TextButton(onClick = {
                     QazaStore.resetAll(context)
                     showReset = false; version++
-                }) { Text(com.example.ui.i18n.tr("ہاں، صفر کریں", "Yes, reset"), color = Color(0xFFB91C1C)) }
+                }) { Text(com.example.ui.i18n.tr("ہاں، صفر کریں", "Yes, reset"), color = Color(0xFFB91C1C), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) }
             },
-            dismissButton = { TextButton(onClick = { showReset = false }) { Text(com.example.ui.i18n.tr("واپس", "Back")) } }
+            dismissButton = { TextButton(onClick = { showReset = false }) { Text(com.example.ui.i18n.tr("واپس", "Back"), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) } }
         )
     }
 }

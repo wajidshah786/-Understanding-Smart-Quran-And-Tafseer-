@@ -354,7 +354,8 @@ fun SurahCard(
                             ),
                             color = Color(0xFF78530D),
                             maxLines = 1,
-                            softWrap = false
+                            softWrap = false,
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
 
@@ -378,7 +379,8 @@ fun SurahCard(
                             ),
                             color = Color(0xFF0A3D28),
                             maxLines = 1,
-                            softWrap = false
+                            softWrap = false,
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
                 }
@@ -2422,7 +2424,8 @@ fun TafsirBottomSheet(
                                             fontWeight = FontWeight.SemiBold,
                                             fontSize = 10.5.sp
                                         ),
-                                        color = if (canGoBack) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
+                                        color = if (canGoBack) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                 }
                             }
@@ -2472,7 +2475,8 @@ fun TafsirBottomSheet(
                                             fontWeight = FontWeight.SemiBold,
                                             fontSize = 10.5.sp
                                         ),
-                                        color = if (canGoForward) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
+                                        color = if (canGoForward) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f),
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                     Icon(
                                         imageVector = Icons.Filled.ChevronRight,
@@ -3229,7 +3233,8 @@ fun TafsirBottomSheet(
                                         fontSize = 10.sp
                                     ),
                                     color = Gold900,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                             HorizontalDivider(
@@ -4054,7 +4059,8 @@ fun AudioPlayerFloatingBar(
                             ),
                             color = Gold300,
                             maxLines = 1,
-                            softWrap = false
+                            softWrap = false,
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                         Text(
                             text = "${com.example.audio.AVAILABLE_RECITERS.size} القراء",
@@ -4359,7 +4365,8 @@ fun JuzSelectionBottomSheet(
                                 Text(
                                     text = "Select Juz / Para (1–30) • مکمل قرآنی پارے",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Color(0xFFD0E6DA)
+                                    color = Color(0xFFD0E6DA),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                         }
@@ -4604,7 +4611,8 @@ fun JuzSelectionBottomSheet(
                             Text(
                                 text = "۱۱۴ سورتیں • ۶,۲۳۶ آیات • ۶۰۴ صفحات (Madinah Mushaf)",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = if (isAllSelected) Color(0xFFD2E6DB) else Color(0xFF64756A)
+                                color = if (isAllSelected) Color(0xFFD2E6DB) else Color(0xFF64756A),
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }

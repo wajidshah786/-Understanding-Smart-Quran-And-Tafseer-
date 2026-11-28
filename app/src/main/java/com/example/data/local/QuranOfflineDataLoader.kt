@@ -55,6 +55,9 @@ object QuranOfflineDataLoader {
             if (ctx != null) {
                 Thread {
                     try {
+                        // Let the first screen draw before reading Surah files (startup speed)
+                        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+                        Thread.sleep(1_500)
                         com.example.util.QuranWordByWordEngine.init(ctx)
                         val prioritySurahs = intArrayOf(1, 2, 3, 18, 36, 55, 56, 67, 112, 113, 114)
                         for (sNum in prioritySurahs) {

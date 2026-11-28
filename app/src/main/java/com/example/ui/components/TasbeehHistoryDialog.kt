@@ -118,7 +118,7 @@ fun TasbeehHistoryDialog(dhikrLabels: Map<String, String>, onDismiss: () -> Unit
                     Label(tr("ابھی کوئی ذکر محفوظ نہیں — تسبیح پڑھیں تو یہاں روزانہ کا ریکارڈ بنے گا", "No dhikr saved yet — count with the tasbeeh and your daily record appears here"), 12, IbadatColors.Muted, modifier = Modifier.fillMaxWidth())
                 }
 
-                TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text(tr("بند کریں", "Close")) }
+                TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text(tr("بند کریں", "Close"), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) }
             }
         }
     }

@@ -118,7 +118,8 @@ fun HomeHeroCard(
                         Text(
                             if (en) "📖 Mushaf" else "📖 مصحف",
                             color = HeroDeep, fontWeight = FontWeight.Bold, fontSize = 13.sp,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            fontFamily = com.example.ui.i18n.urduFont()
                         )
                     }
                     Text(
@@ -134,7 +135,8 @@ fun HomeHeroCard(
                 Text(
                     if (en) "Assalamu Alaikum • $greeting" else "السلام علیکم • $greeting",
                     color = Color.White, fontWeight = FontWeight.Bold, fontSize = 17.sp,
-                    textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()
+                    textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth(),
+                    fontFamily = com.example.ui.i18n.urduFont()
                 )
                 // Tap the date → Hijri calendar (feature #21)
                 // (Urdu and English dates are separate Texts so the bidi algorithm cannot mix them up)
@@ -148,7 +150,7 @@ fun HomeHeroCard(
                 ) {
                     Text(gregorianDate, color = HeroGoldSoft.copy(alpha = 0.9f), fontSize = 12.5.sp)
                     Text("  •  ", color = HeroGoldSoft.copy(alpha = 0.6f), fontSize = 12.5.sp)
-                    Text(hijriDate, color = HeroGoldSoft.copy(alpha = 0.9f), fontSize = 12.5.sp)
+                    Text(hijriDate, color = HeroGoldSoft.copy(alpha = 0.9f), fontSize = 12.5.sp, fontFamily = com.example.ui.i18n.urduFont())
                     Text(" 📅", fontSize = 12.sp)
                 }
 
@@ -171,17 +173,19 @@ fun HomeHeroCard(
                                 n?.let { remainingText(it.atMillis - now, en) } ?: "—",
                                 color = HeroGold, fontWeight = FontWeight.Bold, fontSize = 15.sp
                             )
-                            Text(if (en) "left" else "باقی", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
+                            Text(if (en) "left" else "باقی", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp, fontFamily = com.example.ui.i18n.urduFont())
                         }
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                             Text(
                                 if (en) n?.let { "Next prayer: ${it.prayerId}" } ?: "Prayer times"
                                 else n?.let { "اگلی نماز: ${it.nameUrdu}" } ?: "نماز کے اوقات",
-                                color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp
+                                color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp,
+                                fontFamily = com.example.ui.i18n.urduFont()
                             )
                             Text(
                                 listOfNotNull(n?.timeFormatted, cityName.takeIf { it.isNotBlank() }).joinToString(" • "),
+                                fontFamily = com.example.ui.i18n.urduFont(),
                                 color = HeroGoldSoft, fontSize = 12.sp,
                                 maxLines = 1, // long city names wrapped and made the card taller
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis

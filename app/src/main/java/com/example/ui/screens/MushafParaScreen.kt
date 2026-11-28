@@ -549,7 +549,8 @@ fun MushafParaScreen(
         }
     }
 
-    LaunchedEffect(context, activePdfEdition) {
+    val pdfAttempt by com.example.data.local.MushafPdfStore.attempt.collectAsState()
+    LaunchedEffect(context, activePdfEdition, pdfAttempt) {
         isLoadingPdf = true
         pdfController = openBundledMadinahPdf(context, activePdfEdition)
         isLoadingPdf = false
@@ -1246,7 +1247,7 @@ fun MushafParaScreen(
                     OutlinedTextField(
                         value = surahQuery,
                         onValueChange = { surahQuery = it },
-                        placeholder = { Text("سورۃ تلاش کریں (1-114, Yasin, Rahman, Kahf...)", fontSize = 12.sp) },
+                        placeholder = { Text("سورۃ تلاش کریں (1-114, Yasin, Rahman, Kahf...)", fontSize = 12.sp, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) },
                         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
                         singleLine = true,
                         shape = RoundedCornerShape(10.dp),
@@ -2967,7 +2968,8 @@ private fun PakistaniMushafViewerContent(
                                         color = if (!useOriginalPdfMushaf) Color(0xFFFFF8DC) else Color.White.copy(alpha = 0.65f),
                                         maxLines = 1,
                                         softWrap = false,
-                                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                 }
                             }
@@ -5991,7 +5993,7 @@ private fun JumpToMushafPageDialog(
                             OutlinedTextField(
                                 value = surahSearchQuery,
                                 onValueChange = { surahSearchQuery = it },
-                                placeholder = { Text("سورۃ کا نام یا نمبر لکھیں (Search Surah)...") },
+                                placeholder = { Text("سورۃ کا نام یا نمبر لکھیں (Search Surah)...", fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = Icons.Filled.Search,

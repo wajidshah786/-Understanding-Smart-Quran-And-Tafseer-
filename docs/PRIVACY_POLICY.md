@@ -36,7 +36,7 @@ The app does not record or store audio.
 ### 4. Quran, tafsir and recitation content
 When you open a surah, tafsir or recitation that is not already on your device, the app downloads it
 from public Quran content services such as api.quran.com, api.alquran.cloud, cdn.jsdelivr.net,
-raw.githubusercontent.com, quranenc.com, everyayah.com, audio.qurancdn.com and cdn.islamic.network.
+raw.githubusercontent.com, archive.org (the Mushaf PDF, downloaded once), quranenc.com, everyayah.com, audio.qurancdn.com and cdn.islamic.network.
 These requests only contain which surah/ayah is needed, not personal information. Like any website,
 these services can see your device's IP address.
 

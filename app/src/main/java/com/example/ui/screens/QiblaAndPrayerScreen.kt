@@ -1089,7 +1089,8 @@ fun QiblaAndPrayerScreen(
                                         text = "اگلی نماز • NEXT PRAYER",
                                         fontSize = 9.5.sp,
                                         fontWeight = FontWeight.ExtraBold,
-                                        color = QiblaGoldLight
+                                        color = QiblaGoldLight,
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
@@ -1270,7 +1271,8 @@ fun QiblaAndPrayerScreen(
                                             style = MaterialTheme.typography.labelSmall,
                                             color = QiblaGoldLight,
                                             fontWeight = FontWeight.ExtraBold,
-                                            fontSize = 9.5.sp
+                                            fontSize = 9.5.sp,
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                         Text(
                                             text = "کعبہ شریف کا زاویہ: ${qiblaBearing.roundToInt()}° (شمال سے گھڑی وار)",
@@ -1678,7 +1680,8 @@ fun QiblaAndPrayerScreen(
                                         Text(
                                             text = "قبلہ ${qiblaBearing.roundToInt()}°",
                                             fontSize = 8.5.sp,
-                                            color = Color.White.copy(alpha = 0.85f)
+                                            color = Color.White.copy(alpha = 0.85f),
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                     }
                                 }
@@ -1821,7 +1824,8 @@ fun QiblaAndPrayerScreen(
                                         style = MaterialTheme.typography.labelSmall,
                                         color = QiblaGoldLight,
                                         fontWeight = FontWeight.ExtraBold,
-                                        fontSize = 9.5.sp
+                                        fontSize = 9.5.sp,
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                     Text(
                                         text = "نمازِ عصر اور فجر و عشاء کے زاویے کا انتخاب",
@@ -2010,7 +2014,8 @@ fun QiblaAndPrayerScreen(
                                             style = MaterialTheme.typography.labelSmall,
                                             color = QiblaGoldLight,
                                             fontWeight = FontWeight.ExtraBold,
-                                            fontSize = 9.5.sp
+                                            fontSize = 9.5.sp,
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                         Text(
                                             text = "${city.nameUrdu} کے مطابق پنجگانہ فرائض اور طلوعِ آفتاب",
@@ -2192,7 +2197,8 @@ fun QiblaAndPrayerScreen(
                                                                 fontWeight = FontWeight.ExtraBold,
                                                                 color = QiblaEmeraldDark,
                                                                 maxLines = 1,
-                                                                softWrap = false
+                                                                softWrap = false,
+                                                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                             )
                                                         }
                                                     } else if (item.isNext) {
@@ -2207,7 +2213,8 @@ fun QiblaAndPrayerScreen(
                                                                 fontWeight = FontWeight.ExtraBold,
                                                                 color = QiblaEmeraldDark,
                                                                 maxLines = 1,
-                                                                softWrap = false
+                                                                softWrap = false,
+                                                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                             )
                                                         }
                                                     }

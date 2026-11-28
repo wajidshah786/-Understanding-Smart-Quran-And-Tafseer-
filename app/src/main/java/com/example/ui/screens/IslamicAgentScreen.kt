@@ -1349,7 +1349,8 @@ private fun SmartQuranLiveSearchPanel(
                                 text = "پوچھیں • Ask AI",
                                 fontSize = 11.sp,
                                 color = AgentGoldBright,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }
@@ -1857,7 +1858,8 @@ private fun RoyalAgentMessageBubble(
                                 style = TextStyle(textDirection = TextDirection.Rtl),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .testTag("ai_disclaimer")
+                                    .testTag("ai_disclaimer"),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
 

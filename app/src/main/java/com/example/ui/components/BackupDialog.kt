@@ -131,7 +131,7 @@ fun BackupDialog(onDismiss: () -> Unit) {
                     BLabel(it, 13, if (isError) Color(0xFFB91C1C) else IbadatColors.EmeraldLight, bold = true, modifier = Modifier.testTag("backup_message"))
                 }
                 TextButton(onClick = onDismiss, enabled = !busy, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                    Text(tr("بند کریں", "Close"))
+                    Text(tr("بند کریں", "Close"), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
                 }
             }
         }

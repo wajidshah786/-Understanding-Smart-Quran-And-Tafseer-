@@ -38,23 +38,27 @@ class QuranApp : Application() {
         com.example.data.local.TafsirJsonStore.init(this)
         com.example.audio.AudioCache.init(this)
         com.example.data.local.TafsirDiskCache.init(this)
-        com.example.data.local.QuranDivisions.init(this)
         com.example.util.NetworkMonitor.init(this)
-        // Identity sent with every Gemini API call, so the API key can be restricted to this app only
-        com.example.data.remote.IslamicAgentService.initAndroidIdentity(this)
 
-        // Reminders: channels, alarms, and automatic re-scheduling when prayer settings change
-        com.example.notifications.AppNotificationChannels.createAll(this)
-        com.example.audio.RecitationPlaybackService.createChannel(this)
+        // Startup speed: everything below runs off the main thread, so the first screen draws sooner
         appScope.launch {
+            // Ruku / hizb markers (small JSON; markers simply appear once it is read)
+            com.example.data.local.QuranDivisions.init(this@QuranApp)
+            // Identity sent with every Gemini API call, so the API key can be restricted to this app only
+            com.example.data.remote.IslamicAgentService.initAndroidIdentity(this@QuranApp)
+            // Reminders: channels, alarms, and automatic re-scheduling when prayer settings change
+            com.example.notifications.AppNotificationChannels.createAll(this@QuranApp)
+            com.example.audio.RecitationPlaybackService.createChannel(this@QuranApp)
             com.example.notifications.PrayerAlarmScheduler.scheduleAll(this@QuranApp)
             com.example.notifications.DailyReminderScheduler.scheduleAll(this@QuranApp)
         }
         getSharedPreferences(com.example.notifications.PrayerAlarmScheduler.PREFS, MODE_PRIVATE)
             .registerOnSharedPreferenceChangeListener(prayerPrefsListener)
 
-        // Pre-warm frequently read Surahs and the 620-page Mushaf PDF in background for 0ms startup & navigation
+        // Pre-warm frequently read Surahs and the 620-page Mushaf PDF in background for 0ms startup & navigation.
+        // Waits until the first screen is drawn: on slower phones this work competed with it for CPU and disk.
         appScope.launch {
+            kotlinx.coroutines.delay(2_500)
             try {
                 File(filesDir, "quran_mushaf_classic_v1.pdf").delete()
                 File(filesDir, "quran_mushaf_classic_v1.pdf.tmp").delete()
@@ -84,7 +88,14 @@ class QuranApp : Application() {
                     translationEn = fatihaFirst?.translation.orEmpty()
                 )
             } catch (e: Exception) { com.example.util.SafeLog.ignored("QuranApp", e) }
-            openBundledMadinahPdf(this@QuranApp, MushafPdfEdition.MOBILE_INDEX_620)
+            if (com.example.data.local.MushafPdfStore.isReady(this@QuranApp) ||
+                com.example.data.local.MushafPdfStore.hasBundledCopy(this@QuranApp)
+            ) {
+                openBundledMadinahPdf(this@QuranApp, MushafPdfEdition.MOBILE_INDEX_620)
+            } else {
+                // Not on the phone yet (fresh install): fetch it on Wi-Fi only, never on mobile data
+                com.example.data.local.MushafPdfStore.prefetchIfUnmetered(this@QuranApp)
+            }
             // Pre-warm only the first Mushaf pages. The other Surahs load on demand when opened —
             // parsing all 114 at every launch cost memory and battery for data most users never open.
             for (p in 1..5) {

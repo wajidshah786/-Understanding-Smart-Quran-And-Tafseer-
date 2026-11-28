@@ -3443,7 +3443,8 @@ fun JumpToAyahDialog(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 12.5.sp
                                 ),
-                                color = royalEmeraldDark
+                                color = royalEmeraldDark,
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                             Surface(
                                 onClick = { isSurahDropdownOpen = !isSurahDropdownOpen },

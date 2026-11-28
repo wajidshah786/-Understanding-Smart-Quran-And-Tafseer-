@@ -1599,7 +1599,7 @@ fun WordByWordAudioStudioDialog(
     morphInfo?.let { (word, m) ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { morphInfo = null },
-            confirmButton = { androidx.compose.material3.TextButton(onClick = { morphInfo = null }) { Text("ٹھیک ہے") } },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { morphInfo = null }) { Text("ٹھیک ہے", fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) } },
             // Starts with Urdu and is forced right-to-left: a leading "«" made the line lay out left-to-right
             title = {
                 Text(
@@ -1613,12 +1613,12 @@ fun WordByWordAudioStudioDialog(
             text = {
                 Column(horizontalAlignment = Alignment.End, modifier = Modifier.fillMaxWidth().testTag("morph_dialog")) {
                     m.rootArabic?.let {
-                        Text("مادہ (Root): $it", fontWeight = FontWeight.Bold, color = WbwEmeraldMid)
-                        Text("قرآن میں اس مادے کے الفاظ: ${com.example.util.QuranMorphology.rootOccurrences(it)}", fontSize = 13.sp)
+                        Text("مادہ (Root): $it", fontWeight = FontWeight.Bold, color = WbwEmeraldMid, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
+                        Text("قرآن میں اس مادے کے الفاظ: ${com.example.util.QuranMorphology.rootOccurrences(it)}", fontSize = 13.sp, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
                     }
                     m.lemmaArabic?.let { Text("اصل لفظ (Lemma): $it", fontSize = 14.sp) }
                     Text("قسم: ${m.posUrdu}", fontSize = 14.sp)
-                    if (m.detailsUrdu.isNotEmpty()) Text(m.detailsUrdu.joinToString(" • "), fontSize = 13.sp, textAlign = TextAlign.Right)
+                    if (m.detailsUrdu.isNotEmpty()) Text(m.detailsUrdu.joinToString(" • "), fontSize = 13.sp, textAlign = TextAlign.Right, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
                     Spacer(modifier = Modifier.height(10.dp))
                     // The corpus terms ask for the source and a link to corpus.quran.com
                     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
@@ -1648,18 +1648,19 @@ fun WordByWordAudioStudioDialog(
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { occurrenceWord = null },
             confirmButton = {
-                androidx.compose.material3.TextButton(onClick = { occurrenceWord = null }) { Text("بند کریں") }
+                androidx.compose.material3.TextButton(onClick = { occurrenceWord = null }) { Text("بند کریں", fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) }
             },
             title = {
                 Text(
                     "«$word» قرآن میں" + (occurrences?.let { " • ${it.size} مقامات" } ?: ""),
-                    fontWeight = FontWeight.Bold, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()
+                    fontWeight = FontWeight.Bold, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth(),
+                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                 )
             },
             text = {
                 val list = occurrences
                 if (list == null) {
-                    Text("تلاش ہو رہی ہے…", textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                    Text("تلاش ہو رہی ہے…", textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
                 } else {
                     androidx.compose.foundation.lazy.LazyColumn(
                         modifier = Modifier.fillMaxWidth().heightIn(max = 380.dp).testTag("word_occurrences_list")
@@ -1698,10 +1699,10 @@ fun WordByWordAudioStudioDialog(
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { tajweedInfo = null },
             confirmButton = {
-                androidx.compose.material3.TextButton(onClick = { tajweedInfo = null }) { Text("ٹھیک ہے") }
+                androidx.compose.material3.TextButton(onClick = { tajweedInfo = null }) { Text("ٹھیک ہے", fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) }
             },
-            title = { Text("تجوید: ${rule.nameUrdu}", color = Color(rule.color), fontWeight = FontWeight.Bold) },
-            text = { Text(rule.explainUrdu, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth()) }
+            title = { Text("تجوید: ${rule.nameUrdu}", color = Color(rule.color), fontWeight = FontWeight.Bold, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) },
+            text = { Text(rule.explainUrdu, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth(), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) }
         )
     }
 
@@ -2581,7 +2582,8 @@ fun WordByWordAudioStudioDialog(
                                             style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
                                             color = if (showSurahPicker) Color(0xFF064E3B) else Color(0xFFFEF3C7),
                                             maxLines = 1,
-                                            softWrap = false
+                                            softWrap = false,
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                     }
                                     Icon(
@@ -2624,7 +2626,8 @@ fun WordByWordAudioStudioDialog(
                                             style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
                                             color = if (showMuftiQariPicker) WbwEmeraldDeep else Color.White,
                                             maxLines = 1,
-                                            softWrap = false
+                                            softWrap = false,
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                         Text(
                                             text = if (selectedVoiceProfile.isWordByWordReciter) "🔤 لفظ بہ لفظ تلاوت" else "📖 پوری آیت / سورۃ",
@@ -2697,14 +2700,16 @@ fun WordByWordAudioStudioDialog(
                                 style = wbwUrduCompactStyle(12.5f, FontWeight.Bold),
                                 color = WbwGoldBright,
                                 maxLines = 1,
-                                softWrap = false
+                                softWrap = false,
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                             Text(
                                 text = "تفہیم اسٹوڈیو",
                                 style = wbwUrduCompactStyle(9f, FontWeight.Normal),
                                 color = Color(0xFFA7F3D0),
                                 maxLines = 1,
-                                softWrap = false
+                                softWrap = false,
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }
@@ -2788,7 +2793,8 @@ fun WordByWordAudioStudioDialog(
                                     color = Color(0xFFA7F3D0),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
@@ -2796,7 +2802,8 @@ fun WordByWordAudioStudioDialog(
                                     style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
                                     color = WbwGoldBright,
                                     maxLines = 1,
-                                    softWrap = false
+                                    softWrap = false,
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
 
@@ -2825,7 +2832,8 @@ fun WordByWordAudioStudioDialog(
                                             style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
                                             color = if (reciterCategoryFilter == 2) WbwGoldBright else Color(0xFFBAE6FD),
                                             maxLines = 1,
-                                            softWrap = false
+                                            softWrap = false,
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                     }
                                 }
@@ -2849,7 +2857,8 @@ fun WordByWordAudioStudioDialog(
                                             style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
                                             color = if (reciterCategoryFilter == 1) WbwGoldBright else Color(0xFFA7F3D0),
                                             maxLines = 1,
-                                            softWrap = false
+                                            softWrap = false,
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                     }
                                 }
@@ -2916,7 +2925,8 @@ fun WordByWordAudioStudioDialog(
                                                         text = "لفظ بہ لفظ • Word by Word",
                                                         style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
                                                         color = WbwGoldBright,
-                                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.5.dp)
+                                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.5.dp),
+                                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                     )
                                                 }
                                                 Text(
@@ -2924,7 +2934,8 @@ fun WordByWordAudioStudioDialog(
                                                     style = wbwUrduCompactStyle(10f, FontWeight.Bold),
                                                     color = Color(0xFF6EE7B7),
                                                     maxLines = 1,
-                                                    softWrap = false
+                                                    softWrap = false,
+                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                 )
                                             }
 
@@ -2990,7 +3001,8 @@ fun WordByWordAudioStudioDialog(
                                                                             color = WbwGoldBright,
                                                                             maxLines = 1,
                                                                             softWrap = false,
-                                                                            modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 0.5.dp)
+                                                                            modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 0.5.dp),
+                                                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                                         )
                                                                     }
                                                                 }
@@ -3003,7 +3015,8 @@ fun WordByWordAudioStudioDialog(
                                                                     softWrap = true,
                                                                     overflow = TextOverflow.Ellipsis,
                                                                     textAlign = TextAlign.Right,
-                                                                    modifier = Modifier.weight(1f)
+                                                                    modifier = Modifier.weight(1f),
+                                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                                 )
                                                             }
                                                         }
@@ -3044,7 +3057,8 @@ fun WordByWordAudioStudioDialog(
                                                         text = "پوری آیت / سورۃ • Full Recitation",
                                                         style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
                                                         color = WbwGoldBright,
-                                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.5.dp)
+                                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.5.dp),
+                                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                     )
                                                 }
                                                 Text(
@@ -3052,7 +3066,8 @@ fun WordByWordAudioStudioDialog(
                                                     style = wbwUrduCompactStyle(10f, FontWeight.Bold),
                                                     color = WbwGoldBright,
                                                     maxLines = 1,
-                                                    softWrap = false
+                                                    softWrap = false,
+                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                 )
                                             }
 
@@ -3125,7 +3140,8 @@ fun WordByWordAudioStudioDialog(
                                                                     softWrap = true,
                                                                     overflow = TextOverflow.Ellipsis,
                                                                     textAlign = TextAlign.Right,
-                                                                    modifier = Modifier.weight(1f)
+                                                                    modifier = Modifier.weight(1f),
+                                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                                 )
                                                             }
                                                         }
@@ -3189,7 +3205,8 @@ fun WordByWordAudioStudioDialog(
                                         Text(
                                             text = "بند کریں ✕",
                                             style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                            color = Color(0xFF475569)
+                                            color = Color(0xFF475569),
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                     }
                                 }
@@ -3197,7 +3214,8 @@ fun WordByWordAudioStudioDialog(
                                 Text(
                                     text = "📜 ۱۱۴ سورتیں منتخب کریں (عمودی لسٹ):",
                                     style = wbwUrduCompactStyle(11f, FontWeight.Bold),
-                                    color = WbwEmeraldDeep
+                                    color = WbwEmeraldDeep,
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
 
@@ -3234,7 +3252,8 @@ fun WordByWordAudioStudioDialog(
                                                 style = wbwUrduCompactStyle(9.5f, FontWeight.Normal),
                                                 color = Color(0xFF94A3B8),
                                                 textAlign = TextAlign.Right,
-                                                modifier = Modifier.fillMaxWidth()
+                                                modifier = Modifier.fillMaxWidth(),
+                                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                             )
                                         }
                                         BasicTextField(
@@ -3277,12 +3296,14 @@ fun WordByWordAudioStudioDialog(
                                 Text(
                                     text = "سورۃ ${currentSurahInfo.nameArabic} کی کل آیات: ${JuzDataset.toArabicNumerals(currentSurahInfo.numberOfAyahs)}",
                                     style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                    color = Color(0xFF047857)
+                                    color = Color(0xFF047857),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                                 Text(
                                     text = "آیت نمبر پر ٹیپ کریں:",
                                     style = wbwUrduCompactStyle(9.5f, FontWeight.Normal),
-                                    color = Color(0xFF475569)
+                                    color = Color(0xFF475569),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
 
@@ -3319,7 +3340,8 @@ fun WordByWordAudioStudioDialog(
                                                 Text(
                                                     text = "آیت ${JuzDataset.toArabicNumerals(ayahNum)}",
                                                     style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                                    color = if (isSelectedAyah) Color.White else Color(0xFF0F172A)
+                                                    color = if (isSelectedAyah) Color.White else Color(0xFF0F172A),
+                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                 )
                                             }
                                         }
@@ -3393,7 +3415,8 @@ fun WordByWordAudioStudioDialog(
                                                         style = TextStyle(
                                                             fontSize = 9.sp,
                                                             color = if (isSelected) Color(0xFFA7F3D0) else Color(0xFF64748B)
-                                                        )
+                                                        ),
+                                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                     )
                                                 }
                                             }
@@ -3476,7 +3499,8 @@ fun WordByWordAudioStudioDialog(
                                         style = wbwUrduCompactStyle(10f, FontWeight.Bold),
                                         color = if (isActivePreset) WbwGoldBright else Color(0xFF1E293B),
                                         maxLines = 1,
-                                        softWrap = false
+                                        softWrap = false,
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                 }
                             }
@@ -3597,7 +3621,8 @@ fun WordByWordAudioStudioDialog(
                                     style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
                                     color = Color(0xFF1D4ED8),
                                     maxLines = 1,
-                                    softWrap = false
+                                    softWrap = false,
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                         }
@@ -3787,7 +3812,8 @@ fun WordByWordAudioStudioDialog(
                         style = wbwUrduCompactStyle(11f, FontWeight.Bold),
                         color = WbwGoldBright,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(vertical = 6.dp)
+                        modifier = Modifier.padding(vertical = 6.dp),
+                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                     )
                 }
                 if (showHifzStudio) {
@@ -3978,7 +4004,8 @@ fun WordByWordAudioStudioDialog(
                                             text = "مکمل آیت و ترجمہ (${selectedVoiceProfile.shortBadgeUrdu})",
                                             style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
                                             color = WbwEmeraldMid,
-                                            maxLines = 1
+                                            maxLines = 1,
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                     }
 
@@ -4035,7 +4062,8 @@ fun WordByWordAudioStudioDialog(
                                             style = wbwUrduCompactStyle(13f, FontWeight.Bold),
                                             color = Color(0xFF0F172A),
                                             textAlign = TextAlign.Right,
-                                            modifier = Modifier.fillMaxWidth()
+                                            modifier = Modifier.fillMaxWidth(),
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                     }
                                 }
@@ -4065,7 +4093,8 @@ fun WordByWordAudioStudioDialog(
                                     style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
                                     color = Color(0xFFFFF8DC),
                                     maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    overflow = TextOverflow.Ellipsis,
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                                 Surface(
                                     shape = RoundedCornerShape(50),
@@ -4076,7 +4105,8 @@ fun WordByWordAudioStudioDialog(
                                         text = "کل الفاظ: ${JuzDataset.toArabicNumerals(wordItems.size)}",
                                         style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
                                         color = Color(0xFFFDE68A),
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 1.5.dp)
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 1.5.dp),
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                 }
                             }
@@ -4239,7 +4269,8 @@ fun WordByWordAudioStudioDialog(
                                     Text(
                                         text = "◀ پچھلی آیت",
                                         style = wbwUrduCompactStyle(11f, FontWeight.Bold),
-                                        color = Color(0xFFFFF8DC)
+                                        color = Color(0xFFFFF8DC),
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                 }
                             }
@@ -4271,7 +4302,8 @@ fun WordByWordAudioStudioDialog(
                                     Text(
                                         text = "اگلی آیت ▶",
                                         style = wbwUrduCompactStyle(11f, FontWeight.Bold),
-                                        color = Color(0xFFFDE68A)
+                                        color = Color(0xFFFDE68A),
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                 }
                             }
@@ -4280,7 +4312,8 @@ fun WordByWordAudioStudioDialog(
                         Text(
                             text = "آیت ${JuzDataset.toArabicNumerals(currentAyahNumber)} / ${JuzDataset.toArabicNumerals(currentSurahInfo.numberOfAyahs)}",
                             style = wbwUrduCompactStyle(11f, FontWeight.Bold),
-                            color = Color(0xFFFDE68A)
+                            color = Color(0xFFFDE68A),
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
 
                         Surface(
@@ -4305,7 +4338,8 @@ fun WordByWordAudioStudioDialog(
                                 Text(
                                     text = "بند کریں • Done",
                                     style = wbwUrduCompactStyle(11.5f, FontWeight.Bold),
-                                    color = WbwEmeraldDeep
+                                    color = WbwEmeraldDeep,
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                         }
@@ -4430,7 +4464,8 @@ private fun ActiveWordSpotlightCard(
                                 Text(
                                     text = "🗣️ اب آپ دہرائیں!",
                                     style = wbwUrduCompactStyle(10f, FontWeight.Bold),
-                                    color = Color(0xFF92400E)
+                                    color = Color(0xFF92400E),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                         }
@@ -4448,7 +4483,8 @@ private fun ActiveWordSpotlightCard(
                                 Text(
                                     text = "⭐ درست ادائیگی",
                                     style = wbwUrduCompactStyle(10f, FontWeight.Bold),
-                                    color = Color(0xFF065F46)
+                                    color = Color(0xFF065F46),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                         }
@@ -4625,7 +4661,8 @@ private fun ActiveWordSpotlightCard(
                                         style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
                                         color = Color(0xFF047857),
                                         maxLines = 1,
-                                        softWrap = false
+                                        softWrap = false,
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                 }
                             }
@@ -4636,7 +4673,8 @@ private fun ActiveWordSpotlightCard(
                                 style = wbwUrduCompactStyle(12.5f, FontWeight.Bold),
                                 color = Color(0xFF0F172A),
                                 maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                overflow = TextOverflow.Ellipsis,
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }
@@ -4697,7 +4735,8 @@ private fun ActiveWordSpotlightCard(
                                 style = wbwUrduCompactStyle(9f, FontWeight.Bold),
                                 color = Color.White,
                                 maxLines = 1,
-                                softWrap = false
+                                softWrap = false,
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }
@@ -4711,7 +4750,8 @@ private fun ActiveWordSpotlightCard(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
-                        textAlign = TextAlign.Right
+                        textAlign = TextAlign.Right,
+                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                     )
                 }
             }
@@ -4748,7 +4788,8 @@ private fun ActiveWordSpotlightCard(
                             style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
                             color = Color.White,
                             maxLines = 1,
-                            softWrap = false
+                            softWrap = false,
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
                 }
@@ -5023,7 +5064,8 @@ private fun RecitationDetailedResultCard(
                                 Text(
                                     text = "ری سیٹ",
                                     style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                    color = Color(0xFF475569)
+                                    color = Color(0xFF475569),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                         }
@@ -5056,7 +5098,8 @@ private fun RecitationDetailedResultCard(
                             Text(
                                 text = "گوگل وائس",
                                 style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                color = Color(0xFF1E293B)
+                                color = Color(0xFF1E293B),
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }
@@ -5093,7 +5136,8 @@ private fun RecitationDetailedResultCard(
                     style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
                     color = gradeTextColor,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                 )
             }
 
@@ -5230,7 +5274,8 @@ private fun RecitationDetailedResultCard(
                             style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
                             color = Color(0xFF1E3A8A),
                             textAlign = TextAlign.Right,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                             LazyRow(
@@ -5255,7 +5300,8 @@ private fun RecitationDetailedResultCard(
                                             Text(
                                                 text = "سورۃ ${match.surahNameArabic} : ${JuzDataset.toArabicNumerals(match.ayahNumber)} (${match.matchScorePercent}%)",
                                                 style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                                color = Color(0xFF1E3A8A)
+                                                color = Color(0xFF1E3A8A),
+                                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                             )
                                         }
                                     }
@@ -5319,7 +5365,8 @@ private fun RecitationDetailedResultCard(
                                             Text(
                                                 text = "اگلی آیت ▶",
                                                 style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                                color = Color.White
+                                                color = Color.White,
+                                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                             )
                                         }
                                     }
@@ -5329,7 +5376,8 @@ private fun RecitationDetailedResultCard(
                             Text(
                                 text = "توجہ طلب الفاظ (ٹیپ کر کے سنیں):",
                                 style = wbwUrduCompactStyle(10f, FontWeight.Bold),
-                                color = Color(0xFF9F1239)
+                                color = Color(0xFF9F1239),
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
 
@@ -5402,7 +5450,8 @@ private fun RecitationDetailedResultCard(
                                 Text(
                                     text = "▶️ اگلی آیت سنائیں",
                                     style = wbwUrduCompactStyle(10f, FontWeight.Bold),
-                                    color = WbwGoldBright
+                                    color = WbwGoldBright,
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                         }
@@ -5410,7 +5459,8 @@ private fun RecitationDetailedResultCard(
                         Text(
                             text = "🎉 ماشاء اللہ! آپ نے اس آیت کے تمام الفاظ درست پڑھے ہیں۔",
                             style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
-                            color = Color(0xFF065F46)
+                            color = Color(0xFF065F46),
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
                 }
@@ -5420,7 +5470,8 @@ private fun RecitationDetailedResultCard(
                     style = wbwUrduCompactStyle(10f, FontWeight.Normal),
                     color = Color(0xFF047857),
                     textAlign = TextAlign.Right,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                 )
             }
         }
@@ -5460,7 +5511,8 @@ private fun ResultStatMiniBox(
                 style = wbwUrduCompactStyle(8.5f, FontWeight.Normal),
                 color = Color(0xFF475569),
                 maxLines = 1,
-                softWrap = false
+                softWrap = false,
+                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
             )
             Text(
                 text = valueText,
@@ -5605,7 +5657,8 @@ private fun InteractiveWordAudioCard(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 5.dp, vertical = 1.5.dp)
+                        .padding(horizontal = 5.dp, vertical = 1.5.dp),
+                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                 )
             }
 
@@ -5655,7 +5708,8 @@ private fun InteractiveWordAudioCard(
                         color = WbwEmeraldMid,
                         maxLines = 1,
                         softWrap = false,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                     )
                 }
             }
@@ -5680,7 +5734,8 @@ private fun InteractiveWordAudioCard(
                                 color = Color(rule.color),
                                 maxLines = 1,
                                 softWrap = false,
-                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }
@@ -6018,7 +6073,8 @@ private fun GoogleVoiceSmartAssistantSection(
                             style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
                             color = Color(0xFF1E3A8A),
                             maxLines = 1,
-                            softWrap = false
+                            softWrap = false,
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
                 }
@@ -6257,7 +6313,8 @@ private fun GoogleVoiceSmartAssistantSection(
                                         Text(
                                             text = "🎯 سورۃ ${match.surahNameArabic} : آیت ${JuzDataset.toArabicNumerals(match.ayahNumber)} (${match.matchScorePercent}%)",
                                             style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                            color = Color(0xFF1E3A8A)
+                                            color = Color(0xFF1E3A8A),
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                     }
                                 }

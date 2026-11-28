@@ -1074,7 +1074,8 @@ private fun DuasSearchAndCategoryBar(
                             fontSize = 12.5.sp,
                             color = Color(0xFF78716C),
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
                     BasicTextField(
@@ -1310,7 +1311,8 @@ private fun FeaturedDuaHeroBanner(
                             text = dua.urduTranslation,
                             style = duaUrduParagraphStyle(fontSizeSp = 15f),
                             color = DuaGoldLight.copy(alpha = 0.96f),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
 
@@ -1513,7 +1515,8 @@ private fun AdvancedRabbanaDuaCard(
                         fontWeight = FontWeight.Medium,
                         color = Color.White.copy(alpha = 0.85f),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                     )
 
                     Text(
@@ -1637,7 +1640,8 @@ private fun AdvancedRabbanaDuaCard(
                                         fontWeight = FontWeight.Normal
                                     ),
                                     color = Color(0xFF064E3B),
-                                    modifier = Modifier.fillMaxWidth()
+                                    modifier = Modifier.fillMaxWidth(),
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                             }
                         }
@@ -1700,7 +1704,8 @@ private fun AdvancedRabbanaDuaCard(
                                         text = "FAZILAT • وظیفہ: ${dua.recommendedCount} مرتبہ",
                                         fontSize = 10.5.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color(0xFF92400E)
+                                        color = Color(0xFF92400E),
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                 }
                                 Text(
@@ -1717,7 +1722,8 @@ private fun AdvancedRabbanaDuaCard(
                                         text = dua.fadilahUrdu,
                                         style = duaUrduParagraphStyle(fontSizeSp = urduFontSizeSp),
                                         color = Color(0xFF78350F),
-                                        modifier = Modifier.fillMaxWidth()
+                                        modifier = Modifier.fillMaxWidth(),
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                 }
                             }
@@ -2156,7 +2162,7 @@ private fun EmptyDuasStateCard(
                 colors = ButtonDefaults.buttonColors(containerColor = DuaEmeraldMid),
                 shape = RoundedCornerShape(10.dp)
             ) {
-                Text("Show All 40 Duas • تمام دعائیں دیکھیں", fontSize = 13.sp)
+                Text("Show All 40 Duas • تمام دعائیں دیکھیں", fontSize = 13.sp, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
             }
         }
     }
@@ -2360,7 +2366,8 @@ private fun DuaDisplaySettingsSheetContent(
                     text = "Arabic Font Size (عربی خط کا سائز)",
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
-                    color = DuaEmeraldDeep
+                    color = DuaEmeraldDeep,
+                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                 )
                 Text(
                     text = "${arabicFontSizeSp.toInt()} sp",
@@ -2390,7 +2397,8 @@ private fun DuaDisplaySettingsSheetContent(
                     text = "Urdu Nastaliq Font Size (اردو نستعلیق سائز)",
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
-                    color = DuaEmeraldDeep
+                    color = DuaEmeraldDeep,
+                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                 )
                 Text(
                     text = "${urduFontSizeSp.toInt()} sp",

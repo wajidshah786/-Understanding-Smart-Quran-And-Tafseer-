@@ -59,7 +59,7 @@ fun SettingsCenterStrip(onOpen: (sectionKey: String?) -> Unit, modifier: Modifie
                 modifier = Modifier.fillMaxWidth().testTag("drawer_settings_center_open")
             ) {
                 Row(modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (en) "Open →" else "← کھولیں", color = Color(0xFFFFE082), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(if (en) "Open →" else "← کھولیں", color = Color(0xFFFFE082), fontSize = 12.sp, fontWeight = FontWeight.Bold, fontFamily = com.example.ui.i18n.urduFont())
                     Spacer(Modifier.weight(1f))
                     Column(horizontalAlignment = Alignment.End) {
                         Text(

@@ -27,6 +27,7 @@
 
         <TextView
             android:id="@+id/widget_prayer"
+        android:fontFamily="@font/jameel_noori_nastaleeq"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -40,6 +41,7 @@
 
     <TextView
         android:id="@+id/widget_date"
+        android:fontFamily="@font/jameel_noori_nastaleeq"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="end"
@@ -58,6 +60,7 @@
 
     <TextView
         android:id="@+id/widget_ayah_ref"
+        android:fontFamily="@font/jameel_noori_nastaleeq"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="end"
@@ -69,6 +72,7 @@
 
     <TextView
         android:id="@+id/widget_ayah_text"
+        android:fontFamily="@font/jameel_noori_nastaleeq"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"

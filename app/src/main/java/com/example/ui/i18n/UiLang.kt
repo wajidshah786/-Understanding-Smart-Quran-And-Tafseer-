@@ -21,6 +21,12 @@ fun tr(ur: String, en: String): String = if (LocalEnglishUi.current) en else ur
 @ReadOnlyComposable
 fun isEnglishUi(): Boolean = LocalEnglishUi.current
 
+/** Font for text that is Urdu in the Urdu interface and English in the English one. */
+@Composable
+@ReadOnlyComposable
+fun urduFont(): androidx.compose.ui.text.font.FontFamily? =
+    if (LocalEnglishUi.current) null else com.example.ui.theme.JameelNooriNastaleeqFontFamily
+
 object UiLang {
     const val KEY = "ui_language"
     const val URDU = "ur"

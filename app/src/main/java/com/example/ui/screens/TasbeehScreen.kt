@@ -978,7 +978,7 @@ fun TasbeehScreen(
                 )
             },
             text = {
-                Text("کیا آپ موجودہ تسبیح کا شمار صفر (0) کرنا چاہتے ہیں؟")
+                Text("کیا آپ موجودہ تسبیح کا شمار صفر (0) کرنا چاہتے ہیں؟", fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
             },
             confirmButton = {
                 TextButton(
@@ -988,7 +988,7 @@ fun TasbeehScreen(
                         showResetDialog = false
                     }
                 ) {
-                    Text("ری سیٹ کریں • Reset", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                    Text("ری سیٹ کریں • Reset", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
                 }
             },
             dismissButton = {

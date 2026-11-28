@@ -275,7 +275,7 @@ private fun RozaRecordDialog(year: Int, onDismiss: () -> Unit) {
     var version by remember { mutableIntStateOf(0) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("ٹھیک ہے", "OK")) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(tr("ٹھیک ہے", "OK"), fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily) } },
         title = { Urdu(tr("روزوں کا ریکارڈ • رمضان ${year}ھ", "Fasting record • Ramadan $year AH"), 16, Color(0xFF052417), bold = true, modifier = Modifier.fillMaxWidth()) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {

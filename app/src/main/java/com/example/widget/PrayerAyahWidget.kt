@@ -73,8 +73,9 @@ class PrayerAyahWidget : AppWidgetProvider() {
         }
 
         internal fun buildViews(ctx: Context, next: PrayerAlarmScheduler.Upcoming?, now: Long): RemoteViews {
-            val v = RemoteViews(ctx.packageName, R.layout.widget_prayer_ayah)
             val en = com.example.ui.i18n.UiLang.isEnglish(ctx)
+            // Urdu layout uses Jameel Noori Nastaleeq; English uses the normal font
+            val v = RemoteViews(ctx.packageName, if (en) R.layout.widget_prayer_ayah_en else R.layout.widget_prayer_ayah)
             if (next != null) {
                 v.setTextViewText(
                     R.id.widget_prayer,

@@ -482,7 +482,8 @@ fun QuizSection(
                             Text(
                                 text = "نیا کوئز شروع کریں • Start New Quiz",
                                 fontWeight = FontWeight.ExtraBold,
-                                fontSize = 13.sp
+                                fontSize = 13.sp,
+                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                             )
                         }
                     }
@@ -499,7 +500,8 @@ fun QuizSection(
                         text = "تفصیلی جائزہ اور وضاحت • Detailed Review",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.ExtraBold,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.primary,
+                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                     )
                     Text(
                         text = "${quizState.questions.size} سوالات",
@@ -606,7 +608,8 @@ fun QuizSection(
                                     text = "✓ صحیح جواب: ${if (correctUrdu.isNotBlank()) "$correctUrdu • " else ""}$correctEn",
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Emerald700
+                                    color = Emerald700,
+                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                 )
                                 if (question.explanationUrdu.isNotBlank() && showUrdu) {
                                     Spacer(modifier = Modifier.height(2.dp))
@@ -745,7 +748,8 @@ fun QuizSection(
                                         text = "امتحانی تیاری کے لیے مضمون منتخب کریں • Select Subject",
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.ExtraBold,
-                                        color = RoyalGoldLight
+                                        color = RoyalGoldLight,
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                         listOf(5, 10, 20, 40).forEach { count ->
@@ -1034,7 +1038,8 @@ fun QuizSection(
                                                     text = "اشارہ",
                                                     fontSize = 10.sp,
                                                     fontWeight = FontWeight.Bold,
-                                                    color = Gold900
+                                                    color = Gold900,
+                                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                                 )
                                             }
                                         }
@@ -1450,7 +1455,8 @@ fun QuizSection(
                         Text(
                             text = "جواب جمع کریں • Submit Answer",
                             fontWeight = FontWeight.ExtraBold,
-                            fontSize = 13.5.sp
+                            fontSize = 13.5.sp,
+                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                         )
                     }
                 }

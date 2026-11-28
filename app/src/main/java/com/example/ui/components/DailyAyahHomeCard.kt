@@ -68,7 +68,7 @@ fun DailyAyahHomeCard(onOpenAyah: (Int, Int) -> Unit, modifier: Modifier = Modif
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
                     )
                 }
-                Text(com.example.ui.i18n.tr("📖 آج کی آیت", "📖 Ayah of the day"), color = AyahGreen, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text(com.example.ui.i18n.tr("📖 آج کی آیت", "📖 Ayah of the day"), color = AyahGreen, fontWeight = FontWeight.Bold, fontSize = 16.sp, fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily)
             }
             Text(
                 text = a.arabic,
@@ -92,8 +92,9 @@ fun DailyAyahHomeCard(onOpenAyah: (Int, Int) -> Unit, modifier: Modifier = Modif
                     text = meaning,
                     style = TextStyle(
                         textDirection = if (meaningRtl) TextDirection.Rtl else TextDirection.Ltr,
-                        fontSize = 13.5.sp,
-                        lineHeight = if (meaningRtl) 23.sp else 19.sp
+                        fontFamily = if (meaningRtl) com.example.ui.theme.JameelNooriNastaleeqFontFamily else null,
+                        fontSize = if (meaningRtl) 14.5.sp else 13.5.sp,
+                        lineHeight = if (meaningRtl) 25.sp else 19.sp
                     ),
                     color = Color(0xFF3F3F2E),
                     textAlign = if (meaningRtl) TextAlign.Right else TextAlign.Left,
@@ -106,7 +107,8 @@ fun DailyAyahHomeCard(onOpenAyah: (Int, Int) -> Unit, modifier: Modifier = Modif
                 com.example.ui.i18n.tr("مکمل پڑھیں ←", "Read in full →"),
                 color = AyahGold, fontWeight = FontWeight.Bold, fontSize = 12.sp,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Left
+                textAlign = TextAlign.Left,
+                fontFamily = com.example.ui.i18n.urduFont()
             )
         }
     }

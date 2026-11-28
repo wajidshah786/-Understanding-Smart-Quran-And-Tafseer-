@@ -771,11 +771,21 @@ fun HomeScreen(
                     val isPlayingLastRead = playbackState.isPlaying &&
                             playbackState.currentSurah == lastSurah
 
-                    // Fast O(1) memory-cached lookup for the last-read Ayah preview
-                    val lastReadAyahObj = remember(lastSurah, lastAyah) {
-                        com.example.data.local.QuranOfflineDataLoader
+                    // Last-read ayah: instant from memory when cached, otherwise read in the background
+                    // (before, a surah that was not pre-loaded showed the Bismillah instead of its ayah)
+                    val lastReadAyahObj by androidx.compose.runtime.produceState(
+                        initialValue = com.example.data.local.QuranOfflineDataLoader
                             .peekSurahAyahs(lastSurah)
-                            ?.firstOrNull { it.ayahNumber == lastAyah }
+                            ?.firstOrNull { it.ayahNumber == lastAyah },
+                        lastSurah, lastAyah
+                    ) {
+                        if (value == null) {
+                            value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                com.example.data.local.QuranOfflineDataLoader
+                                    .getAyahsForSurah(lastSurah)
+                                    .firstOrNull { it.ayahNumber == lastAyah }
+                            }
+                        }
                     }
                     val previewArabicText = remember(lastReadAyahObj, activeMushafPreset.id) {
                         val raw = lastReadAyahObj?.textArabic ?: "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"
@@ -1194,7 +1204,8 @@ fun HomeScreen(
                                                 color = HomeEmeraldDark,
                                                 maxLines = 1,
                                                 softWrap = false,
-                                                modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 1.dp)
+                                                modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 1.dp),
+                                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                             )
                                         }
                                     }
@@ -1284,7 +1295,8 @@ fun HomeScreen(
                                                 color = HomeEmeraldDark,
                                                 maxLines = 1,
                                                 softWrap = false,
-                                                modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 1.dp)
+                                                modifier = Modifier.padding(horizontal = 3.5.dp, vertical = 1.dp),
+                                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                             )
                                         }
                                     }
@@ -1361,7 +1373,8 @@ fun HomeScreen(
                                         color = HomeEmeraldDark,
                                         maxLines = 1,
                                         softWrap = false,
-                                        overflow = TextOverflow.Ellipsis
+                                        overflow = TextOverflow.Ellipsis,
+                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                     )
                                     Text(
                                         text = "قراء کی آوازیں • ہر لفظ کی آڈیو، اردو معنی اور گوگل وائس تلاوت چیک",
@@ -1755,7 +1768,8 @@ fun HomeScreen(
                                             style = MaterialTheme.typography.labelMedium.copy(
                                                 fontWeight = FontWeight.Bold,
                                                 color = Gold300
-                                            )
+                                            ),
+                                            fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
                                         )
                                         Text(
                                             text = "Open ${jumpSurah.nameEnglish} (${jumpSurah.number}:${parsedVerseJump.second})",

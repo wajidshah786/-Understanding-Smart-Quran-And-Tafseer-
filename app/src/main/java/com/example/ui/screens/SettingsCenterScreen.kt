@@ -406,6 +406,23 @@ fun SettingsCenterScreen(
         // ── tools ──
         item(key = SettingsSection.TOOLS.key) {
             SectionCard(SettingsSection.TOOLS, tr("قضا، تسبیح کی تاریخ، بیک اپ اور ابتدائی ترتیب", "Qaza, tasbeeh history, backup and first-time setup")) {
+                // Mushaf PDF (feature #33): downloaded once instead of being inside the app
+                val pdf by com.example.data.local.MushafPdfStore.progress.collectAsState()
+                val pdfReady = remember(pdf) { com.example.data.local.MushafPdfStore.isReady(context) }
+                ActionButton(
+                    when {
+                        pdfReady -> tr("📖 مصحف PDF فون میں محفوظ ہے ✓", "📖 Mushaf PDF is saved on the phone ✓")
+                        pdf.running -> tr("📖 مصحف PDF ڈاؤن لوڈ ہو رہا ہے: ${pdf.percent}%", "📖 Downloading Mushaf PDF: ${pdf.percent}%")
+                        pdf.failed -> tr("⚠ ڈاؤن لوڈ نہیں ہو سکا — دوبارہ کوشش کریں", "⚠ Download failed — try again")
+                        else -> tr("⬇ مصحف PDF ڈاؤن لوڈ کریں (15 MB، ایک بار)", "⬇ Download the Mushaf PDF (15 MB, once)")
+                    },
+                    SettingsSection.TOOLS.light,
+                    "sc_mushaf_pdf"
+                ) {
+                    if (!pdfReady && !pdf.running) {
+                        scope.launch { com.example.data.local.MushafPdfStore.ensureDownloaded(context) }
+                    }
+                }
                 RtlIfUrdu { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ToolTile(tr("🕌 قضا نمازیں", "🕌 Qaza"), Color(0xFF9F1239), Modifier.weight(1f), "sc_tool_qaza") { onOpenRoute(Screen.Qaza.route) }
