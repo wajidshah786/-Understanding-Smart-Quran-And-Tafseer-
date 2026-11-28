@@ -116,12 +116,29 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
             .navigationBarsPadding()
             .testTag("onboarding_screen")
     ) {
-        // top: skip + step dots
-        Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        // top: skip + language (feature #31, always visible, never scrolls away) + step dots
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
             Surface(onClick = { finish() }, shape = RoundedCornerShape(10.dp), color = OTile, modifier = Modifier.testTag("onboarding_skip")) {
                 ORText(tr("چھوڑیں", "Skip"), 13, OGoldDim, modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp))
             }
             Spacer(Modifier.weight(1f))
+            listOf("ur" to "اردو", "en" to "English").forEach { (code, label) ->
+                val on = settings.uiLanguage == code
+                Surface(
+                    onClick = { settingsManager.setUiLanguage(code) },
+                    shape = RoundedCornerShape(10.dp),
+                    color = if (on) OGold else OTile,
+                    border = BorderStroke(1.dp, OGold),
+                    modifier = Modifier.testTag("onboarding_lang_$code")
+                ) {
+                    ORText(label, 13, if (on) ODark else OGold, bold = true, modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp), center = true)
+                }
+            }
+            Spacer(Modifier.width(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (i in 3 downTo 0) {
                     Box(
@@ -144,22 +161,7 @@ fun OnboardingScreen(settingsManager: AppSettingsManager, player: QuranAudioPlay
         ) {
             when (step) {
                 0 -> {
-                    // Feature #31: choose the app language first
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        listOf("ur" to "اردو", "en" to "English").forEach { (code, label) ->
-                            val on = settings.uiLanguage == code
-                            Surface(
-                                onClick = { settingsManager.setUiLanguage(code) },
-                                shape = RoundedCornerShape(12.dp),
-                                color = if (on) OGold else OTile,
-                                border = BorderStroke(1.dp, OGold),
-                                modifier = Modifier.weight(1f).testTag("onboarding_lang_$code")
-                            ) {
-                                ORText(label, 16, if (on) ODark else OGold, bold = true, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp), center = true)
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(4.dp))
                     Text(
                         "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
                         fontFamily = UthmanicHafsFontFamily,
@@ -367,7 +369,7 @@ private fun ORText(
         modifier = modifier,
         fontFamily = if (text.hasRtlScript()) JameelNooriNastaleeqFontFamily else null,
         fontSize = size.sp,
-        lineHeight = (size * 1.55f).sp,
+        lineHeight = (size * if (text.hasRtlScript()) 1.55f else 1.3f).sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         color = color,
         textAlign = if (center) TextAlign.Center else if (text.hasRtlScript()) TextAlign.Right else TextAlign.Start,

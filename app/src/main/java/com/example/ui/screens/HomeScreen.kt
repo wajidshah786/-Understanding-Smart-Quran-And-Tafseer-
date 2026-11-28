@@ -814,9 +814,12 @@ fun HomeScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
+                                    // weight(fill = false): with large text the chips shrink (…) instead of
+                                    // pushing the surah name off the card
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                        modifier = Modifier.weight(1f, fill = false).padding(end = 6.dp)
                                     ) {
                                         Surface(
                                             shape = RoundedCornerShape(6.dp),
@@ -843,7 +846,8 @@ fun HomeScreen(
                                                     ),
                                                     color = Gold300,
                                                     maxLines = 1,
-                                                    softWrap = false
+                                                    softWrap = false,
+                                                    overflow = TextOverflow.Ellipsis
                                                 )
                                             }
                                         }
@@ -861,6 +865,7 @@ fun HomeScreen(
                                                 color = Color(0xFFFFF8DC),
                                                 maxLines = 1,
                                                 softWrap = false,
+                                                overflow = TextOverflow.Ellipsis,
                                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                                             )
                                         }

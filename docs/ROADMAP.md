@@ -67,11 +67,11 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 ## Batch 7 — User experience
 | # | Feature | Haalat |
 |---|---|---|
-| 27 | Onboarding (pehli dafa: tarjuma, qari + awaaz sunein, font, likhawat, notification ijazat) — sirf nayi install par | ⚠️ |
+| 27 | Onboarding (pehli dafa: tarjuma, qari + awaaz sunein, font, likhawat, notification ijazat) — sirf nayi install par | ✅ |
 | 28 | Home screen widget: agli namaz + ulti ginti, Hijri tareekh, shehar, aaj ki ayat (Urdu) — har namaz ke baad khud update | ⚠️ |
-| 29 | Backup / Restore: ek file (bookmarks, notes, progress, quiz, qaza, Ramadan, tasbeeh, hifz, settings) — merge, API key/GPS kabhi nahi | ⚠️ |
-| 30 | Bari likhawat ka mode (poori app: عام / بڑا / بہت بڑا — Theme screen aur onboarding mein) | ⚠️ |
-| 31 | English interface (main hisse): Theme screen / onboarding mein زبان; bottom bar, Home, naye screens, notifications, widget. Baqi purane screens abhi Urdu/dono | ⚠️ |
+| 29 | Backup / Restore: ek file (bookmarks, notes, progress, quiz, qaza, Ramadan, tasbeeh, hifz, settings) — merge, API key/GPS kabhi nahi | ✅ |
+| 30 | Bari likhawat ka mode (poori app: عام / بڑا / بہت بڑا — Theme screen aur onboarding mein) | ✅ |
+| 31 | English interface (main hisse): Theme screen / onboarding mein زبان; bottom bar, Home, naye screens, notifications, widget. Baqi purane screens abhi Urdu/dono | ✅ |
 
 ## Andar ki behtari
 | # | Kaam | Haalat |

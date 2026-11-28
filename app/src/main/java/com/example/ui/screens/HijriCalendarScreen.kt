@@ -104,14 +104,16 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        MonthArrow("‹", "hijri_next_month") { shiftMonth(1) }
+                        // Urdu reads right-to-left, so the left arrow goes forward; in English it goes back
+                        MonthArrow("‹", if (en) "hijri_prev_month" else "hijri_next_month") { shiftMonth(if (en) -1 else 1) }
                         Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
                                 if (en) "${HijriDates.MONTHS_EN[viewMonth - 1]} $viewYear AH" else "${HijriDates.MONTHS_UR[viewMonth - 1]} ${viewYear}ھ",
                                 color = IbadatColors.GoldBright,
                                 fontFamily = if (en) null else JameelNooriNastaleeqFontFamily,
-                                fontSize = 19.sp,
+                                fontSize = if (en) 17.sp else 19.sp,
                                 lineHeight = 26.sp,
+                                maxLines = 1,
                                 fontWeight = FontWeight.Bold
                             )
                             if (firstDay != null) {
@@ -122,14 +124,15 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
                                 )
                             }
                         }
-                        MonthArrow("›", "hijri_prev_month") { shiftMonth(-1) }
+                        MonthArrow("›", if (en) "hijri_next_month" else "hijri_prev_month") { shiftMonth(if (en) 1 else -1) }
                     }
                 }
             }
 
             // ── grid ──
             item(key = "grid") {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                // Urdu: Sunday on the right (right-to-left week); English: Sunday on the left
+                CompositionLocalProvider(LocalLayoutDirection provides if (en) LayoutDirection.Ltr else LayoutDirection.Rtl) {
                     Surface(
                         shape = RoundedCornerShape(14.dp),
                         color = IbadatColors.Ivory,

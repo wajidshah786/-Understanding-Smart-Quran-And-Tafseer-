@@ -365,6 +365,8 @@ fun ThemeScreen(
                                 ) {
                                     Text(
                                         text = "AUTO",
+                                        maxLines = 1,
+                                        softWrap = false, // was squeezed into a vertical A-U-T-O column
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontSize = 9.sp,
                                             fontWeight = FontWeight.ExtraBold
@@ -949,12 +951,16 @@ private fun LanguageCard(english: Boolean, preset: AppThemePreset, onSelect: (St
             Spacer(Modifier.weight(1f))
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    if (english) "App language" else "ایپ کی زبان • Language",
+                    if (english) "App language" else "ایپ کی زبان",
                     fontFamily = if (english) null else JameelNooriNastaleeqFontFamily,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
-                    color = preset.textPrimaryColor
+                    color = preset.textPrimaryColor,
+                    maxLines = 1
                 )
+                if (!english) {
+                    Text("Language", fontSize = 11.sp, color = preset.textPrimaryColor.copy(alpha = 0.7f), maxLines = 1)
+                }
                 Text(
                     if (english) "Quran translation is set separately" else "قرآن کا ترجمہ الگ سے منتخب ہوتا ہے",
                     fontFamily = if (english) null else JameelNooriNastaleeqFontFamily,
