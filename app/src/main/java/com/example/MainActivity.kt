@@ -660,6 +660,25 @@ fun QuranAppMain(
             composable(Screen.Qaza.route) {
                 com.example.ui.screens.QazaScreen(onNavigateBack = navigateBackSafe)
             }
+
+            composable(
+                route = Screen.SettingsCenter.route,
+                arguments = listOf(
+                    navArgument("section") {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    }
+                )
+            ) { backStackEntry ->
+                com.example.ui.screens.SettingsCenterScreen(
+                    settingsManager = settingsManager,
+                    player = quranViewModel.audioPlayer,
+                    startSection = backStackEntry.arguments?.getString("section"),
+                    onNavigateBack = navigateBackSafe,
+                    onOpenRoute = { route -> navController.navigate(route) { launchSingleTop = true } }
+                )
+            }
         }
     }
 }

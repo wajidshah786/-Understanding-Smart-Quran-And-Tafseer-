@@ -19,6 +19,7 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 | Word-by-Word: 10 qurra par asal lafz-ba-lafz timing ("⏱ ہم آہنگ") | ✅ |
 | Word-by-Word: qari picker bara aur aasan | ⚠️ ungli se test baqi |
 | Audio: "+ اردو ترجمہ" — har aayat arabi (chuna hua qari) phir Urdu tarjuma (Shamshad Ali Khan), phir agli aayat | ✅ |
+| ⚙️ Settings Center: drawer mein rangeen icons (audio, yaad-dahaniyan, Ramadan, Hijri, zaban/likhawat, widget, auzaar) — har nayi sahulat ki setting ek jagah | ✅ |
 | Home: naya hero card (salam, Hijri tareekh, agli namaz countdown) | ✅ |
 | Alarm dohre lagne ki ghalti | ✅ |
 

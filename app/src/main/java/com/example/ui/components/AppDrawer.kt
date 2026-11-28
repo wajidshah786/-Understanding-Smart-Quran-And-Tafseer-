@@ -754,6 +754,14 @@ fun AppDrawer(
             } else {
                 when (activeTab) {
                     DrawerSectionTab.QUICK_HUB -> {
+                        // Settings center: one coloured icon per new feature
+                        item(key = "settings_center_strip_quick") {
+                            SettingsCenterStrip(onOpen = { key ->
+                                onCloseDrawer()
+                                onNavigateToRoute(com.example.ui.navigation.Screen.SettingsCenter.createRoute(key))
+                            })
+                        }
+
                         // ---------------------------------------------------------
                         // A1. FEATURED ROYAL AUDIO STUDIOS (WBW MUFTI STUDIO & 6 KALMAS STUDIO)
                         // ---------------------------------------------------------
@@ -1193,6 +1201,13 @@ fun AppDrawer(
                         // ---------------------------------------------------------
                         // TAB 2: ONLY REAL, USEFUL SETTINGS (NO FAKE ITEMS!)
                         // ---------------------------------------------------------
+                        item(key = "settings_center_strip_settings") {
+                            SettingsCenterStrip(onOpen = { key ->
+                                onCloseDrawer()
+                                onNavigateToRoute(com.example.ui.navigation.Screen.SettingsCenter.createRoute(key))
+                            })
+                        }
+
                         item(key = "settings_translation_card") {
                             TranslationAndKanzulImanSettingsCard(
                                 settings = settings,
