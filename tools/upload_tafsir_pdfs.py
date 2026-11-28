@@ -47,6 +47,11 @@ api.upload_folder(
     allow_patterns=["zia_*.pdf", "zia_index.json"],
     commit_message="Zia-ul-Quran: 114 surah-wise PDFs",
 )
+# The app downloads without logging in, so the dataset must be public. create_repo(exist_ok=True)
+# does not change a dataset that already existed as private (e.g. one made earlier on the website).
+api.update_repo_settings(repo, repo_type="dataset", private=False)
+pdf_files = [f for f in api.list_repo_files(repo, repo_type="dataset") if f.endswith(".pdf")]
+print(f"\nHugging Face par {len(pdf_files)} PDFs hain (114 honi chahiyein) — dataset PUBLIC hai.")
 print("\nMukammal! Check karein:")
 print(f"  https://huggingface.co/datasets/{repo}/resolve/main/zia_001.pdf")
 if repo != REPO:
