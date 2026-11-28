@@ -63,30 +63,37 @@ object PrayerAlarmScheduler {
 
     data class Upcoming(val prayerId: String, val nameUrdu: String, val timeFormatted: String, val atMillis: Long)
 
-    /** Next occurrence (today or tomorrow) of every prayer, in real epoch time. */
-    fun upcoming(context: Context, now: Long = System.currentTimeMillis()): List<Upcoming> {
+    /**
+     * Every prayer of the city's local day that contains [dayMillis] (some may already be past),
+     * in real epoch time, using the prayer screen's own settings.
+     */
+    fun timesForDay(context: Context, dayMillis: Long): List<Upcoming> {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val city = activeCity(context)
         val hanafi = p.getBoolean("is_hanafi_fiqh", true)
         val authority = PrayerCalcAuthority.entries.find { it.id == p.getString("calc_authority", null) }
             ?: PrayerCalcAuthority.KARACHI
+        val items = calculateFullPrayerSchedule(city, hanafi, authority, dayMillis).first
+        // Local midnight of that day in the city's time zone
+        val midnight = getLocationCalendar(city.timeZoneOffsetHours, dayMillis).apply {
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        return items.filter { it.id in PRAYER_IDS }.map { item ->
+            val hours = ((item.hourDecimal % 24.0) + 24.0) % 24.0
+            // Round to the minute exactly like the prayer screen's formatHour(), so the
+            // notification fires at the same minute the screen shows
+            Upcoming(item.id, item.nameUrdu, item.timeFormatted, midnight + Math.round(hours * 60.0) * 60_000L)
+        }
+    }
 
+    /** Next occurrence (today or tomorrow) of every prayer, in real epoch time. */
+    fun upcoming(context: Context, now: Long = System.currentTimeMillis()): List<Upcoming> {
         val result = mutableMapOf<String, Upcoming>()
         for (dayOffset in 0..1) {
-            val dayMillis = now + dayOffset * 86_400_000L
-            val items = calculateFullPrayerSchedule(city, hanafi, authority, dayMillis).first
-            // Local midnight of that day in the city's time zone
-            val midnight = getLocationCalendar(city.timeZoneOffsetHours, dayMillis).apply {
-                set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
-                set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
-            }.timeInMillis
-            for (item in items) {
-                if (item.id !in PRAYER_IDS || result.containsKey(item.id)) continue
-                val hours = ((item.hourDecimal % 24.0) + 24.0) % 24.0
-                // Round to the minute exactly like the prayer screen's formatHour(), so the
-                // notification fires at the same minute the screen shows
-                val at = midnight + Math.round(hours * 60.0) * 60_000L
-                if (at > now + 30_000L) result[item.id] = Upcoming(item.id, item.nameUrdu, item.timeFormatted, at)
+            for (item in timesForDay(context, now + dayOffset * 86_400_000L)) {
+                if (result.containsKey(item.prayerId)) continue
+                if (item.atMillis > now + 30_000L) result[item.prayerId] = item
             }
         }
         return PRAYER_IDS.mapNotNull { result[it] }

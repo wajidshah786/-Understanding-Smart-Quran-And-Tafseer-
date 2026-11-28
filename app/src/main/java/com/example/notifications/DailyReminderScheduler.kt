@@ -26,6 +26,9 @@ object DailyReminderScheduler {
     private const val KIND_AYAH = "ayah"
     private const val KIND_AZKAR_MORNING = "azkar_morning"
     private const val KIND_AZKAR_EVENING = "azkar_evening"
+    private const val KIND_SEHRI = "ramadan_sehri"
+    private const val KIND_IFTAR = "ramadan_iftar"
+    private const val KIND_RAMADAN_CHECK = "ramadan_check"
     private const val DAILY_AYAH_HOUR = 8
 
     /** Well-known, self-contained ayat (surah to ayah). Text is read from the app's Quran data. */
@@ -99,19 +102,35 @@ object DailyReminderScheduler {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         val now = System.currentTimeMillis()
         try {
+            // Ramadan (feature #20): sehri / iftar only on Ramadan days; otherwise one quiet check
+            // shortly before Ramadan so they get lined up even if the app is not opened.
+            val sehri = if (RamadanMode.isSehriReminderOn(ctx)) RamadanMode.nextSehriReminder(ctx, now) else null
+            val iftar = if (RamadanMode.isIftarReminderOn(ctx)) RamadanMode.nextIftar(ctx, now) else null
+            val wantsRamadan = RamadanMode.isSehriReminderOn(ctx) || RamadanMode.isIftarReminderOn(ctx)
+            val check = if (wantsRamadan && sehri == null && iftar == null) RamadanMode.nextCheck(ctx, now) else null
+
+            data class Plan(val kind: String, val code: Int, val at: Long?, val exact: Boolean = false)
             val plan = listOf(
-                Triple(KIND_AYAH, 4001, if (isDailyAyahEnabled(ctx)) nextDailyAyahTime(now) else null),
-                Triple(KIND_AZKAR_MORNING, 4002, if (isAzkarEnabled(ctx)) azkarTime(ctx, "Fajr") else null),
-                Triple(KIND_AZKAR_EVENING, 4003, if (isAzkarEnabled(ctx)) azkarTime(ctx, "Asr") else null)
+                Plan(KIND_AYAH, 4001, if (isDailyAyahEnabled(ctx)) nextDailyAyahTime(now) else null),
+                Plan(KIND_AZKAR_MORNING, 4002, if (isAzkarEnabled(ctx)) azkarTime(ctx, "Fajr") else null),
+                Plan(KIND_AZKAR_EVENING, 4003, if (isAzkarEnabled(ctx)) azkarTime(ctx, "Asr") else null),
+                // Sehri and iftar must be on the minute, so they use exact alarms when allowed
+                Plan(KIND_SEHRI, 4004, sehri, exact = true),
+                Plan(KIND_IFTAR, 4005, iftar, exact = true),
+                Plan(KIND_RAMADAN_CHECK, 4006, check)
             )
-            for ((kind, code, at) in plan) {
+            for ((kind, code, at, exact) in plan) {
                 if (at == null) {
                     pi(ctx, kind, code, PendingIntent.FLAG_NO_CREATE)?.let { am.cancel(it) }
                     continue
                 }
                 val p = pi(ctx, kind, code, PendingIntent.FLAG_UPDATE_CURRENT) ?: continue
-                // Reminders do not need to be to-the-second, so no exact-alarm permission is used
-                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p)
+                if (exact && PrayerAlarmScheduler.canUseExactAlarms(ctx)) {
+                    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p)
+                } else {
+                    // Other reminders do not need to be to-the-second
+                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p)
+                }
             }
         } catch (e: Exception) {
             SafeLog.ignored("DailyReminderScheduler", e)
@@ -129,7 +148,31 @@ object DailyReminderScheduler {
             Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
+        val now = System.currentTimeMillis()
         val builder = when (kind) {
+            KIND_RAMADAN_CHECK -> return // only re-schedules (done by the receiver)
+            KIND_SEHRI -> {
+                if (!RamadanMode.isRamadanAt(context, now)) return
+                val t = RamadanMode.timesForDay(context, now) ?: return
+                val left = ((t.sehriEnd - now) / 60_000L).coerceAtLeast(0)
+                val h = RamadanMode.SEHRI_HADITH
+                NotificationCompat.Builder(context, AppNotificationChannels.RAMADAN)
+                    .setContentTitle("🌙 سحری — ختم ہونے میں $left منٹ")
+                    .setContentText("ختمِ سحری: ${t.sehriText}")
+                    .setStyle(
+                        NotificationCompat.BigTextStyle()
+                            .bigText("ختمِ سحری: ${t.sehriText} ($left منٹ باقی)\n\n${h.arabic}\n${h.urdu} — ${h.ref}")
+                    )
+            }
+            KIND_IFTAR -> {
+                if (!RamadanMode.isRamadanAt(context, now)) return
+                val roza = RamadanMode.cardState(context, now).rozaNumber
+                val d = RamadanMode.IFTAR_DUAS.first()
+                NotificationCompat.Builder(context, AppNotificationChannels.RAMADAN)
+                    .setContentTitle("🌇 افطار کا وقت ہو گیا" + if (roza > 0) " • روزہ $roza" else "")
+                    .setContentText(d.arabic)
+                    .setStyle(NotificationCompat.BigTextStyle().bigText("${d.arabic}\n${d.urdu}\n— ${d.ref}"))
+            }
             KIND_AYAH -> {
                 val a = todaysAyah() ?: return
                 NotificationCompat.Builder(context, AppNotificationChannels.DAILY_AYAH)
@@ -148,7 +191,9 @@ object DailyReminderScheduler {
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
-        val id = when (kind) { KIND_AYAH -> 3101; KIND_AZKAR_MORNING -> 3102; else -> 3103 }
+        val id = when (kind) {
+            KIND_AYAH -> 3101; KIND_AZKAR_MORNING -> 3102; KIND_SEHRI -> 3104; KIND_IFTAR -> 3105; else -> 3103
+        }
         try {
             NotificationManagerCompat.from(context).notify(id, n)
         } catch (e: SecurityException) {

@@ -291,6 +291,8 @@ fun HomeScreen(
     }
     // Same Hijri source (and moon-sighting adjustment) as the calendar and prayer screens
     val hijriDate = remember { com.example.util.HijriDates.formatToday(context) }
+    // Ramadan card (feature #20): only in Ramadan, or as a short notice in the 10 days before it
+    val ramadanState = remember { com.example.notifications.RamadanMode.cardState(context) }
 
     if (isJuzSheetOpen) {
         JuzSelectionBottomSheet(
@@ -546,6 +548,15 @@ fun HomeScreen(
                     // Resume at the last Mushaf page read (feature #6)
                     onOpenMushaf = { onNavigateToMushafPage(com.example.data.local.MushafProgressStore.lastPage(context)) }
                 )
+            }
+
+            if (ramadanState.mode != com.example.notifications.RamadanMode.CardMode.HIDDEN) {
+                item(key = "home_ramadan", contentType = "ramadan") {
+                    com.example.ui.components.RamadanHomeCard(
+                        state = ramadanState,
+                        onOpenCalendar = { onNavigateToRoute(com.example.ui.navigation.Screen.HijriCalendar.route) }
+                    )
+                }
             }
 
             // 2. Instant Zero-Lag Search Bar + Direct Verse Jump + 1-Tap Quick Surah Pills

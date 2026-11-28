@@ -52,7 +52,7 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 | # | Feature | Haalat |
 |---|---|---|
 | 19 | Qaza namaz ka hisaab | ⏳ |
-| 20 | Roza / Sehri-Iftar auqaat + Ramadan mode | ⏳ |
+| 20 | Ramadan mode: Home card (roza number, sehri/iftar + countdown, duas), sehri/iftar notifications, roza record | ✅ |
 | 21 | Islami (Hijri) calendar + aham din, chaand ke mutabiq ±2 din, Home/namaz screen par ek hi tareekh | ✅ |
 | 22 | Tasbeeh ki history aur graph | ⏳ |
 

@@ -10,6 +10,7 @@ object AppNotificationChannels {
     const val PRAYER = "prayer_times"
     const val DAILY_AYAH = "daily_ayah"
     const val AZKAR = "azkar_reminders"
+    const val RAMADAN = "ramadan_sehri_iftar"
 
     fun createAll(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -28,6 +29,12 @@ object AppNotificationChannels {
         nm.createNotificationChannel(
             NotificationChannel(AZKAR, "صبح و شام کے اذکار • Azkar", NotificationManager.IMPORTANCE_DEFAULT).apply {
                 description = "صبح اور شام کے اذکار کی یاد دہانی"
+            }
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(RAMADAN, "رمضان: سحری و افطار • Ramadan", NotificationManager.IMPORTANCE_HIGH).apply {
+                description = "رمضان میں سحری ختم ہونے سے پہلے یاد دہانی اور افطار کے وقت اطلاع"
+                enableVibration(true)
             }
         )
     }

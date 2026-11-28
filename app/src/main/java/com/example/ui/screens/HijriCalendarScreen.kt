@@ -280,6 +280,8 @@ fun HijriCalendarScreen(onNavigateBack: () -> Unit) {
                                 Surface(
                                     onClick = {
                                         HijriDates.setAdjustment(context, v)
+                                        // Ramadan sehri/iftar reminders depend on the Hijri date
+                                        com.example.notifications.DailyReminderScheduler.scheduleAll(context)
                                         adjust = v
                                         selected = todayEpoch
                                     },
@@ -387,7 +389,8 @@ internal fun UrduLine(
         lineHeight = (size * 1.55f).sp,
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         color = color,
-        textAlign = TextAlign.End,
+        // Right, not End: with right-to-left text "End" means the LEFT edge
+        textAlign = TextAlign.Right,
         style = androidx.compose.ui.text.TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Rtl)
     )
 }
