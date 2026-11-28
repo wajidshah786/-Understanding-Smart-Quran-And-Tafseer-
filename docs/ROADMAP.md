@@ -68,7 +68,7 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 | # | Feature | Haalat |
 |---|---|---|
 | 27 | Onboarding (pehli dafa: tarjuma, qari + awaaz sunein, font, likhawat, notification ijazat) — sirf nayi install par | ⚠️ |
-| 28 | Home screen widget (agli namaz + aaj ki ayat) | ⏳ |
+| 28 | Home screen widget: agli namaz + ulti ginti, Hijri tareekh, shehar, aaj ki ayat (Urdu) — har namaz ke baad khud update | ⚠️ |
 | 29 | Backup / Restore (bookmarks, notes, progress) | ⏳ |
 | 30 | Bari likhawat ka mode (poori app: عام / بڑا / بہت بڑا — Theme screen aur onboarding mein) | ⚠️ |
 | 31 | English interface | ⏳ |

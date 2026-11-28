@@ -75,6 +75,20 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+
+        <!-- Home-screen widget (feature #28). Exported so the launcher can host it; its own
+             refresh is an explicit PendingIntent, so no custom action is in the filter. -->
+        <receiver
+            android:name=".widget.PrayerAyahWidget"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_prayer_ayah_info" />
+        </receiver>
     </application>
 
 </manifest>

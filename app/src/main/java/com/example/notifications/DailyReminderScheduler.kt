@@ -135,6 +135,8 @@ object DailyReminderScheduler {
         } catch (e: Exception) {
             SafeLog.ignored("DailyReminderScheduler", e)
         }
+        // The home-screen widget shows the same prayer times / ayah: redraw it too (feature #28)
+        com.example.widget.PrayerAyahWidget.updateAll(ctx)
     }
 
     /** 30 minutes after the next Fajr / Asr. */
