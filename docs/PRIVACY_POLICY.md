@@ -47,7 +47,9 @@ these services can see your device's IP address.
   you have opened, so they work offline.
 
 This data is not sent to us. If Android backup is turned on in your phone, Android may include it in
-your own Google device backup.
+your own Google device backup. With **Backup** in the app you can also save it to a file at a place you
+choose (for example Downloads or your Google Drive) and restore it later; the app never uploads that
+file itself, and it never contains your API key or GPS location.
 
 ### 6. Notifications and reminders (optional)
 If you allow notifications, the app shows prayer-time alerts, a daily ayah, (if you turn them on)

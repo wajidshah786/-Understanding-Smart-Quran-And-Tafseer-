@@ -140,6 +140,7 @@ fun AppDrawer(
     // Essential Interactive Dialogs Only
     var showJumpDialog by remember { mutableStateOf(false) }
     var showSajdahDialog by remember { mutableStateOf(false) }
+    var showBackupDialog by remember { mutableStateOf(false) }
     var showNamesDialog by remember { mutableStateOf(false) }
     var showKalmasDialog by remember { mutableStateOf(false) }
     var showWbwAudioStudio by remember { mutableStateOf(false) }
@@ -1002,6 +1003,16 @@ fun AppDrawer(
                                         bgColor = Color(0xFFFFE4E6),
                                         borderColor = Color(0xFFFB7185),
                                         onClick = { onCloseDrawer(); onNavigateToRoute(com.example.ui.navigation.Screen.Qaza.route) }
+                                    ),
+                                    QuickGridTool(
+                                        id = "backup",
+                                        titleEn = "Backup",
+                                        titleUr = "بیک اپ",
+                                        icon = Icons.Filled.CloudSync,
+                                        tint = Color(0xFF1D4ED8),
+                                        bgColor = Color(0xFFDBEAFE),
+                                        borderColor = Color(0xFF60A5FA),
+                                        onClick = { showBackupDialog = true }
                                     )
                                 )
                             }
@@ -1313,6 +1324,10 @@ fun AppDrawer(
                 onNavigateToSurah(surah, ayah)
             }
         )
+    }
+
+    if (showBackupDialog) {
+        BackupDialog(onDismiss = { showBackupDialog = false })
     }
 
     if (showSajdahDialog) {
