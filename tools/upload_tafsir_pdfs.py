@@ -31,11 +31,33 @@ pdfs = sorted(FOLDER.glob("zia_*.pdf"))
 if len(pdfs) != 114:
     sys.exit(f"{FOLDER} mein 114 PDFs honi chahiyein, {len(pdfs)} mili. Pehle: python tools/split_pdf_by_surah.py")
 
-token = getpass.getpass("Hugging Face WRITE token paste karein (Enter): ").strip()
+import os
+import re
+
+# Token: from the HF_TOKEN environment variable if set, otherwise typed/pasted (hidden).
+token = os.environ.get("HF_TOKEN", "").strip()
 if not token:
-    sys.exit("Token nahi diya.")
+    print("Token paste karein: PowerShell mein RIGHT-CLICK se paste karein (Ctrl+V yahan kaam nahi karta).")
+    token = getpass.getpass("Hugging Face WRITE token paste karein (Enter): ")
+# A paste can bring invisible characters along (e.g. Ctrl+V as a raw ^V): keep only token characters
+token = re.sub(r"[^A-Za-z0-9_]", "", token)
+if not token:
+    sys.exit("Token nahi mila. Dobara chalayein aur RIGHT-CLICK se paste karein.")
+if not token.startswith("hf_") or len(token) < 30:
+    sys.exit(
+        f"Yeh Hugging Face token nahi lagta (hf_ se shuru aur ~37 huroof hona chahiye; mila: {len(token)} huroof).\n"
+        "Dobara chalayein aur token RIGHT-CLICK se paste karein."
+    )
 api = HfApi(token=token)
-user = api.whoami()["name"]
+try:
+    user = api.whoami()["name"]
+except Exception as e:
+    sys.exit(
+        "Hugging Face ne token qabool nahi kiya.\n"
+        "  - Token type 'Write' hona chahiye (Read nahi)\n"
+        "  - Token delete to nahi hua? https://huggingface.co/settings/tokens par dekhein\n"
+        f"(tafseel: {e.__class__.__name__})"
+    )
 print(f"Login: {user}")
 repo = REPO if user == REPO.split("/")[0] else f"{user}/zia-ul-quran-pdf"
 api.create_repo(repo, repo_type="dataset", exist_ok=True, private=False)
