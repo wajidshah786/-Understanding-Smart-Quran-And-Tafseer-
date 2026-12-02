@@ -54,4 +54,14 @@ class OnboardingAndTextScaleTest {
         assertEquals(1.3f, m.settings.value.textScale, 0.001f)
         m.setTextScale(1.0f)
     }
+
+    @Test
+    fun `skipping onboarding gives the Urdu Kanzul Iman translation, a saved Brahui choice stays`() {
+        val m = AppSettingsManager(ctx)
+        assertEquals("Kanzul Iman", m.settings.value.urduTranslator)
+        assertEquals("Kanzul Iman", AppSettingsManager.getCurrentUrduTranslator())
+        m.setUrduTranslator("Dinpuri")
+        assertEquals("Dinpuri", AppSettingsManager(ctx).settings.value.urduTranslator)
+        m.setUrduTranslator("Kanzul Iman")
+    }
 }

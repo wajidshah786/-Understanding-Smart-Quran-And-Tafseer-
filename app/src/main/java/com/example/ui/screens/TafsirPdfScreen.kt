@@ -89,7 +89,13 @@ fun TafsirPdfScreen(
                     IconButton(onClick = onNavigateBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
-                }
+                },
+                // Dark green like the rest of the app: the status bar icons are light, so a white bar hid the clock
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color(0xFF0B3D29),
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White
+                )
             )
         }
     ) { padding ->

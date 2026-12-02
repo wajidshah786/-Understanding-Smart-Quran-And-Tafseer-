@@ -11,9 +11,10 @@ data class AppSettings(
     val showArabic: Boolean = true,
     val showTranslation: Boolean = true,
     val wordByWord: Boolean = true,
-    val translation: String = "Brahui - Maulana Muhammad Umar Dinpuri",
+    val translation: String = "Urdu - Kanzul Iman (Ala Hazrat Imam Ahmad Raza)",
     val translationLanguage: String = "Both",
-    val urduTranslator: String = "Dinpuri",
+    // Default Urdu (same as the first choice in onboarding); Brahui (Dinpuri) is one tap away
+    val urduTranslator: String = "Kanzul Iman",
     val tafsir: String = "Tafsir Zia-ul-Quran (Pir Karam Shah)",
     val tafsirLanguage: String = "Both",
     val wordByWordLanguage: String = "Urdu",
@@ -73,7 +74,7 @@ class AppSettingsManager(context: Context) {
         }
 
         fun getCurrentUrduTranslator(): String {
-            return sharedFlow?.value?.urduTranslator ?: "Dinpuri"
+            return sharedFlow?.value?.urduTranslator ?: "Kanzul Iman"
         }
 
         fun getCurrentWordByWordLanguage(): String {
@@ -109,8 +110,8 @@ class AppSettingsManager(context: Context) {
 
         private fun loadSettingsFromPrefs(prefs: SharedPreferences): AppSettings {
             val rawTranslator = prefs.getString("urdu_translator_v2", null)
-                ?: prefs.getString("urdu_translator", "Dinpuri")
-                ?: "Dinpuri"
+                ?: prefs.getString("urdu_translator", "Kanzul Iman")
+                ?: "Kanzul Iman"
             val normalizedTranslator = when {
                 rawTranslator.contains("Kanzul", ignoreCase = true) || rawTranslator.contains("کنز", ignoreCase = true) -> "Kanzul Iman"
                 else -> "Dinpuri"
