@@ -1,0 +1,6 @@
+# Baseline profile for the app's own code (Compose/AndroidX bring their own).
+# Android compiles these methods ahead of time when the app is installed (Play Store, or
+# profileinstaller for side-loaded APKs), so the first screens do not wait for the JIT.
+# H = hot, S = used at startup, P = used after startup. R8 rewrites these names for release.
+HSPLcom/example/**->**(**)**
+Lcom/example/**;

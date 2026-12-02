@@ -62,6 +62,8 @@ android {
   }
   androidResources {
     noCompress += "pdf"
+    // The app speaks Urdu and English (Arabic only as content): drop AndroidX's ~80 other languages
+    localeFilters += listOf("en", "ur", "ar")
   }
   testOptions { unitTests { isIncludeAndroidResources = true } }
   dependenciesInfo {

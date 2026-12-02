@@ -69,6 +69,22 @@ api.upload_folder(
     allow_patterns=["zia_*.pdf", "zia_index.json"],
     commit_message="Zia-ul-Quran: 114 surah-wise PDFs",
 )
+# Madinah Mushaf PDF (15 MB): the app no longer carries it and downloads it from here (fast),
+# falling back to archive.org. Local copy: pdf_out/mushaf/ (MushafPdfStore.kt checks its SHA-256).
+MUSHAF = ROOT / "pdf_out" / "mushaf" / "quran_mushaf_full_v1.pdf"
+if MUSHAF.is_file():
+    existing = set(api.list_repo_files(repo, repo_type="dataset"))
+    if "mushaf/quran_mushaf_full_v1.pdf" not in existing:
+        print("Mushaf PDF upload ho rahi hai (~15 MB) ...")
+        api.upload_file(
+            path_or_fileobj=str(MUSHAF),
+            path_in_repo="mushaf/quran_mushaf_full_v1.pdf",
+            repo_id=repo,
+            repo_type="dataset",
+            commit_message="Madinah Mushaf PDF (620 pages) for the app",
+        )
+else:
+    print(f"(Mushaf PDF {MUSHAF} par nahi mili, woh skip)")
 # The app downloads without logging in, so the dataset must be public. create_repo(exist_ok=True)
 # does not change a dataset that already existed as private (e.g. one made earlier on the website).
 api.update_repo_settings(repo, repo_type="dataset", private=False)

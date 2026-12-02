@@ -79,6 +79,6 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 | # | Kaam | Haalat |
 |---|---|---|
 | 32 | Crash reporting (privacy policy update ke saath) | ⏳ |
-| 33 | Mushaf PDF download par shift (APK −15 MB) | ⏳ |
+| 33 | Mushaf PDF download par shift (APK 33.3 → 18.1 MB): Hugging Face (tez) phir archive.org; size + SHA-256 check. App code ka baseline profile (tez startup), sirf ur/en/ar zabanein | ✅ |
 
 > Har nayi permission (notifications, alarms) ke saath `docs/PRIVACY_POLICY.md` aur Play Console ka Data safety form update hoga.

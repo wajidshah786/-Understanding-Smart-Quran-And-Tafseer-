@@ -56,6 +56,22 @@ class MushafPdfStoreTest {
     }
 
     @Test
+    fun `the APK does not carry the PDF and downloads it from the fast mirror first`() {
+        assertFalse("APK must not bundle the 15 MB PDF", MushafPdfStore.hasBundledCopy(ctx))
+        assertTrue(MushafPdfStore.URLS.first().startsWith("https://huggingface.co/datasets/"))
+        assertTrue(MushafPdfStore.URLS.first().endsWith("/mushaf/quran_mushaf_full_v1.pdf"))
+        assertTrue(MushafPdfStore.URLS.last().startsWith("https://archive.org/"))
+    }
+
+    @Test
+    fun `the copy kept for the mirror upload is the exact Mushaf (when present)`() {
+        val local = generateSequence(File("").absoluteFile) { it.parentFile }
+            .map { File(it, "pdf_out/mushaf/quran_mushaf_full_v1.pdf") }.firstOrNull { it.isFile } ?: return
+        assertEquals(MushafPdfStore.EXPECTED_BYTES, local.length())
+        assertEquals(MushafPdfStore.SHA256, MushafPdfStore.sha256(local))
+    }
+
+    @Test
     fun `a bundled PDF is copied and verified without any download`() = kotlinx.coroutines.runBlocking {
         if (!MushafPdfStore.hasBundledCopy(ctx)) return@runBlocking // build without the PDF: download path
         assertTrue(MushafPdfStore.ensureDownloaded(ctx))

@@ -18,11 +18,11 @@ import java.net.URL
 import java.security.MessageDigest
 
 /**
- * Feature #33: the 620-page Madinah Mushaf PDF (15 MB). If the APK contains it
- * (assets/quran_mushaf_full.pdf) it is copied from there; if a build leaves it out to make the
- * APK 15 MB smaller, it is downloaded once — quietly on Wi-Fi after the app starts, or when the
- * Mushaf is opened — and kept on the phone. Either way the file is checked (exact size +
- * SHA-256) before use.
+ * Feature #33: the 620-page Madinah Mushaf PDF (15 MB) is not inside the APK (that made it 15 MB
+ * bigger). It is downloaded once — quietly on Wi-Fi after the app starts, or when the Mushaf is
+ * opened — from [URLS], and kept on the phone. A build that does carry
+ * assets/quran_mushaf_full.pdf copies it from there instead. Either way the file is checked
+ * (exact size + SHA-256) before use.
  *
  * Phones updating from an older version already have it (the old build copied it to the same
  * file name), so they never download it. Until it is there, the Mushaf screen shows the
@@ -30,7 +30,14 @@ import java.security.MessageDigest
  */
 object MushafPdfStore {
     const val FILE_NAME = "quran_mushaf_full_v1.pdf"
-    const val URL_STRING = "https://archive.org/download/DOC20161125WA0000/DOC-20161125-WA0000.pdf"
+    /**
+     * Tried in order. Hugging Face (fast CDN) first; archive.org (slow, ~30 KB/s) if the mirror is
+     * missing or down. The size + SHA-256 check below makes every source safe to use.
+     */
+    val URLS = listOf(
+        "https://huggingface.co/datasets/Usama-Ayoub/zia-ul-quran-pdf/resolve/main/mushaf/$FILE_NAME",
+        "https://archive.org/download/DOC20161125WA0000/DOC-20161125-WA0000.pdf"
+    )
     const val EXPECTED_BYTES = 15_096_479L
     const val SHA256 = "a2ec174227acc993dd856186e58c6312b1ed6bd0b4b3d008357823a4af5422ed"
     const val ASSET_NAME = "quran_mushaf_full.pdf"
@@ -85,7 +92,7 @@ object MushafPdfStore {
                 if (hasBundledCopy(ctx)) {
                     ctx.assets.open(ASSET_NAME).use { input -> tmp.outputStream().use { input.copyTo(it, 256 * 1024) } }
                 } else {
-                    download(tmp)
+                    downloadFromAnySource(tmp)
                 }
                 if (tmp.length() != EXPECTED_BYTES || sha256(tmp) != SHA256) {
                     throw IllegalStateException("downloaded Mushaf PDF is incomplete or changed (${tmp.length()} bytes)")
@@ -103,8 +110,26 @@ object MushafPdfStore {
         }
     }
 
-    private fun download(target: File) {
-        var url = URL(URL_STRING)
+    /** First source that gives the exact, unchanged file wins. */
+    private fun downloadFromAnySource(target: File) {
+        var last: Exception? = null
+        for (source in URLS) {
+            try {
+                target.delete()
+                _progress.value = Progress(running = true)
+                download(source, target)
+                if (target.length() == EXPECTED_BYTES && sha256(target) == SHA256) return
+                last = IllegalStateException("$source gave a different file (${target.length()} bytes)")
+            } catch (e: Exception) {
+                last = e
+            }
+            last?.let { SafeLog.ignored("MushafPdfStore", it) }
+        }
+        throw last ?: IllegalStateException("no download source")
+    }
+
+    private fun download(source: String, target: File) {
+        var url = URL(source)
         var conn: HttpURLConnection
         var redirects = 0
         while (true) {
