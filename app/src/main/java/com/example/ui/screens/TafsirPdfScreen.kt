@@ -110,13 +110,17 @@ fun TafsirPdfScreen(
             when {
                 file != null -> TafsirPdfPager(file = file, sharedWith = entry?.sharedWith.orEmpty())
                 failed -> Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(24.dp)) {
+                    val notYet = progress.notOnServer && progress.key.endsWith(entry?.file ?: "-")
                     Text(
-                        text = if (entry == null) "اس سورت کے صفحات دستیاب نہیں۔"
-                        else "صفحات ڈاؤن لوڈ نہیں ہو سکے۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
+                        text = when {
+                            entry == null -> "اس سورت کے صفحات دستیاب نہیں۔"
+                            notYet -> "📖 ${book?.titleUrdu ?: "تفسیر"} کے اصل صفحات جلد دستیاب ہوں گے۔\nتب تک پچھلی اسکرین پر اس کی تفسیر کا متن پڑھیں۔"
+                            else -> "صفحات ڈاؤن لوڈ نہیں ہو سکے۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔"
+                        },
                         fontFamily = UrduFontFamily,
                         textAlign = TextAlign.Center
                     )
-                    if (progress.message.isNotBlank()) {
+                    if (progress.message.isNotBlank() && !notYet) {
                         Text(progress.message, fontSize = 11.sp, color = Color.Gray)
                     }
                     if (entry != null) {

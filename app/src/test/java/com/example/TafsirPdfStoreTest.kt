@@ -52,6 +52,24 @@ class TafsirPdfStoreTest {
     }
 
     @Test
+    fun `files missing on the server read as coming soon, not as an internet problem`() = kotlinx.coroutines.runBlocking {
+        // A real local server answering like Hugging Face does for a dataset that is not public yet
+        val server = com.sun.net.httpserver.HttpServer.create(java.net.InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/") { ex -> ex.sendResponseHeaders(401, -1); ex.close() }
+        server.start()
+        try {
+            val book = TafsirPdfStore.ZIA.copy(baseUrl = "http://127.0.0.1:${server.address.port}/")
+            TafsirPdfStore.file(ctx, book, TafsirPdfStore.entry(ctx, book, 1)!!).delete()
+            assertEquals(null, TafsirPdfStore.ensureDownloaded(ctx, book, 1))
+            val p = TafsirPdfStore.progress.value
+            assertTrue(p.failed)
+            assertTrue(p.notOnServer)
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
     fun `only Zia has printed pages, and nothing is ready before download`() {
         assertEquals(null, TafsirPdfStore.bookFor(ScholarType.IBN_KATHIR))
         val book = TafsirPdfStore.ZIA

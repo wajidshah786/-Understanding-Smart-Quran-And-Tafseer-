@@ -75,6 +75,8 @@ Play Store par features **batch** mein jayenge (har batch = naya versionCode), t
 | 30 | Bari likhawat ka mode (poori app: عام / بڑا / بہت بڑا — Theme screen aur onboarding mein) | ✅ |
 | 31 | English interface (main hisse): Theme screen / onboarding mein زبان; bottom bar, Home, naye screens, notifications, widget. Baqi purane screens abhi Urdu/dono | ✅ |
 
+> **Version 1.3 (versionCode 4):** APK 18 MB (Mushaf PDF download), default tarjuma Kanzul Iman, Zia ke asal safhat (server par aane tak "jald dastiyab" paigham).
+
 ## Andar ki behtari
 | # | Kaam | Haalat |
 |---|---|---|

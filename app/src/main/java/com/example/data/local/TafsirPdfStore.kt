@@ -106,7 +106,9 @@ object TafsirPdfStore {
         val done: Long = 0,
         val total: Long = 0,
         val failed: Boolean = false,
-        val message: String = ""
+        val message: String = "",
+        /** The server does not have this file (yet): not an internet problem on the phone. */
+        val notOnServer: Boolean = false
     ) {
         val percent: Int get() = if (total > 0) ((done * 100) / total).toInt().coerceIn(0, 100) else 0
     }
@@ -141,7 +143,7 @@ object TafsirPdfStore {
                 SafeLog.ignored("TafsirPdfStore", ex)
                 tmp.delete()
                 _progress.value = Progress(key = key, running = false, total = e.bytes, failed = true,
-                    message = ex.message ?: ex.javaClass.simpleName)
+                    message = ex.message ?: ex.javaClass.simpleName, notOnServer = ex is NotOnServerException)
                 null
             }
         }
@@ -166,6 +168,8 @@ object TafsirPdfStore {
                 redirects++
                 continue
             }
+            // Hugging Face answers 401 for a dataset that is missing or still private, 404 for a missing file
+            if (code == 401 || code == 403 || code == 404) throw NotOnServerException(code)
             if (code != 200) throw IllegalStateException("HTTP $code")
             break
         }
@@ -189,6 +193,8 @@ object TafsirPdfStore {
         }
         conn.disconnect()
     }
+
+    class NotOnServerException(code: Int) : IllegalStateException("HTTP $code: file not on the server yet")
 
     /** Surahs of this book already on the phone (for an "offline" badge or a cleanup screen). */
     fun downloadedSurahs(context: Context, book: Book): List<Int> =
