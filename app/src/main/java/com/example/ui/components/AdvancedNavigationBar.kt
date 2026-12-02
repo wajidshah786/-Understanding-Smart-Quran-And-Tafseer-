@@ -2926,7 +2926,8 @@ private fun CurvedOrbSlotItem(
         ) {
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.offset(y = iconLiftDp)
+                // lambda: the lift animation only re-runs layout, not composition, on each frame
+                modifier = Modifier.offset { androidx.compose.ui.unit.IntOffset(0, iconLiftDp.roundToPx()) }
             ) {
                 if (isSelected) {
                     Canvas(

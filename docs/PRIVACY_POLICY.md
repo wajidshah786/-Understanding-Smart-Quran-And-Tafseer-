@@ -1,6 +1,6 @@
 # Privacy Policy — Quran & Tafsir
 
-**Last updated:** 27 November 2026
+**Last updated:** 2 December 2026
 **App:** Quran & Tafsir (Android, package `com.qurantafseer.app`)
 **Contact:** ws451401@gmail.com
 
@@ -36,7 +36,7 @@ The app does not record or store audio.
 ### 4. Quran, tafsir and recitation content
 When you open a surah, tafsir or recitation that is not already on your device, the app downloads it
 from public Quran content services such as api.quran.com, api.alquran.cloud, cdn.jsdelivr.net,
-raw.githubusercontent.com, archive.org (the Mushaf PDF, downloaded once), quranenc.com, everyayah.com, audio.qurancdn.com and cdn.islamic.network.
+raw.githubusercontent.com, huggingface.co and archive.org (the Mushaf PDF, downloaded once; the printed Tafsir Zia-ul-Quran pages, one surah at a time when you open them), quranenc.com, everyayah.com, audio.qurancdn.com and cdn.islamic.network.
 These requests only contain which surah/ayah is needed, not personal information. Like any website,
 these services can see your device's IP address.
 
@@ -93,7 +93,7 @@ Questions about this policy: **ws451401@gmail.com**
 
 # پرائیویسی پالیسی — قرآن و تفسیر
 
-**تاریخ:** 27 نومبر 2026 · **رابطہ:** ws451401@gmail.com
+**تاریخ:** 2 دسمبر 2026 · **رابطہ:** ws451401@gmail.com
 
 - ایپ کے لیے کوئی اکاؤنٹ یا لاگ اِن ضروری نہیں۔ ایپ میں **اشتہار، اینالیٹکس یا ٹریکنگ نہیں**، اور ذاتی ڈیٹا فروخت یا شیئر نہیں کیا جاتا۔
 - **AI سوالات:** جو سوال آپ لکھتے یا بولتے ہیں وہ جواب کے لیے Google Gemini API (گوگل) کو بھیجا جاتا ہے۔ گوگل اسے اپنی شرائط کے مطابق پروسیس کرتا ہے اور اپنی سروس بہتر بنانے کے لیے استعمال کر سکتا ہے۔ **سوال میں ذاتی یا حساس معلومات نہ لکھیں۔**

@@ -2050,7 +2050,9 @@ fun TafsirBottomSheet(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     onAskAi: ((String) -> Unit)? = null,
-    onAddNote: (() -> Unit)? = null
+    onAddNote: (() -> Unit)? = null,
+    /** Opens the scanned printed pages of a book (e.g. Zia-ul-Quran) for this surah. */
+    onOpenPrintedPages: ((bookKey: String, surahNumber: Int) -> Unit)? = null
 ) {
     val scrollState = rememberScrollState()
     val tabScrollState = rememberScrollState()
@@ -2953,6 +2955,21 @@ fun TafsirBottomSheet(
                                     }
                                 }
                             }
+                        }
+                    }
+
+                    // Printed pages of this surah (Zia-ul-Quran), same as on the Scholars screen
+                    val printedBook = remember(selectedScholar) { com.example.data.local.TafsirPdfStore.bookFor(selectedScholar) }
+                    if (printedBook != null && onOpenPrintedPages != null) {
+                        OutlinedButton(
+                            onClick = { onOpenPrintedPages(printedBook.key, ayah.surahNumber) },
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)
+                        ) {
+                            Text(
+                                text = "📖 ${printedBook.titleUrdu}: اس سورت کے اصل صفحات دیکھیں",
+                                fontFamily = JameelNooriNastaleeqFontFamily,
+                                color = Emerald800
+                            )
                         }
                     }
 

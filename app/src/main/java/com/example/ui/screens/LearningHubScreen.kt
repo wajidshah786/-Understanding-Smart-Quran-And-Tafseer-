@@ -129,6 +129,7 @@ fun LearningHubScreen(
                                 )
                             )
                         )
+                        .statusBarsPadding() // header text below the clock, green behind it
                         .padding(horizontal = 8.dp, vertical = 5.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {

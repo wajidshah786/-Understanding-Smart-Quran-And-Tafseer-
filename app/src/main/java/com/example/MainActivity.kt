@@ -584,6 +584,9 @@ fun QuranAppMain(
                     },
                     onOpenMushafPage = { pageNum ->
                         navController.navigate(Screen.MushafPage.createRoute(pageNum))
+                    },
+                    onOpenTafsirPdf = { bookKey, surahNum ->
+                        navController.navigate(Screen.TafsirPdf.createRoute(bookKey, surahNum))
                     }
                 )
             }

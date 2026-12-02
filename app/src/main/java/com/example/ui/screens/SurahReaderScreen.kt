@@ -62,7 +62,8 @@ fun SurahReaderScreen(
     onNavigateToSurah: (Int, Int) -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToAgent: ((String) -> Unit)? = null,
-    onOpenMushafPage: ((Int) -> Unit)? = null
+    onOpenMushafPage: ((Int) -> Unit)? = null,
+    onOpenTafsirPdf: ((bookKey: String, surahNumber: Int) -> Unit)? = null
 ) {
     val readerState by quranViewModel.readerState.collectAsState()
     val bookmarks by quranViewModel.bookmarks.collectAsState()
@@ -1693,6 +1694,12 @@ fun SurahReaderScreen(
                 },
                 onAddNote = {
                     quranViewModel.openNoteDialog(selectedAyah)
+                },
+                onOpenPrintedPages = onOpenTafsirPdf?.let { open ->
+                    { bookKey, surahNum ->
+                        quranViewModel.setTafsirSheetOpen(false)
+                        open(bookKey, surahNum)
+                    }
                 }
             )
         }

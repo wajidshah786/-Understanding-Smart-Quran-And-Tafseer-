@@ -55,6 +55,8 @@ fun SavedItemsScreen(
                             colors = listOf(Color(0xFF0A3D2E), Color(0xFF06291E))
                         )
                     )
+                    // the green reaches behind the status bar, the title starts below it (no overlap with the clock)
+                    .statusBarsPadding()
                     .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {
                 Row(
@@ -125,7 +127,8 @@ fun SavedItemsScreen(
                         Surface(
                             onClick = { selectedTab = idx },
                             modifier = Modifier
-                                .weight(1f)
+                                // "Bookmarks (n)" is the longest label: a little more room so it is not cut off
+                                .weight(if (idx == 0) 1.3f else 1f)
                                 .height(34.dp),
                             shape = RoundedCornerShape(10.dp),
                             color = if (isSelected) Color(0xFFD4AF37) else Color.White.copy(alpha = 0.08f),

@@ -645,6 +645,7 @@ fun QiblaAndPrayerScreen(
                                 colors = listOf(QiblaEmeraldDark, QiblaEmeraldMid, QiblaEmeraldDark)
                             )
                         )
+                        .statusBarsPadding() // header text below the clock, green behind it
                         .padding(horizontal = 10.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
