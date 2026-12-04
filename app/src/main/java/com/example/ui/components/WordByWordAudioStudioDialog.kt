@@ -46,6 +46,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -1519,6 +1520,13 @@ fun WordByWordAudioStudioDialog(
     var showMuftiQariPicker by remember { mutableStateOf(false) }
     var showHifzStudio by remember { mutableStateOf(false) }
     var showGoogleVoicePanel by remember { mutableStateOf(autoStartGoogleVoice) }
+    // The "find an ayah by voice" bar stays closed until asked for, so the words get the screen
+    var showVoiceSearchBar by remember { mutableStateOf(autoStartGoogleVoice) }
+    // Learning tools: learned words, meanings hidden for self-testing, quick quiz
+    var learnedWordKeys by remember { mutableStateOf(com.example.data.local.WbwLearningStore.learned(context)) }
+    var hideMeanings by remember { mutableStateOf(false) }
+    var showWordQuiz by remember { mutableStateOf(false) }
+    val studioListState = androidx.compose.foundation.lazy.rememberLazyListState()
     var autoAdvanceNextAyah by remember { mutableStateOf(prefs.getBoolean("wbw_auto_next_ayah", false)) }
 
     val savedProfileId = remember { prefs.getString("selected_mufti_qari_id", "husary_muallim") ?: "husary_muallim" }
@@ -2462,6 +2470,48 @@ fun WordByWordAudioStudioDialog(
         startSyncedFullQariPlayback(selectedVoiceProfile, continuousSurahMode = true)
     }
 
+    // Meanings the reader has uncovered in "hide meanings" mode (for this ayah only)
+    var revealedMeanings by remember(currentSurahNumber, currentAyahNumber) { mutableStateOf<Set<Int>>(emptySet()) }
+
+    fun toggleLearned(index: Int) {
+        val k = com.example.data.local.WbwLearningStore.key(currentSurahNumber, currentAyahNumber, index + 1)
+        learnedWordKeys = com.example.data.local.WbwLearningStore.setLearned(
+            context, currentSurahNumber, currentAyahNumber, index + 1, learned = k !in learnedWordKeys
+        )
+    }
+
+    fun tapWord(index: Int) {
+        if (hideMeanings) revealedMeanings = revealedMeanings + index
+        playSingleWordImmediately(index)
+    }
+
+    fun goToAyah(surah: Int, ayah: Int) {
+        isPlayingSequence = false
+        isPlayingFullQariAyah = false
+        isPlayingFullSurahContinuous = false
+        isPlayingMissedCorrection = false
+        QuranSingleWordAudioPlayer.stop()
+        ttsEngine?.stop()
+        resetRecitationStateForManualNavigation()
+        currentSurahNumber = surah
+        currentAyahNumber = ayah
+    }
+
+    // The word grid's rows come right after these list items: spotlight, ayah summary (when loaded), grid header
+    val firstWordRowItem = if (currentAyah != null) 3 else 2
+    // Follow the playing word: when the reader is looking at the word grid, keep the playing word's row in view
+    LaunchedEffect(activeWordIndex, isPlayingSequence, isPlayingFullQariAyah) {
+        if (!(isPlayingSequence || isPlayingFullQariAyah) || wordItems.isEmpty()) return@LaunchedEffect
+        val visible = studioListState.layoutInfo.visibleItemsInfo
+        val lookingAtGrid = visible.any { it.index >= firstWordRowItem }
+        val targetRow = firstWordRowItem + activeWordIndex / 2
+        val rowVisible = visible.any { it.index == targetRow && it.offset >= 0 &&
+            it.offset + it.size <= studioListState.layoutInfo.viewportEndOffset }
+        if (lookingAtGrid && !rowVisible) {
+            runCatching { studioListState.animateScrollToItem(targetRow, scrollOffset = -40) }
+        }
+    }
+
     Dialog(
         onDismissRequest = {
             isPlayingSequence = false
@@ -2480,12 +2530,14 @@ fun WordByWordAudioStudioDialog(
                 .fillMaxSize()
                 .testTag("wbw_audio_studio_dialog"),
             shape = RoundedCornerShape(0.dp),
-            color = WbwCreamBg
+            // Dark green behind the status bar and navigation bar, so their white icons stay visible
+            color = WbwEmeraldDeep
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .windowInsetsPadding(WindowInsets.safeDrawing)
+                    .background(WbwCreamBg)
             ) {
                 // =========================================================================
                 // 1. FULL-SCREEN ROYAL EMERALD & GOLD HEADER (CLEAN TWO-ZONE LAYOUT, ZERO OVERLAP)
@@ -2648,12 +2700,9 @@ fun WordByWordAudioStudioDialog(
 
                             // Google Voice 4-Color Smart Icon Pill in Top Header
                             Surface(
-                                onClick = {
-                                    showGoogleVoicePanel = true
-                                    triggerVoiceRecognition(singleWordOnly = false)
-                                },
+                                onClick = { showVoiceSearchBar = !showVoiceSearchBar },
                                 shape = RoundedCornerShape(9.dp),
-                                color = if (isListeningSpeech) Color(0xFFFEF2F2) else Color.White,
+                                color = if (isListeningSpeech) Color(0xFFFEF2F2) else if (showVoiceSearchBar) Color(0xFFE0F2FE) else Color.White,
                                 border = BorderStroke(
                                     1.2.dp,
                                     Brush.horizontalGradient(
@@ -2679,7 +2728,7 @@ fun WordByWordAudioStudioDialog(
                                         sizeDp = 14f
                                     )
                                     Text(
-                                        text = if (isListeningSpeech) "سن رہا ہے..." else "گوگل وائس",
+                                        text = if (isListeningSpeech) "سن رہا ہے..." else if (showVoiceSearchBar) "تلاش بند" else "آواز سے تلاش",
                                         style = wbwUrduCompactStyle(10f, FontWeight.Bold),
                                         color = if (isListeningSpeech) Color(0xFFDC2626) else Color(0xFF1E293B),
                                         maxLines = 1,
@@ -2718,6 +2767,7 @@ fun WordByWordAudioStudioDialog(
                 // =========================================================================
                 // 1B. GOOGLE VOICE SMART QURANIC ASSISTANT BAR (گوگل وائس سے کوئی بھی آیت یا سورۃ بول کر نکالیں)
                 // =========================================================================
+                AnimatedVisibility(visible = showVoiceSearchBar) {
                 GoogleVoiceSmartAssistantSection(
                     isExpanded = showGoogleVoicePanel,
                     onToggleExpand = { showGoogleVoicePanel = !showGoogleVoicePanel },
@@ -2759,6 +2809,7 @@ fun WordByWordAudioStudioDialog(
                         autoDetectedBannerText = "🎯 منتخب کردہ آیت: سورۃ ${match.surahNameArabic} • آیت ${JuzDataset.toArabicNumerals(match.ayahNumber)}"
                     }
                 )
+                }
 
                 // =========================================================================
                 // 2A. SEPARATED WORD-BY-WORD vs FULL AYAH/SURAH RECITER SELECTOR PANEL
@@ -3752,34 +3803,30 @@ fun WordByWordAudioStudioDialog(
                             }
                         }
 
-                        // 4. Recite via Mic (Word / Ayah / Surah)
+                        // 4. Hifz Studio (repeat, A–B loop, hide & test, difficult words)
                         Surface(
                             onClick = {
-                                triggerVoiceRecognition(
-                                    singleWordOnly = recitationScope == WbwRecitationTargetScope.SINGLE_WORD
-                                )
+                                isPlayingSequence = false
+                                isPlayingFullQariAyah = false
+                                isPlayingFullSurahContinuous = false
+                                QuranSingleWordAudioPlayer.stop()
+                                showHifzStudio = true
                             },
                             shape = RoundedCornerShape(7.dp),
-                            color = if (isListeningSpeech) Color(0xFFDC2626) else Color(0xFF0284C7),
-                            border = BorderStroke(0.8.dp, if (isListeningSpeech) Color(0xFFFECACA) else WbwGoldBright),
+                            color = Color(0xFF7C2D12),
+                            border = BorderStroke(0.8.dp, WbwGoldBright),
                             modifier = Modifier
-                                .weight(1.05f)
+                                .weight(1f)
                                 .height(25.dp)
+                                .testTag("open_hifz_studio")
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 4.dp),
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
-                                    imageVector = if (isListeningSpeech) Icons.Filled.Stop else Icons.Filled.Mic,
-                                    contentDescription = null,
-                                    tint = Color.White,
-                                    modifier = Modifier.size(11.dp)
-                                )
-                                Spacer(modifier = Modifier.width(2.5.dp))
                                 Text(
-                                    text = if (isListeningSpeech) "سن رہا ہے..." else "خود سنائیں 🎤",
+                                    text = "🧠 حفظ اسٹوڈیو",
                                     style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
                                     color = Color.White,
                                     maxLines = 1,
@@ -3790,32 +3837,6 @@ fun WordByWordAudioStudioDialog(
                     }
                 }
 
-                // Batch 3: Hifz Studio (repeat, A–B loop, hide & test, difficult words)
-                Surface(
-                    onClick = {
-                        isPlayingSequence = false
-                        isPlayingFullQariAyah = false
-                        isPlayingFullSurahContinuous = false
-                        QuranSingleWordAudioPlayer.stop()
-                        showHifzStudio = true
-                    },
-                    shape = RoundedCornerShape(10.dp),
-                    color = Color(0xFF064E3B),
-                    border = BorderStroke(1.dp, WbwGoldBright),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 3.dp)
-                        .testTag("open_hifz_studio")
-                ) {
-                    Text(
-                        text = "🧠 حفظ اسٹوڈیو • تکرار، A–B، چھپاؤ، مشکل الفاظ",
-                        style = wbwUrduCompactStyle(11f, FontWeight.Bold),
-                        color = WbwGoldBright,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(vertical = 6.dp),
-                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
-                    )
-                }
                 if (showHifzStudio) {
                     HifzStudioDialog(
                         surah = currentSurahNumber,
@@ -3825,14 +3846,71 @@ fun WordByWordAudioStudioDialog(
                         onDismiss = { showHifzStudio = false }
                     )
                 }
+                if (showWordQuiz) {
+                    val isLastAyahOfQuran = currentSurahNumber == 114 && currentAyahNumber >= currentSurahInfo.numberOfAyahs
+                    WbwWordQuizDialog(
+                        surahNumber = currentSurahNumber,
+                        ayahNumber = currentAyahNumber,
+                        surahNameArabic = currentSurahInfo.nameArabic,
+                        words = wordItems,
+                        onPlayWord = { position, arabic ->
+                            QuranSingleWordAudioPlayer.stop()
+                            scope.launch {
+                                QuranSingleWordAudioPlayer.playWordAudioOrFallback(
+                                    surahNumber = currentSurahNumber,
+                                    ayahNumber = currentAyahNumber,
+                                    wordPosition1Based = position,
+                                    arabicWord = arabic,
+                                    playbackSpeed = playbackSpeed,
+                                    ttsEngine = ttsEngine,
+                                    arabicPitch = selectedVoiceProfile.arabicTtsPitch
+                                )
+                            }
+                        },
+                        onAnswer = { position, arabic, meaning, right ->
+                            if (right) {
+                                com.example.data.local.DifficultWordsStore.markRemembered(
+                                    context, currentSurahNumber, currentAyahNumber, position
+                                )
+                                learnedWordKeys = com.example.data.local.WbwLearningStore.setLearned(
+                                    context, currentSurahNumber, currentAyahNumber, position, learned = true
+                                )
+                            } else {
+                                // Goes to the Hifz Studio's difficult words for review
+                                com.example.data.local.DifficultWordsStore.markMissed(
+                                    context, currentSurahNumber, currentAyahNumber, position, arabic, meaning
+                                )
+                                learnedWordKeys = com.example.data.local.WbwLearningStore.setLearned(
+                                    context, currentSurahNumber, currentAyahNumber, position, learned = false
+                                )
+                            }
+                        },
+                        onNextAyah = if (isLastAyahOfQuran) null else {
+                            {
+                                showWordQuiz = false
+                                if (currentAyahNumber < currentSurahInfo.numberOfAyahs) {
+                                    goToAyah(currentSurahNumber, currentAyahNumber + 1)
+                                } else {
+                                    goToAyah(currentSurahNumber + 1, 1)
+                                }
+                            }
+                        },
+                        onDismiss = {
+                            QuranSingleWordAudioPlayer.stop()
+                            showWordQuiz = false
+                        }
+                    )
+                }
 
                 // =========================================================================
                 // 4. MAIN SCROLLABLE STUDIO CONTENT (TIGHT SPACING, ALL WORDS VISIBLE)
                 // =========================================================================
                 LazyColumn(
+                    state = studioListState,
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxWidth(),
+                        .fillMaxWidth()
+                        .testTag("wbw_studio_list"),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
@@ -3854,13 +3932,12 @@ fun WordByWordAudioStudioDialog(
                                 },
                                 isPlayingSequence = isPlayingSequence,
                                 isPlayingFullQariAyah = isPlayingFullQariAyah,
-                                isPlayingFullSurahContinuous = isPlayingFullSurahContinuous,
                                 isWaitingForKidRepeat = isWaitingForKidRepeat,
                                 currentRepeatPass = currentRepeatPass,
                                 wordRepeatCount = wordRepeatCount,
                                 isWordMatched = matchedWordIndices.contains(activeWordIndex),
                                 isListeningSpeech = isListeningSpeech,
-                                onPlayThisWord = { playSingleWordImmediately(activeWordIndex) },
+                                onPlayThisWord = { tapWord(activeWordIndex) },
                                 onSpeakMuftiNote = { speakDetailedMuftiNoteForCurrentWord() },
                                 onPrevWord = {
                                     if (activeWordIndex > 0) {
@@ -3872,21 +3949,11 @@ fun WordByWordAudioStudioDialog(
                                         playSingleWordImmediately(activeWordIndex + 1)
                                     }
                                 },
-                                onTogglePlayAllWords = {
-                                    if (isPlayingSequence) {
-                                        isPlayingSequence = false
-                                        QuranSingleWordAudioPlayer.stop()
-                                        ttsEngine?.stop()
-                                    } else {
-                                        isPlayingFullQariAyah = false
-                                        isPlayingFullSurahContinuous = false
-                                        isPlayingMissedCorrection = false
-                                        activeWordIndex = 0
-                                        isPlayingSequence = true
-                                    }
-                                },
-                                onTogglePlayFullQariAyah = { togglePlayFullAyahByQari() },
-                                onTogglePlayFullSurah = { togglePlayFullSurahContinuous() },
+                                isLearned = com.example.data.local.WbwLearningStore.key(
+                                    currentSurahNumber, currentAyahNumber, activeWordIndex + 1
+                                ) in learnedWordKeys,
+                                onToggleLearned = { toggleLearned(activeWordIndex) },
+                                meaningHidden = hideMeanings && activeWordIndex !in revealedMeanings,
                                 onPracticeThisWordMic = {
                                     recitationScope = WbwRecitationTargetScope.SINGLE_WORD
                                     triggerVoiceRecognition(singleWordOnly = true)
@@ -3923,83 +3990,9 @@ fun WordByWordAudioStudioDialog(
                                 ) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        horizontalArrangement = Arrangement.End,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Row(
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Surface(
-                                                onClick = { togglePlayFullAyahByQari() },
-                                                shape = RoundedCornerShape(7.dp),
-                                                color = if (isPlayingFullQariAyah && !isPlayingFullSurahContinuous) Color(0xFFD97706) else WbwEmeraldMid,
-                                                border = BorderStroke(0.8.dp, WbwGoldRich),
-                                                modifier = Modifier.height(24.dp)
-                                            ) {
-                                                Box(
-                                                    contentAlignment = Alignment.Center,
-                                                    modifier = Modifier.padding(horizontal = 8.dp)
-                                                ) {
-                                                    Text(
-                                                        text = if (isPlayingFullQariAyah && !isPlayingFullSurahContinuous) "⏹ آیت روکیں" else "🔊 پوری آیت سنیں",
-                                                        style = wbwUrduCompactStyle(10f, FontWeight.Bold),
-                                                        color = Color.White
-                                                    )
-                                                }
-                                            }
-
-                                            Surface(
-                                                onClick = {
-                                                    if (isPlayingSequence) {
-                                                        isPlayingSequence = false
-                                                        QuranSingleWordAudioPlayer.stop()
-                                                        ttsEngine?.stop()
-                                                    } else {
-                                                        isPlayingFullQariAyah = false
-                                                        isPlayingFullSurahContinuous = false
-                                                        isPlayingMissedCorrection = false
-                                                        activeWordIndex = 0
-                                                        isPlayingSequence = true
-                                                    }
-                                                },
-                                                shape = RoundedCornerShape(7.dp),
-                                                color = if (isPlayingSequence) Color(0xFFD97706) else Color(0xFFECFDF5),
-                                                border = BorderStroke(0.8.dp, Color(0xFF10B981)),
-                                                modifier = Modifier.height(24.dp)
-                                            ) {
-                                                Box(
-                                                    contentAlignment = Alignment.Center,
-                                                    modifier = Modifier.padding(horizontal = 8.dp)
-                                                ) {
-                                                    Text(
-                                                        text = if (isPlayingSequence) "⏹ لفظی روکیں" else "▶️ لفظ بہ لفظ",
-                                                        style = wbwUrduCompactStyle(10f, FontWeight.Bold),
-                                                        color = if (isPlayingSequence) Color.White else WbwEmeraldMid
-                                                    )
-                                                }
-                                            }
-
-                                            Surface(
-                                                onClick = { togglePlayFullSurahContinuous() },
-                                                shape = RoundedCornerShape(7.dp),
-                                                color = if (isPlayingFullSurahContinuous) Color(0xFFD97706) else Color(0xFFEFF6FF),
-                                                border = BorderStroke(0.8.dp, Color(0xFF3B82F6)),
-                                                modifier = Modifier.height(24.dp)
-                                            ) {
-                                                Box(
-                                                    contentAlignment = Alignment.Center,
-                                                    modifier = Modifier.padding(horizontal = 7.dp)
-                                                ) {
-                                                    Text(
-                                                        text = if (isPlayingFullSurahContinuous) "⏹ سورۃ روکیں" else "📿 پوری سورۃ",
-                                                        style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                                        color = if (isPlayingFullSurahContinuous) Color.White else Color(0xFF1E3A8A)
-                                                    )
-                                                }
-                                            }
-                                        }
-
                                         Text(
                                             text = "مکمل آیت و ترجمہ (${selectedVoiceProfile.shortBadgeUrdu})",
                                             style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
@@ -4029,7 +4022,7 @@ fun WordByWordAudioStudioDialog(
                                                     val isActiveWord = idx == activeWordIndex
                                                     val isMatchedWord = matchedWordIndices.contains(idx)
                                                     Surface(
-                                                        onClick = { playSingleWordImmediately(idx) },
+                                                        onClick = { tapWord(idx) },
                                                         shape = RoundedCornerShape(6.dp),
                                                         color = when {
                                                             isActiveWord -> Color(0xFFFEF3C7)
@@ -4056,7 +4049,7 @@ fun WordByWordAudioStudioDialog(
                                         }
                                     }
 
-                                    if (currentAyah.translationUrdu.isNotBlank()) {
+                                    if (currentAyah.translationUrdu.isNotBlank() && !hideMeanings) {
                                         Text(
                                             text = currentAyah.translationUrdu,
                                             style = wbwUrduCompactStyle(13f, FontWeight.Bold),
@@ -4075,83 +4068,147 @@ fun WordByWordAudioStudioDialog(
                     // B. ALL WORDS OF THE AYAH — ROYAL INTERACTIVE WORD-BY-WORD GRID
                     // -----------------------------------------------------------------
                     item(key = "wbw_section_header") {
+                        val learnedHere = com.example.data.local.WbwLearningStore.learnedInAyah(
+                            learnedWordKeys, currentSurahNumber, currentAyahNumber, wordItems.size
+                        )
                         Surface(
                             shape = RoundedCornerShape(8.dp),
                             color = WbwEmeraldDeep,
                             border = BorderStroke(0.8.dp, WbwGoldRich.copy(alpha = 0.65f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Row(
+                            Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 10.dp, vertical = 4.5.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                                    .padding(horizontal = 8.dp, vertical = 5.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                Text(
-                                    text = "ہر لفظ پر ٹیپ کر کے ${selectedVoiceProfile.shortBadgeUrdu} کی آواز اور تفہیم سنیں",
-                                    style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
-                                    color = Color(0xFFFFF8DC),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
-                                )
-                                Surface(
-                                    shape = RoundedCornerShape(50),
-                                    color = WbwGoldRich.copy(alpha = 0.22f),
-                                    border = BorderStroke(0.7.dp, WbwGoldRich)
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
+                                    // Quick quiz on this ayah's words
+                                    Surface(
+                                        onClick = {
+                                            isPlayingSequence = false
+                                            isPlayingFullQariAyah = false
+                                            isPlayingFullSurahContinuous = false
+                                            QuranSingleWordAudioPlayer.stop()
+                                            showWordQuiz = true
+                                        },
+                                        enabled = wordItems.isNotEmpty(),
+                                        shape = RoundedCornerShape(7.dp),
+                                        color = WbwGoldRich,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .height(26.dp)
+                                            .testTag("wbw_open_quiz")
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 9.dp)) {
+                                            Text(
+                                                text = "🎯 معنی کوئز",
+                                                style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
+                                                color = WbwEmeraldDeep,
+                                                maxLines = 1,
+                                                softWrap = false
+                                            )
+                                        }
+                                    }
+                                    // Hide meanings: test yourself, tap a word to see its meaning
+                                    Surface(
+                                        onClick = {
+                                            hideMeanings = !hideMeanings
+                                            revealedMeanings = emptySet()
+                                        },
+                                        shape = RoundedCornerShape(7.dp),
+                                        color = if (hideMeanings) Color(0xFFFDE68A) else Color.White.copy(alpha = 0.12f),
+                                        border = BorderStroke(0.8.dp, WbwGoldBright),
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .height(26.dp)
+                                            .testTag("wbw_hide_meanings")
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 9.dp)) {
+                                            Text(
+                                                text = if (hideMeanings) "👁 معنی دکھائیں" else "🙈 معنی چھپائیں",
+                                                style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
+                                                color = if (hideMeanings) WbwEmeraldDeep else Color(0xFFFFF8DC),
+                                                maxLines = 1,
+                                                softWrap = false
+                                            )
+                                        }
+                                    }
                                     Text(
-                                        text = "کل الفاظ: ${JuzDataset.toArabicNumerals(wordItems.size)}",
-                                        style = wbwUrduCompactStyle(10.5f, FontWeight.Bold),
-                                        color = Color(0xFFFDE68A),
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 1.5.dp),
-                                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
+                                        text = "یاد: ${JuzDataset.toArabicNumerals(learnedHere)}/${JuzDataset.toArabicNumerals(wordItems.size)}",
+                                        style = wbwUrduCompactStyle(11f, FontWeight.Bold),
+                                        color = if (wordItems.isNotEmpty() && learnedHere == wordItems.size) Color(0xFF86EFAC) else Color(0xFFFDE68A),
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        modifier = Modifier.testTag("wbw_learned_count")
                                     )
                                 }
+                                LinearProgressIndicator(
+                                    progress = { if (wordItems.isEmpty()) 0f else learnedHere.toFloat() / wordItems.size },
+                                    color = Color(0xFF34D399),
+                                    trackColor = Color.White.copy(alpha = 0.15f),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(4.dp)
+                                        .clip(RoundedCornerShape(2.dp))
+                                )
+                                Text(
+                                    text = if (hideMeanings) "لفظ پر ٹیپ کر کے معنی دیکھیں اور خود کو آزمائیں"
+                                    else "ہر لفظ پر ٹیپ کر کے ${selectedVoiceProfile.shortBadgeUrdu} کی آواز سنیں • ✓ سے یاد شدہ نشان لگائیں",
+                                    style = wbwUrduCompactStyle(9.5f, FontWeight.Normal),
+                                    color = Color(0xFFA7F3D0),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
                     }
 
-                    item(key = "wbw_words_flow_grid") {
+                    val wordRows = wordItems.withIndex().chunked(2)
+                    items(
+                        count = wordRows.size,
+                        key = { row -> "wbw_word_row_${currentSurahNumber}_${currentAyahNumber}_$row" }
+                    ) { row ->
+                        val rowWords = wordRows[row]
                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                            Column(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(IntrinsicSize.Min),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
-                                val chunkedWords = remember(wordItems) {
-                                    wordItems.withIndex().chunked(2)
+                                rowWords.forEach { (idx, item) ->
+                                    val isCurrentSpotlight = idx == activeWordIndex
+                                    InteractiveWordAudioCard(
+                                        wordNumber = idx + 1,
+                                        wordItem = item,
+                                        isSpotlight = isCurrentSpotlight,
+                                        isPlaying = (isPlayingSequence || isPlayingFullQariAyah || isPlayingMissedCorrection) && isCurrentSpotlight,
+                                        isMatched = matchedWordIndices.contains(idx),
+                                        isMissed = missedWordIndices.contains(idx),
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .fillMaxHeight(),
+                                        tajweedRules = tajweedPerWord?.getOrNull(idx).orEmpty(),
+                                        onTajweedRuleClick = { tajweedInfo = it },
+                                        onFindElsewhere = { occurrenceWord = item.arabic },
+                                        morph = morphPerWord?.getOrNull(idx),
+                                        onMorphClick = { m -> morphInfo = item.arabic to m },
+                                        isLearned = com.example.data.local.WbwLearningStore.key(
+                                            currentSurahNumber, currentAyahNumber, idx + 1
+                                        ) in learnedWordKeys,
+                                        onToggleLearned = { toggleLearned(idx) },
+                                        meaningHidden = hideMeanings && idx !in revealedMeanings,
+                                        onClick = { tapWord(idx) }
+                                    )
                                 }
-                                chunkedWords.forEach { rowWords ->
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        rowWords.forEach { (idx, item) ->
-                                            val isCurrentSpotlight = idx == activeWordIndex
-                                            val isMatched = matchedWordIndices.contains(idx)
-                                            val isMissed = missedWordIndices.contains(idx)
-
-                                            InteractiveWordAudioCard(
-                                                wordNumber = idx + 1,
-                                                wordItem = item,
-                                                isSpotlight = isCurrentSpotlight,
-                                                isPlaying = (isPlayingSequence || isPlayingFullQariAyah || isPlayingMissedCorrection) && isCurrentSpotlight,
-                                                isMatched = isMatched,
-                                                isMissed = isMissed,
-                                                modifier = Modifier.weight(1f),
-                                                tajweedRules = tajweedPerWord?.getOrNull(idx).orEmpty(),
-                                                onTajweedRuleClick = { tajweedInfo = it },
-                                                onFindElsewhere = { occurrenceWord = item.arabic },
-                                                morph = morphPerWord?.getOrNull(idx),
-                                                onMorphClick = { m -> morphInfo = item.arabic to m },
-                                                onClick = { playSingleWordImmediately(idx) }
-                                            )
-                                        }
-                                        if (rowWords.size == 1) {
-                                            Spacer(modifier = Modifier.weight(1f))
-                                        }
-                                    }
+                                if (rowWords.size == 1) {
+                                    Spacer(modifier = Modifier.weight(1f))
                                 }
                             }
                         }
@@ -4249,12 +4306,15 @@ fun WordByWordAudioStudioDialog(
                                     isPlayingFullSurahContinuous = false
                                     isPlayingMissedCorrection = false
                                     QuranSingleWordAudioPlayer.stop()
-                                    activeWordIndex = 0
+                                    resetRecitationStateForManualNavigation()
                                     if (currentAyahNumber > 1) {
                                         currentAyahNumber -= 1
                                     } else if (currentSurahNumber > 1) {
-                                        currentSurahNumber -= 1
-                                        currentAyahNumber = 1
+                                        // Back from an ayah 1 goes to the LAST ayah of the previous surah
+                                        val prevSurah = currentSurahNumber - 1
+                                        currentSurahNumber = prevSurah
+                                        currentAyahNumber = SurahDataset.allSurahs
+                                            .firstOrNull { it.number == prevSurah }?.numberOfAyahs ?: 1
                                     }
                                 },
                                 shape = RoundedCornerShape(8.dp),
@@ -4282,7 +4342,7 @@ fun WordByWordAudioStudioDialog(
                                     isPlayingFullSurahContinuous = false
                                     isPlayingMissedCorrection = false
                                     QuranSingleWordAudioPlayer.stop()
-                                    activeWordIndex = 0
+                                    resetRecitationStateForManualNavigation()
                                     if (currentAyahNumber < currentSurahInfo.numberOfAyahs) {
                                         currentAyahNumber += 1
                                     } else if (currentSurahNumber < 114) {
@@ -4369,7 +4429,6 @@ private fun ActiveWordSpotlightCard(
     onSelectRecitationScope: (WbwRecitationTargetScope) -> Unit,
     isPlayingSequence: Boolean,
     isPlayingFullQariAyah: Boolean,
-    isPlayingFullSurahContinuous: Boolean,
     isWaitingForKidRepeat: Boolean,
     currentRepeatPass: Int,
     wordRepeatCount: Int,
@@ -4379,9 +4438,9 @@ private fun ActiveWordSpotlightCard(
     onSpeakMuftiNote: () -> Unit,
     onPrevWord: () -> Unit,
     onNextWord: () -> Unit,
-    onTogglePlayAllWords: () -> Unit,
-    onTogglePlayFullQariAyah: () -> Unit,
-    onTogglePlayFullSurah: () -> Unit,
+    isLearned: Boolean,
+    onToggleLearned: () -> Unit,
+    meaningHidden: Boolean,
     onPracticeThisWordMic: () -> Unit,
     onStartFullAyahRecognition: () -> Unit,
     onStartFullSurahRecognition: () -> Unit
@@ -4491,95 +4550,27 @@ private fun ActiveWordSpotlightCard(
                     }
                 }
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                // Learned toggle: the reader marks words they know; progress shows on the grid header
+                Surface(
+                    onClick = onToggleLearned,
+                    shape = RoundedCornerShape(6.dp),
+                    color = if (isLearned) Color(0xFF059669) else Color.White,
+                    border = BorderStroke(0.8.dp, if (isLearned) Color(0xFF059669) else Color(0xFF94A3B8)),
+                    modifier = Modifier
+                        .height(23.dp)
+                        .testTag("wbw_spotlight_learned")
                 ) {
-                    // Full Surah Continuous Button
-                    Surface(
-                        onClick = onTogglePlayFullSurah,
-                        shape = RoundedCornerShape(6.dp),
-                        color = if (isPlayingFullSurahContinuous) Color(0xFFD97706) else Color(0xFF1E3A8A),
-                        border = BorderStroke(0.8.dp, Color(0xFF93C5FD)),
-                        modifier = Modifier.height(23.dp)
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.padding(horizontal = 7.dp)
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(3.dp)
-                        ) {
-                            Icon(
-                                imageVector = if (isPlayingFullSurahContinuous) Icons.Filled.Stop else Icons.Filled.LibraryMusic,
-                                contentDescription = "Play Surah",
-                                tint = WbwGoldBright,
-                                modifier = Modifier.size(11.dp)
-                            )
-                            Text(
-                                text = if (isPlayingFullSurahContinuous) "سورۃ روکیں" else "پوری سورۃ",
-                                style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                color = Color.White,
-                                maxLines = 1,
-                                softWrap = false
-                            )
-                        }
-                    }
-
-                    // Full Ayah Qari Audio Button
-                    Surface(
-                        onClick = onTogglePlayFullQariAyah,
-                        shape = RoundedCornerShape(6.dp),
-                        color = if (isPlayingFullQariAyah && !isPlayingFullSurahContinuous) Color(0xFFD97706) else Color(0xFF0F766E),
-                        border = BorderStroke(0.8.dp, WbwGoldBright),
-                        modifier = Modifier.height(23.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(3.dp)
-                        ) {
-                            Icon(
-                                imageVector = if (isPlayingFullQariAyah && !isPlayingFullSurahContinuous) Icons.Filled.Stop else Icons.AutoMirrored.Filled.VolumeUp,
-                                contentDescription = "Play Qari Ayah",
-                                tint = WbwGoldBright,
-                                modifier = Modifier.size(11.dp)
-                            )
-                            Text(
-                                text = if (isPlayingFullQariAyah && !isPlayingFullSurahContinuous) "روکیں" else "پوری آیت",
-                                style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                color = Color.White,
-                                maxLines = 1,
-                                softWrap = false
-                            )
-                        }
-                    }
-
-                    // Play All Words WBW Button (Reads 100% of Ayah from Word 1 to N)
-                    Surface(
-                        onClick = onTogglePlayAllWords,
-                        shape = RoundedCornerShape(6.dp),
-                        color = if (isPlayingSequence) Color(0xFFD97706) else WbwEmeraldMid,
-                        border = BorderStroke(0.8.dp, WbwGoldRich),
-                        modifier = Modifier.height(23.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(3.dp)
-                        ) {
-                            Icon(
-                                imageVector = if (isPlayingSequence) Icons.Filled.Stop else Icons.Filled.PlayCircleFilled,
-                                contentDescription = "Play All Words",
-                                tint = WbwGoldBright,
-                                modifier = Modifier.size(11.dp)
-                            )
-                            Text(
-                                text = if (isPlayingSequence) "روکیں" else "لفظ بہ لفظ",
-                                style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
-                                color = Color.White,
-                                maxLines = 1,
-                                softWrap = false
-                            )
-                        }
+                        Text(
+                            text = if (isLearned) "✓ یاد ہے" else "یاد ہو گیا؟",
+                            style = wbwUrduCompactStyle(10f, FontWeight.Bold),
+                            color = if (isLearned) Color.White else Color(0xFF334155),
+                            maxLines = 1,
+                            softWrap = false
+                        )
                     }
                 }
             }
@@ -4668,7 +4659,7 @@ private fun ActiveWordSpotlightCard(
                             }
 
                             Text(
-                                text = "معنی: ${wordItem.urdu}" +
+                                text = if (meaningHidden) "معنی: ؟ (لفظ پر ٹیپ کریں)" else "معنی: ${wordItem.urdu}" +
                                     if (wordItem.english.isNotBlank()) " (${wordItem.english})" else "",
                                 style = wbwUrduCompactStyle(12.5f, FontWeight.Bold),
                                 color = Color(0xFF0F172A),
@@ -4744,7 +4735,7 @@ private fun ActiveWordSpotlightCard(
                     Spacer(modifier = Modifier.width(5.dp))
 
                     Text(
-                        text = "فہم: ’’${wordItem.arabic}‘‘ کا مطلب ’’${wordItem.urdu}‘‘ ہے • بناوٹ: $grammarTag",
+                        text = if (meaningHidden) "بناوٹ: $grammarTag" else "فہم: ’’${wordItem.arabic}‘‘ کا مطلب ’’${wordItem.urdu}‘‘ ہے • بناوٹ: $grammarTag",
                         style = wbwUrduCompactStyle(10f, FontWeight.Bold),
                         color = Color(0xFF78350F),
                         maxLines = 1,
@@ -5539,6 +5530,9 @@ private fun InteractiveWordAudioCard(
     onFindElsewhere: (() -> Unit)? = null,
     morph: com.example.util.QuranMorphology.WordMorph? = null,
     onMorphClick: (com.example.util.QuranMorphology.WordMorph) -> Unit = {},
+    isLearned: Boolean = false,
+    onToggleLearned: () -> Unit = {},
+    meaningHidden: Boolean = false,
     onClick: () -> Unit
 ) {
     val bgColor by animateColorAsState(
@@ -5625,44 +5619,65 @@ private fun InteractiveWordAudioCard(
                     softWrap = false
                 )
 
+                // Playing: sound waves. Otherwise a tappable ✓ to mark the word as learned
                 Surface(
+                    onClick = onToggleLearned,
+                    enabled = !isPlaying,
                     shape = CircleShape,
-                    color = if (isPlaying) Color(0xFFD97706).copy(alpha = 0.15f) else WbwEmeraldMid.copy(alpha = 0.1f),
-                    modifier = Modifier.size(20.dp)
+                    color = when {
+                        isPlaying -> Color(0xFFD97706).copy(alpha = 0.15f)
+                        isLearned -> Color(0xFF059669)
+                        else -> Color.White
+                    },
+                    border = if (isPlaying || isLearned) null else BorderStroke(1.dp, Color(0xFF94A3B8)),
+                    modifier = Modifier
+                        .size(22.dp)
+                        .testTag("wbw_learned_toggle_$wordNumber")
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = if (isPlaying) Icons.Filled.GraphicEq else Icons.AutoMirrored.Filled.VolumeUp,
-                            contentDescription = "Listen Word",
-                            tint = if (isPlaying) Color(0xFFD97706) else WbwEmeraldMid,
-                            modifier = Modifier.size(13.dp)
-                        )
+                        if (isPlaying) {
+                            Icon(
+                                imageVector = Icons.Filled.GraphicEq,
+                                contentDescription = "Playing",
+                                tint = Color(0xFFD97706),
+                                modifier = Modifier.size(13.dp)
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Filled.Check,
+                                contentDescription = if (isLearned) "Learned" else "Mark as learned",
+                                tint = if (isLearned) Color.White else Color(0xFFCBD5E1),
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
                     }
                 }
             }
 
             Surface(
                 shape = RoundedCornerShape(6.dp),
-                color = if (isSpotlight || isPlaying) Color(0xFFFEF3C7).copy(alpha = 0.7f) else Color(0xFFF0FDF4),
-                border = BorderStroke(0.6.dp, Color(0xFFA7F3D0)),
+                color = when {
+                    meaningHidden -> Color(0xFFF1F5F9)
+                    isSpotlight || isPlaying -> Color(0xFFFEF3C7).copy(alpha = 0.7f)
+                    else -> Color(0xFFF0FDF4)
+                },
+                border = BorderStroke(0.6.dp, if (meaningHidden) Color(0xFFCBD5E1) else Color(0xFFA7F3D0)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = wordItem.urdu,
-                    style = wbwUrduCompactStyle(12f, FontWeight.Bold),
-                    color = Color(0xFF065F46),
+                    text = if (meaningHidden) "؟ ٹیپ کر کے معنی دیکھیں" else wordItem.urdu,
+                    style = wbwUrduCompactStyle(if (meaningHidden) 10f else 12f, FontWeight.Bold),
+                    color = if (meaningHidden) Color(0xFF64748B) else Color(0xFF065F46),
                     textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    softWrap = false,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 5.dp, vertical = 1.5.dp),
-                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
+                        .padding(horizontal = 5.dp, vertical = 2.dp)
                 )
             }
 
-            if (wordItem.english.isNotBlank()) {
+            if (wordItem.english.isNotBlank() && !meaningHidden) {
                 Text(
                     text = wordItem.english,
                     fontSize = 9.5.sp,
@@ -5674,70 +5689,65 @@ private fun InteractiveWordAudioCard(
                 )
             }
 
-            // Feature #13: root + part of speech
-            if (morph != null) {
-                Surface(
-                    onClick = { onMorphClick(morph) },
-                    shape = RoundedCornerShape(6.dp),
-                    color = Color(0xFFEEF2FF),
-                    border = BorderStroke(0.6.dp, Color(0xFF6366F1)),
-                    modifier = Modifier.testTag("morph_chip_$wordNumber")
-                ) {
-                    Text(
-                        text = listOfNotNull(morph.rootArabic?.let { "مادہ: $it" }, morph.posUrdu).joinToString(" • "),
-                        style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
-                        color = Color(0xFF3730A3),
-                        maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
-                    )
+            // Root/grammar (#13), where else in the Quran (#14) and tajweed rules (#11), packed together
+            // so short cards don't leave big empty gaps
+            @OptIn(ExperimentalLayoutApi::class)
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(3.dp)
+            ) {
+                if (morph != null) {
+                    Surface(
+                        onClick = { onMorphClick(morph) },
+                        shape = RoundedCornerShape(6.dp),
+                        color = Color(0xFFEEF2FF),
+                        border = BorderStroke(0.6.dp, Color(0xFF6366F1)),
+                        modifier = Modifier.testTag("morph_chip_$wordNumber")
+                    ) {
+                        Text(
+                            text = listOfNotNull(morph.rootArabic?.let { "مادہ: $it" }, morph.posUrdu).joinToString(" • "),
+                            style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
+                            color = Color(0xFF3730A3),
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                        )
+                    }
                 }
-            }
-
-            // Feature #14: where else in the Quran
-            if (onFindElsewhere != null) {
-                Surface(
-                    onClick = onFindElsewhere,
-                    shape = RoundedCornerShape(6.dp),
-                    color = WbwEmeraldMid.copy(alpha = 0.08f),
-                    modifier = Modifier.testTag("find_elsewhere_$wordNumber")
-                ) {
-                    Text(
-                        text = "🔍 قرآن میں اور کہاں",
-                        style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
-                        color = WbwEmeraldMid,
-                        maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
-                        fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
-                    )
+                tajweedRules.take(2).forEach { rule ->
+                    Surface(
+                        onClick = { onTajweedRuleClick(rule) },
+                        shape = RoundedCornerShape(6.dp),
+                        color = Color(rule.color).copy(alpha = 0.12f),
+                        border = BorderStroke(0.7.dp, Color(rule.color)),
+                        modifier = Modifier.testTag("tajweed_chip_${rule.id}")
+                    ) {
+                        Text(
+                            text = rule.nameUrdu,
+                            style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
+                            color = Color(rule.color),
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                        )
+                    }
                 }
-            }
-
-            // Feature #11: tajweed rules in this word — tap a chip for the Urdu explanation
-            if (tajweedRules.isNotEmpty()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally)
-                ) {
-                    tajweedRules.take(2).forEach { rule ->
-                        Surface(
-                            onClick = { onTajweedRuleClick(rule) },
-                            shape = RoundedCornerShape(6.dp),
-                            color = Color(rule.color).copy(alpha = 0.12f),
-                            border = BorderStroke(0.7.dp, Color(rule.color)),
-                            modifier = Modifier.testTag("tajweed_chip_${rule.id}")
-                        ) {
-                            Text(
-                                text = rule.nameUrdu,
-                                style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
-                                color = Color(rule.color),
-                                maxLines = 1,
-                                softWrap = false,
-                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
-                                fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
-                            )
-                        }
+                if (onFindElsewhere != null) {
+                    Surface(
+                        onClick = onFindElsewhere,
+                        shape = RoundedCornerShape(6.dp),
+                        color = WbwEmeraldMid.copy(alpha = 0.08f),
+                        modifier = Modifier.testTag("find_elsewhere_$wordNumber")
+                    ) {
+                        Text(
+                            text = "🔍 اور کہاں",
+                            style = wbwUrduCompactStyle(8.5f, FontWeight.Bold),
+                            color = WbwEmeraldMid,
+                            maxLines = 1,
+                            softWrap = false,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                        )
                     }
                 }
             }
