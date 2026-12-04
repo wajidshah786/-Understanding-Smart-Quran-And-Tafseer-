@@ -1751,6 +1751,21 @@ fun WordByWordAudioStudioDialog(
     }
     var lastEvaluatedScopeLabel by remember { mutableStateOf("") }
 
+    // Listening session. Practice (recite this word / ayah / surah) is always scored against the
+    // ayah on screen; only the voice-search bar may jump to another ayah.
+    var voiceSearchMode by remember { mutableStateOf(autoStartGoogleVoice) }
+    // Google's own mic screen instead of the phone's built-in listener (chosen by the reader, or
+    // switched on for this visit when the built-in listener fails)
+    var useGooglePopupMic by remember { mutableStateOf(prefs.getBoolean("wbw_use_google_mic", false)) }
+    var listenRound by remember { mutableIntStateOf(0) }               // 1+ = continuing a long ayah after a pause
+    var listenBaseMatched by remember { mutableStateOf<Set<Int>>(emptySet()) }
+    var lastPartialMatched by remember { mutableStateOf<Set<Int>>(emptySet()) }
+    var heardSoFar by remember { mutableStateOf("") }
+    var noMatchCount by remember { mutableIntStateOf(0) }
+    var userStoppedListening by remember { mutableStateOf(false) }
+    var continueListenRequest by remember { mutableIntStateOf(0) }
+    var pendingSurahContinue by remember { mutableStateOf(false) }
+
     // Clear word highlights only when user manually navigates to a different Ayah
     fun resetRecitationStateForManualNavigation() {
         matchedWordIndices = emptySet()
@@ -1780,9 +1795,152 @@ fun WordByWordAudioStudioDialog(
     // SpeechRecognizer for Word, Ayah, Full Surah & Google Voice Smart Detection
     var speechRecognizer by remember { mutableStateOf<SpeechRecognizer?>(null) }
 
+    fun resetListenSession() {
+        listenRound = 0
+        listenBaseMatched = emptySet()
+        lastPartialMatched = emptySet()
+        heardSoFar = ""
+    }
+
+    fun ayahLabel(ayah: Int) = if (recitationScope == WbwRecitationTargetScope.FULL_SURAH) {
+        "سورۃ ${currentSurahInfo.nameArabic} • آیت ${JuzDataset.toArabicNumerals(ayah)}"
+    } else {
+        "آیت ${JuzDataset.toArabicNumerals(ayah)}"
+    }
+
+    /** Final result for the ayah on screen, then (if it scored low) check whether another ayah was recited. */
+    fun finishAyahRecitation(matched: Set<Int>, candidates: List<String>) {
+        val scorable = wordItems.indices.filter {
+            !QuranWordByWordEngine.isQuranicPunctuationOrWaqf(wordItems[it].arabic)
+        }.toSet()
+        val got = matched intersect scorable
+        val pct = if (scorable.isEmpty()) 0 else got.size * 100 / scorable.size
+        matchedWordIndices = got
+        missedWordIndices = scorable - got
+        surahAyahScores = surahAyahScores + (currentAyahNumber to (got.size to scorable.size))
+        activeWordIndex = (scorable - got).minOrNull() ?: activeWordIndex
+        lastEvaluatedScopeLabel = ayahLabel(currentAyahNumber)
+        autoDetectedBannerText = "📊 ${ayahLabel(currentAyahNumber)}: ${JuzDataset.toArabicNumerals(got.size)}/${JuzDataset.toArabicNumerals(scorable.size)} الفاظ درست (${pct}%)"
+        voiceMatchedAyahResults = emptyList()
+        val heard = (listOf(heardSoFar) + candidates).filter { it.isNotBlank() }.distinct()
+        resetListenSession()
+        noMatchCount = 0
+
+        val surah = currentSurahNumber
+        val ayah = currentAyahNumber
+        val ayahCount = currentSurahInfo.numberOfAyahs
+        if (pct >= 50) {
+            // Reciting the whole surah: good ayah -> next ayah, keep listening
+            if (recitationScope == WbwRecitationTargetScope.FULL_SURAH && pct >= 70 && ayah < ayahCount) {
+                scope.launch {
+                    delay(1200)
+                    if (currentSurahNumber == surah && currentAyahNumber == ayah) {
+                        resetRecitationStateForManualNavigation()
+                        currentAyahNumber = ayah + 1
+                        pendingSurahContinue = true
+                    }
+                }
+            }
+            return
+        }
+        // Low score: maybe the reader recited a nearby ayah of this surah (or another ayah altogether)
+        scope.launch {
+            data class Other(val ayah: Int, val words: List<WordItem>, val r: com.example.util.RecitationScorer.Result)
+            val near = withContext(Dispatchers.Default) {
+                ((ayah - 2)..(ayah + 3)).filter { it in 1..ayahCount && it != ayah }.mapNotNull { a ->
+                    val ayahObj = surahAyahs.firstOrNull { it.ayahNumber == a } ?: return@mapNotNull null
+                    val words = QuranWordByWordEngine.getWordMeanings(
+                        surahNumber = surah, ayahNumber = a,
+                        arabicText = ayahObj.textArabic, urduTranslation = ayahObj.translationUrdu,
+                        englishTranslation = ayahObj.translation, language = "Urdu"
+                    )
+                    val r = com.example.util.RecitationScorer.score(words, heard)
+                    if (r.matched.size >= 2) Other(a, words, r) else null
+                }.maxByOrNull { it.r.percent }
+            }
+            if (currentSurahNumber != surah || currentAyahNumber != ayah) return@launch
+            if (near != null && near.r.percent >= pct + 30) {
+                if (recitationScope == WbwRecitationTargetScope.FULL_SURAH) {
+                    // Follow the reader: show the result of the ayah they actually recited
+                    currentAyahNumber = near.ayah
+                    wordItems = near.words
+                    matchedWordIndices = near.r.matched
+                    missedWordIndices = near.r.missed
+                    surahAyahScores = surahAyahScores + (near.ayah to (near.r.matched.size to near.r.scorable.size))
+                    activeWordIndex = near.r.missed.minOrNull() ?: 0
+                    lastEvaluatedScopeLabel = ayahLabel(near.ayah)
+                    autoDetectedBannerText = "🎯 آپ نے ${ayahLabel(near.ayah)} پڑھی: ${JuzDataset.toArabicNumerals(near.r.matched.size)}/${JuzDataset.toArabicNumerals(near.r.scorable.size)} الفاظ درست (${near.r.percent}%)"
+                } else {
+                    // Practising one ayah: keep its result, only suggest the other one
+                    val ayahObj = surahAyahs.firstOrNull { it.ayahNumber == near.ayah }
+                    voiceMatchedAyahResults = listOf(
+                        VoiceMatchedAyahResult(
+                            surahNumber = surah, ayahNumber = near.ayah,
+                            surahNameArabic = currentSurahInfo.nameArabic, surahNameEnglish = currentSurahInfo.nameEnglish,
+                            ayahTextArabic = ayahObj?.textArabic.orEmpty(), translationUrdu = ayahObj?.translationUrdu.orEmpty(),
+                            matchedWordIndices = near.r.matched, totalWords = near.words.size,
+                            matchScorePercent = near.r.percent,
+                            matchReasonUrdu = "یہ آیت آپ کی تلاوت سے زیادہ ملتی ہے"
+                        )
+                    )
+                    autoDetectedBannerText = "💡 لگتا ہے آپ نے آیت ${JuzDataset.toArabicNumerals(near.ayah)} پڑھی ہے (${near.r.percent}%) — نیچے سے کھول سکتے ہیں"
+                }
+                return@launch
+            }
+            if (pct < 25) {
+                // Almost nothing fitted: look across the whole Quran, but only as a suggestion
+                isSearchingVoiceAyah = true
+                val matches = QuranVoiceSmartFinder.findBestMatchingAyahsForSpeech(
+                    candidates = heard, currentSurahNumber = surah, currentAyahNumber = ayah, maxResults = 3
+                ).filter { !(it.surahNumber == surah && it.ayahNumber == ayah) && it.matchScorePercent >= 50 }
+                isSearchingVoiceAyah = false
+                if (matches.isNotEmpty() && currentSurahNumber == surah && currentAyahNumber == ayah) {
+                    voiceMatchedAyahResults = matches
+                    val m = matches.first()
+                    autoDetectedBannerText = "💡 یہ تلاوت سورۃ ${m.surahNameArabic} آیت ${JuzDataset.toArabicNumerals(m.ayahNumber)} سے ملتی ہے — نیچے سے کھول سکتے ہیں"
+                }
+            }
+        }
+    }
+
+    /** Practice recitation of the ayah on screen (live while speaking, final when the listener stops). */
+    fun handleAyahRecitation(candidates: List<String>, isFinalResult: Boolean) {
+        if (wordItems.isEmpty()) return
+        val r = com.example.util.RecitationScorer.score(wordItems, candidates)
+        val live = listenBaseMatched + r.matched
+        if (!isFinalResult) {
+            if (live.size >= lastPartialMatched.size) lastPartialMatched = live
+            matchedWordIndices = live
+            missedWordIndices = emptySet()   // no red words while the reader is still reciting
+            activeWordIndex = ((live.maxOrNull() ?: -1) + 1).coerceAtMost(wordItems.size - 1)
+            lastEvaluatedScopeLabel = ayahLabel(currentAyahNumber)
+            return
+        }
+        val total = if (lastPartialMatched.size > live.size) lastPartialMatched else live
+        heardSoFar = (heardSoFar + " " + r.bestTranscript).trim()
+        val lastScorable = r.scorable.maxOrNull() ?: -1
+        val reachedEnd = (total.maxOrNull() ?: -1) >= lastScorable - 1
+        val addedWords = total.size > listenBaseMatched.size
+        // A long ayah: the reader paused for breath and the listener stopped half-way -> keep listening
+        if (!reachedEnd && addedWords && listenRound < 3) {
+            listenRound += 1
+            listenBaseMatched = total
+            lastPartialMatched = total
+            matchedWordIndices = total
+            missedWordIndices = emptySet()
+            val next = ((total.maxOrNull() ?: -1) + 1).coerceAtMost(wordItems.size - 1)
+            activeWordIndex = next
+            autoDetectedBannerText = "🎙️ جاری رکھیں: آیت کا باقی حصہ پڑھیں (لفظ ${JuzDataset.toArabicNumerals(next + 1)} سے)"
+            continueListenRequest += 1
+            return
+        }
+        finishAyahRecitation(total, candidates)
+    }
+
     fun evaluateSpokenCandidates(candidates: List<String>, isFinalResult: Boolean) {
         val cleanCandidates = candidates.map { it.trim() }.filter { it.isNotBlank() }
         if (cleanCandidates.isEmpty()) return
+        if (isFinalResult) noMatchCount = 0
 
         val primaryTranscript = cleanCandidates.first()
         recognizedTranscript = primaryTranscript
@@ -1807,6 +1965,12 @@ fun WordByWordAudioStudioDialog(
             } else if (isFinalResult) {
                 missedWordIndices = missedWordIndices + targetIdx
             }
+            return
+        }
+
+        // Reciting this ayah / this surah: the result is always for the ayah being recited
+        if (!voiceSearchMode) {
+            handleAyahRecitation(cleanCandidates, isFinalResult)
             return
         }
 
@@ -1923,7 +2087,11 @@ fun WordByWordAudioStudioDialog(
                 .orEmpty()
             if (matches.isNotEmpty()) {
                 evaluateSpokenCandidates(matches, isFinalResult = true)
+                return@rememberLauncherForActivityResult
             }
+        }
+        if (!voiceSearchMode && (listenRound > 0 || lastPartialMatched.isNotEmpty())) {
+            finishAyahRecitation(listenBaseMatched + lastPartialMatched, emptyList())
         }
     }
 
@@ -1950,8 +2118,17 @@ fun WordByWordAudioStudioDialog(
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 6)
             putExtra(
                 RecognizerIntent.EXTRA_PROMPT,
-                "🎙️ گوگل وائس قرآنی اسسٹنٹ: کوئی بھی آیت، سورۃ کا نام یا تلاوت سنائیں..."
+                when {
+                    voiceSearchMode -> "🎙️ کوئی بھی آیت، سورۃ کا نام یا تلاوت سنائیں..."
+                    singleWordPracticeMode || recitationScope == WbwRecitationTargetScope.SINGLE_WORD ->
+                        "🎙️ یہ لفظ پڑھیں: ${wordItems.getOrNull(activeWordIndex)?.arabic.orEmpty()}"
+                    listenRound > 0 ->
+                        "🎙️ آیت ${JuzDataset.toArabicNumerals(currentAyahNumber)} کا باقی حصہ پڑھیں (لفظ ${JuzDataset.toArabicNumerals(activeWordIndex + 1)} سے)"
+                    else -> "🎙️ ${ayahLabel(currentAyahNumber)} پڑھیں"
+                }
             )
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 3500L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L)
         }
         try {
             googleVoicePopupLauncher.launch(intent)
@@ -1979,12 +2156,31 @@ fun WordByWordAudioStudioDialog(
                     override fun onError(error: Int) {
                         isListeningSpeech = false
                         liveVoiceRmsDb = 0f
-                        // If background SpeechRecognizer encounters client/service/network issue, provide helpful feedback
-                        if (error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY ||
-                            error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS
-                        ) {
-                            Toast.makeText(context, "مائیکروفون مصروف ہے، گوگل وائس پاپ اپ استعمال کریں", Toast.LENGTH_SHORT).show()
+                        val stoppedByUser = userStoppedListening
+                        userStoppedListening = false
+                        // Part of the ayah was already heard: give the result of what was recited
+                        if (!voiceSearchMode && (listenRound > 0 || lastPartialMatched.isNotEmpty())) {
+                            finishAyahRecitation(listenBaseMatched + lastPartialMatched, emptyList())
+                            return
                         }
+                        if (stoppedByUser) return
+                        val silence = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
+                        if (silence) {
+                            noMatchCount += 1
+                            if (noMatchCount >= 2) {
+                                noMatchCount = 0
+                                Toast.makeText(context, "فون آپ کی تلاوت صاف نہیں سن پا رہا — گوگل مائیک کھل رہا ہے", Toast.LENGTH_SHORT).show()
+                                launchSystemGoogleVoicePopup()
+                            } else {
+                                Toast.makeText(context, "آواز صاف نہیں آئی — مائیک دبا کر دوبارہ پڑھیں", Toast.LENGTH_SHORT).show()
+                            }
+                            return
+                        }
+                        // The phone's listener itself failed (network, server, language, busy…):
+                        // use Google's own mic for the rest of this visit
+                        useGooglePopupMic = true
+                        Toast.makeText(context, "فون کا آواز سسٹم کام نہیں کر رہا — گوگل مائیک سے سن رہے ہیں", Toast.LENGTH_SHORT).show()
+                        launchSystemGoogleVoicePopup()
                     }
                     override fun onResults(results: Bundle?) {
                         isListeningSpeech = false
@@ -2016,7 +2212,7 @@ fun WordByWordAudioStudioDialog(
         }
     }
 
-    fun startVoiceRecognition(singleWordOnly: Boolean) {
+    fun startVoiceRecognition(singleWordOnly: Boolean, continuing: Boolean = false) {
         isPlayingSequence = false
         isPlayingFullQariAyah = false
         isPlayingFullSurahContinuous = false
@@ -2024,9 +2220,11 @@ fun WordByWordAudioStudioDialog(
         QuranSingleWordAudioPlayer.stop()
         ttsEngine?.stop()
         singleWordPracticeMode = singleWordOnly
+        userStoppedListening = false
+        if (!continuing) resetListenSession()
 
         val recognizer = speechRecognizer
-        if (recognizer == null) {
+        if (recognizer == null || useGooglePopupMic) {
             launchSystemGoogleVoicePopup()
             return
         }
@@ -2041,8 +2239,10 @@ fun WordByWordAudioStudioDialog(
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, langCode)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 6)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L)
+            // Reciters pause between phrases: wait longer before deciding the recitation is over
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 3500L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3000L)
+            putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
         }
         try {
             isListeningSpeech = true
@@ -2063,8 +2263,9 @@ fun WordByWordAudioStudioDialog(
         }
     }
 
-    fun triggerVoiceRecognition(singleWordOnly: Boolean) {
+    fun triggerVoiceRecognition(singleWordOnly: Boolean, forSearch: Boolean = false) {
         if (isListeningSpeech) {
+            userStoppedListening = true
             try {
                 speechRecognizer?.stopListening()
             } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
@@ -2072,6 +2273,7 @@ fun WordByWordAudioStudioDialog(
             liveVoiceRmsDb = 0f
             return
         }
+        voiceSearchMode = forSearch
         singleWordPracticeMode = singleWordOnly
         val hasPerm = ContextCompat.checkSelfPermission(
             context,
@@ -2088,7 +2290,25 @@ fun WordByWordAudioStudioDialog(
         if (autoStartGoogleVoice) {
             showGoogleVoicePanel = true
             delay(350)
-            triggerVoiceRecognition(singleWordOnly = false)
+            triggerVoiceRecognition(singleWordOnly = false, forSearch = true)
+        }
+    }
+
+    // Long ayah: listen again for the rest after the reader paused
+    LaunchedEffect(continueListenRequest) {
+        if (continueListenRequest > 0) {
+            delay(400)
+            startVoiceRecognition(singleWordOnly = false, continuing = true)
+        }
+    }
+
+    // Reciting the whole surah: once the next ayah's words are ready, listen again
+    LaunchedEffect(pendingSurahContinue, wordItems) {
+        if (pendingSurahContinue && wordItems.isNotEmpty()) {
+            pendingSurahContinue = false
+            delay(700)
+            recitationScope = WbwRecitationTargetScope.FULL_SURAH
+            startVoiceRecognition(singleWordOnly = false)
         }
     }
 
@@ -2785,16 +3005,19 @@ fun WordByWordAudioStudioDialog(
                         if (q.isNotBlank()) {
                             recitationScope = WbwRecitationTargetScope.FULL_AYAH
                             singleWordPracticeMode = false
+                            voiceSearchMode = true
                             evaluateSpokenCandidates(listOf(q), isFinalResult = true)
                         }
                     },
                     onTriggerLiveGoogleVoice = {
                         recitationScope = WbwRecitationTargetScope.FULL_AYAH
-                        triggerVoiceRecognition(singleWordOnly = false)
+                        triggerVoiceRecognition(singleWordOnly = false, forSearch = true)
                     },
                     onLaunchSystemGoogleVoicePopup = {
                         recitationScope = WbwRecitationTargetScope.FULL_AYAH
                         singleWordPracticeMode = false
+                        voiceSearchMode = true
+                        resetListenSession()
                         launchSystemGoogleVoicePopup()
                     },
                     matchedAyahResults = voiceMatchedAyahResults,
@@ -3672,8 +3895,39 @@ fun WordByWordAudioStudioDialog(
                                     style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
                                     color = Color(0xFF1D4ED8),
                                     maxLines = 1,
-                                    softWrap = false,
-                                    fontFamily = com.example.ui.theme.JameelNooriNastaleeqFontFamily
+                                    softWrap = false
+                                )
+                            }
+                        }
+
+                        // Which mic listens to the recitation: the phone's built-in listener or Google's mic screen
+                        Surface(
+                            onClick = {
+                                useGooglePopupMic = !useGooglePopupMic
+                                prefs.edit().putBoolean("wbw_use_google_mic", useGooglePopupMic).apply()
+                                Toast.makeText(
+                                    context,
+                                    if (useGooglePopupMic) "اب تلاوت گوگل مائیک سے سنی جائے گی" else "اب تلاوت فون کے مائیک سسٹم سے سنی جائے گی",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            },
+                            shape = RoundedCornerShape(6.dp),
+                            color = if (useGooglePopupMic) Color(0xFFE0F2FE) else Color.White,
+                            border = BorderStroke(0.8.dp, if (useGooglePopupMic) Color(0xFF4285F4) else Color(0xFFCBD5E1)),
+                            modifier = Modifier
+                                .height(22.dp)
+                                .testTag("wbw_mic_engine_toggle")
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier.padding(horizontal = 6.dp)
+                            ) {
+                                Text(
+                                    text = if (useGooglePopupMic) "🎤 مائیک: گوگل" else "🎤 مائیک: فون",
+                                    style = wbwUrduCompactStyle(9.5f, FontWeight.Bold),
+                                    color = if (useGooglePopupMic) Color(0xFF1D4ED8) else Color(0xFF475569),
+                                    maxLines = 1,
+                                    softWrap = false
                                 )
                             }
                         }
@@ -4242,7 +4496,11 @@ fun WordByWordAudioStudioDialog(
                                     singleWordOnly = recitationScope == WbwRecitationTargetScope.SINGLE_WORD
                                 )
                             },
-                            onLaunchGoogleVoicePopup = { launchSystemGoogleVoicePopup() },
+                            onLaunchGoogleVoicePopup = {
+                                voiceSearchMode = false
+                                resetListenSession()
+                                launchSystemGoogleVoicePopup()
+                            },
                             onSelectMatchedAyahResult = { match ->
                                 isPlayingSequence = false
                                 isPlayingFullQariAyah = false
@@ -5905,9 +6163,13 @@ internal fun isArabicWordMatch(normTarget: String, normSpoken: String): Boolean 
     val sCoreSkel = normalizeArabicConsonantSkeleton(sCore)
     if (tCoreSkel.length >= 2 && tCoreSkel == sCoreSkel) return true
 
-    // Substring containment for compound spoken tokens (e.g., یاایھا, بسم الله)
-    if (t.length >= 3 && (s.contains(t) || t.contains(s))) return true
-    if (tSkel.length >= 3 && (sSkel.contains(tSkel) || tSkel.contains(sSkel))) return true
+    // Substring containment for compound spoken tokens (e.g., یاایھا, بسم الله). The shorter side must
+    // be at least 3 letters and most of the longer one, so a short sound like "و" or "من" can never
+    // count as a whole long word.
+    fun containsFairly(longer: String, shorter: String) =
+        shorter.length >= 3 && shorter.length * 5 >= longer.length * 3 && longer.contains(shorter)
+    if (t.length >= 3 && (s.contains(t) || containsFairly(t, s))) return true
+    if (tSkel.length >= 3 && (sSkel.contains(tSkel) || containsFairly(tSkel, sSkel))) return true
 
     // Fuzzy similarity for longer Quranic words (1 character difference in >= 4-letter word)
     val maxLen = maxOf(tSkel.length, sSkel.length)
