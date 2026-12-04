@@ -2102,9 +2102,12 @@ fun WordByWordAudioStudioDialog(
         isPlayingMissedCorrection = false
         QuranSingleWordAudioPlayer.stop()
         ttsEngine?.stop()
-        try {
-            speechRecognizer?.stopListening()
-        } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
+        if (isListeningSpeech) {
+            userStoppedListening = true
+            try {
+                speechRecognizer?.cancel()
+            } catch (e: Throwable) { com.example.util.SafeLog.ignored("WordByWordAudioStudioDialog", e) }
+        }
 
         val langCode = when (voiceLanguageMode) {
             "AR" -> "ar-SA"
@@ -2132,7 +2135,9 @@ fun WordByWordAudioStudioDialog(
         }
         try {
             googleVoicePopupLauncher.launch(intent)
+            isListeningSpeech = true
         } catch (_: Throwable) {
+            isListeningSpeech = false
             Toast.makeText(context, "گوگل وائس ڈائیلاگ اس ڈیوائس پر دستیاب نہیں ہے، اوپر سرچ باکس میں آیت لکھیں", Toast.LENGTH_SHORT).show()
         }
     }
@@ -2163,7 +2168,7 @@ fun WordByWordAudioStudioDialog(
                             finishAyahRecitation(listenBaseMatched + lastPartialMatched, emptyList())
                             return
                         }
-                        if (stoppedByUser) return
+                        if (stoppedByUser || useGooglePopupMic || error == SpeechRecognizer.ERROR_CLIENT) return
                         val silence = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
                         if (silence) {
                             noMatchCount += 1
@@ -4431,9 +4436,7 @@ fun WordByWordAudioStudioDialog(
                         val rowWords = wordRows[row]
                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(IntrinsicSize.Min),
+                                modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 rowWords.forEach { (idx, item) ->
@@ -4445,9 +4448,7 @@ fun WordByWordAudioStudioDialog(
                                         isPlaying = (isPlayingSequence || isPlayingFullQariAyah || isPlayingMissedCorrection) && isCurrentSpotlight,
                                         isMatched = matchedWordIndices.contains(idx),
                                         isMissed = missedWordIndices.contains(idx),
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .fillMaxHeight(),
+                                        modifier = Modifier.weight(1f),
                                         tajweedRules = tajweedPerWord?.getOrNull(idx).orEmpty(),
                                         onTajweedRuleClick = { tajweedInfo = it },
                                         onFindElsewhere = { occurrenceWord = item.arabic },
@@ -5948,7 +5949,9 @@ private fun InteractiveWordAudioCard(
             }
 
             // Root/grammar (#13), where else in the Quran (#14) and tajweed rules (#11), packed together
-            // so short cards don't leave big empty gaps
+            // so short cards don't leave big empty gaps. The small chips skip Material's 48dp touch box,
+            // which otherwise pushed each chip line far apart.
+            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
             @OptIn(ExperimentalLayoutApi::class)
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
@@ -6008,6 +6011,7 @@ private fun InteractiveWordAudioCard(
                         )
                     }
                 }
+            }
             }
         }
     }
