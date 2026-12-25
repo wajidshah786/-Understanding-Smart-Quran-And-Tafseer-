@@ -1,0 +1,102 @@
+{
+ "scholar": "zia",
+ "pdfs": [
+  "C:/Users/ws451/Downloads/Zia/ZiaulQuran_Vol1.pdf"
+ ],
+ "ocr_pages": 601,
+ "surahs": {
+  "1": {
+   "pages": [
+    70,
+    76
+   ],
+   "items": 1,
+   "markers_found": 7,
+   "ayahs": 7,
+   "covered": 7,
+   "chars": 14608
+  },
+  "2": {
+   "pages": [
+    77,
+    184
+   ],
+   "items": 67,
+   "markers_found": 124,
+   "ayahs": 286,
+   "covered": 286,
+   "chars": 149305
+  },
+  "3": {
+   "pages": [
+    185,
+    292
+   ],
+   "items": 60,
+   "markers_found": 104,
+   "ayahs": 200,
+   "covered": 200,
+   "chars": 157216
+  },
+  "4": {
+   "pages": [
+    293,
+    416
+   ],
+   "items": 34,
+   "markers_found": 49,
+   "ayahs": 176,
+   "covered": 176,
+   "chars": 185152
+  },
+  "5": {
+   "pages": [
+    417,
+    509
+   ],
+   "items": 17,
+   "markers_found": 25,
+   "ayahs": 120,
+   "covered": 120,
+   "chars": 115662
+  },
+  "6": {
+   "pages": [
+    510,
+    601
+   ],
+   "items": 51,
+   "markers_found": 83,
+   "ayahs": 165,
+   "covered": 165,
+   "chars": 137630
+  }
+ },
+ "missing_surahs": [],
+ "warnings": [
+  "tafseer ke ilawa safhe chhore: front_matter 29, back_matter 33, blank 2",
+  "surah 2: aakhri item ayat 187-286 (aakhri markers nahi mile?)",
+  "surah 2: ayat 30-40 ek item mein (page 95), check karein",
+  "surah 2: ayat 85-93 ek item mein (page 122), check karein",
+  "surah 2: ayat 154-163 ek item mein (page 158), check karein",
+  "surah 2: ayat 187-286 ek item mein (page 177), check karein",
+  "surah 3: ayat 21-37 ek item mein (page 198), check karein",
+  "surah 3: ayat 119-146 ek item mein (page 250), check karein",
+  "surah 3: ayat 166-174 ek item mein (page 276), check karein",
+  "surah 3: ayat 175-199 ek item mein (page 280), check karein",
+  "surah 4: aakhri item ayat 155-176 (aakhri markers nahi mile?)",
+  "surah 4: ayat 17-25 ek item mein (page 310), check karein",
+  "surah 4: ayat 42-63 ek item mein (page 327), check karein",
+  "surah 4: ayat 92-129 ek item mein (page 359), check karein",
+  "surah 4: ayat 130-149 ek item mein (page 362), check karein",
+  "surah 4: ayat 155-176 ek item mein (page 395), check karein",
+  "surah 5: pehla marker ayat 16 par; ayat 1-15 usi mein",
+  "surah 5: ayat 1-47 ek item mein (page 435), check karein",
+  "surah 5: ayat 48-73 ek item mein (page 444), check karein",
+  "surah 5: ayat 89-102 ek item mein (page 488), check karein",
+  "surah 6: ayat 10-32 ek item mein (page 518), check karein",
+  "surah 6: ayat 33-43 ek item mein (page 519), check karein",
+  "surah 6: ayat 122-132 ek item mein (page 577), check karein",
+  "surah 6: ayat 136-151 ek item mein (page 583), check karein"
+ ]
+}

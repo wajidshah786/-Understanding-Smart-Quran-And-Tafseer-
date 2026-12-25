@@ -1,0 +1,26 @@
+
+===== 2026-11-20 21:52:24 =====
+21:52:25 C:/Users/ws451/Downloads/Zia/ZiaulQuran_Vol1.pdf: 601 pages
+21:52:34   50 pages parhe
+21:52:43   100 pages parhe
+21:52:50 OCR ke liye: pip install pytesseract  (aur Tesseract program, 'urd'/'ara' data ke saath)
+
+===== 2026-11-20 21:57:01 =====
+21:57:01 AI services (is tarteeb se, ek ki limit khatam to agli):
+21:57:01    - Gemini key1 gemini-3.5-flash
+21:57:01 ZiaulQuran_Vol1.pdf: 601 safhe, 14 pehle se parhe hue, 587 AI ko (Gemini key1 gemini-3.5-flash, 24 ek saath)
+21:57:14 
+21:57:14 >>> Gemini key1 gemini-3.5-flash band (HTTP 429 DAILY: Gemini key ki AAJ ki limit khatam ho gayi. Kal dobara chalayein (jo safhe ho chuke woh mehfooz)
+21:57:14 >>> aur koi AI service nahi bachi
+21:57:14 
+21:57:27   [1/587] safha 22 (Gemini): tafsir, ayat 1, tafsir 1  |  2 safhe/minute, baqi ~245 min
+
+===== 2026-11-20 21:58:04 =====
+ARGS: C:/Users/ws451/Downloads/Zia/ZiaulQuran_Vol1.pdf --scholar zia --lang ur --out C:\FYP Project\Update And New  Full App\quran-pak-with-tafseer-and-translation-\app\src\main\assets\tafsir\zia\ur --ocr gemini --gemini-model gemini-3.5-flash-lite --workers 4 --columns 2 --keep-footnotes
+21:58:04 AI services (is tarteeb se, ek ki limit khatam to agli):
+21:58:04    - Gemini key1 gemini-3.5-flash-lite
+21:58:04 ZiaulQuran_Vol1.pdf: 601 safhe, 16 pehle se parhe hue, 585 AI ko (Gemini key1 gemini-3.5-flash-lite, 4 ek saath)
+21:58:09 
+21:58:09 >>> Gemini key1 gemini-3.5-flash-lite band (HTTP 429 DAILY: Gemini key ki AAJ ki limit khatam ho gayi. Kal dobara chalayein (jo safhe ho chuke woh mehfooz)
+21:58:09 >>> aur koi AI service nahi bachi
+21:58:09 

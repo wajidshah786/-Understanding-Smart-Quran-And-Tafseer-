@@ -1,0 +1,17 @@
+{
+ "page_type": "tafsir",
+ "blocks": [
+  {
+   "type": "ayat",
+   "from": 282,
+   "to": 282
+  },
+  {
+   "type": "tafsir",
+   "text": "۳۸۲ تحریر کے ساتھ گواہ مقرر کرنے کا بھی حکم دیا تا کہ معاملہ میں کسی وقت بھی گڑ بڑ پیدا نہ ہو ۔ شہادت کے تفصیلی احکام کتب فقہ میں ملاحظہ ہوں ۔",
+   "to": null
+  }
+ ],
+ "running_surah": 2,
+ "_engine": "Gemini key1 gemini-3.5-flash-lite"
+}

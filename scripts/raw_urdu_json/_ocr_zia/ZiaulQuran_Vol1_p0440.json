@@ -1,0 +1,17 @@
+{
+ "page_type": "tafsir",
+ "blocks": [
+  {
+   "type": "ayat",
+   "from": 21,
+   "to": 25
+  },
+  {
+   "type": "tafsir",
+   "text": "اُسی قوم کو عطا فرمائی جاتی ہے جو اس کے لیے سر دھڑ کی بازی لگانے کے لیے تیار ہو۔",
+   "to": 25
+  }
+ ],
+ "running_surah": 5,
+ "_engine": "Gemini key2 gemini-3.5-flash-lite"
+}

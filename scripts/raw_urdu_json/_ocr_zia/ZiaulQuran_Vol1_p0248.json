@@ -1,0 +1,17 @@
+{
+ "page_type": "tafsir",
+ "blocks": [
+  {
+   "type": "ayat",
+   "from": 114,
+   "to": 117
+  },
+  {
+   "type": "tafsir",
+   "text": "ایمان لائے بغیر ریا ونمود کے لیے پانی کی طرح روپیہ بہانے والوں کے حسرت ناک انجام کی کتنی بہترین اور اثر آفریں مثال ہے۔",
+   "to": null
+  }
+ ],
+ "running_surah": 3,
+ "_engine": "Gemini key1 gemini-3.5-flash-lite"
+}

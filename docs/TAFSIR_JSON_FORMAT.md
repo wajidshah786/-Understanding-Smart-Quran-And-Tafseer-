@@ -114,3 +114,51 @@ Agar size masla bane to sirf GitHub (online) wala tareeqa rakhein.
 
 Zia-ul-Quran, Tibyan-ul-Quran aur Mazhari ke Urdu nuskhay publishers ki milkiyat hain. FYP/demo ke
 liye hawale (`source`) ke saath theek hai, lekin Play Store par dalne se pehle publisher se ijazat lein.
+
+## 7. PDF se JSON (`tools/pdf_to_tafsir_json.py`)
+
+Agar tafseer PDF mein hai, to yeh script use parh kar har surah ki alag JSON file bana deti hai
+(isi format mein jo upar likha hai). Har surah poori hoti hai: ayat 1 se aakhri ayat tak sab cover.
+
+```bash
+pip install pdfplumber
+
+# 1) Pehle check karein text sahi nikal raha hai (har page ki .txt file banti hai)
+python tools/pdf_to_tafsir_json.py zia_jild1.pdf --scholar zia --inspect
+
+# 2) Poori kitaab (kai jildein tarteeb se)
+python tools/pdf_to_tafsir_json.py zia_jild1.pdf zia_jild2.pdf zia_jild3.pdf --scholar zia \
+    --source "Tafsir Zia-ul-Quran, Zia-ul-Quran Publications, Lahore"
+
+# 3) Database dobara banayein
+python scripts/build_tafsir_db.py --all --only zia --force
+```
+
+- Output: `scripts/raw_urdu_json/<scholar>/<surah>.json`. `--format assets` dein to
+  `app/src/main/assets/tafsir/<scholar>/<lang>/` mein banti hai.
+- Surah heading (`سورۃ البقرۃ`, `Surah Al-Baqarah`) aur ayat number (`﴿٥﴾`, `۝٥`, `آیت 5`, `آیات 6 تا 7`) khud pakadti hai.
+  English kitaab mein `(5)` wale number ho to `--paren-markers` lagayein.
+- Jahan kitaab ne kai aayaat ki tafseer ek saath likhi ho, wahan item mein `"to"` lagta hai.
+- Har run ke baad `_report_<folder>.json` dekhein: kis surah mein marker kam mile, kahan bari range bani.
+- Scanned (tasveer wali) PDF: `--ocr force` (pytesseract + Tesseract `urd`/`ara` chahiye).
+- Heading na pakdi jaye: `--surah-pages "1:5,2:9,3:140"` (surah:page). Do column: `--columns 2`.
+  Header/footer kaatne ke liye: `--crop-top 0.08 --crop-bottom 0.06`.
+
+### Aasan tareeqa (bina command ke)
+
+Project folder mein `PDF_SE_JSON.bat` par double-click karein (ya PDF ko us par drag karein):
+PDF chunein → tafseer ka naam → "JSON Banao" → baen taraf surah chunein → "Copy" → paste.
+"Database update karo" button `build_tafsir_db.py` chala deta hai.
+
+Script sirf tafseer aur surah ka hissa leti hai. Pehli surah se pehle ka sab (title, fehrist,
+muqaddama), hashiya (neeche chhote font wali lines), header/footer/page number, fehrist/kitabiyat/
+ishtehar wale safhe, aur har nayi jild ke shuru ke safhe chhor deti hai.
+
+### Scanned PDF (tasveer wali) — Gemini se
+
+Agar PDF mein text select nahi hota (scan), to script khud pehchan leti hai aur har safha Gemini ko
+bhejti hai (key `.env` ke `GEMINI_API_KEY` se). Gemini sirf tafseer ka text deta hai; header, page
+number, hashiya, Quran ka Arabic/tarjuma dabba, fehrist/muqaddama wale safhe chhor deta hai.
+Har safhe ka nateeja `scripts/raw_urdu_json/_ocr_<scholar>/` mein mehfooz hota hai: run rok kar dobara
+chalayein to wahin se shuru hota hai, koi safha dobara nahi bhejta. Pehle 20–30 safhon par test karein
+(window mein "Sirf yeh safhe": `30-50`).
