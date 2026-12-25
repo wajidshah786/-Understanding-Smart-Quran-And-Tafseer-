@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Quran & Tafsir Android App (قرآن اور تفسیر)
 
 A modern Android application built with Jetpack Compose, Kotlin, Room Database, and Islamic AI Agent (Gemini API).
@@ -52,3 +53,6 @@ A modern Android application built with Jetpack Compose, Kotlin, Room Database, 
 - 🕌 **نماز کے اوقات اور قبلہ رخ**: لوکیشن کی بنیاد پر اوقات اور قبلہ کمپاس۔
 - 📿 **تسبیح کاؤنٹر**: روزمرہ اذکار اور دعاؤں کے ساتھ ڈیجیٹل تسبیح۔
 - 💾 **آف لائن بک مارکنگ**: اپنی آخری پڑھی گئی جگہ محفوظ کریں۔
+=======
+# -Understanding-Smart-Quran-And-Tafseer-
+>>>>>>> 6c02236db10ec7f3026b725622f0651f62dca760
